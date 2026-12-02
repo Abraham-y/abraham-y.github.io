@@ -42,10 +42,18 @@ REFS = {
              "https://arxiv.org/abs/2504.00613", False),
     "R26": ("Theresa Rainaldi (Velorin Intelligence), personal communication, November 2026. "
             "The codewords are published on this page.", None, True),
+    "S26": ("Blake Stone, personal communication, November 2026. "
+            "The codewords are published on this page.", None, True),
+    "P60": ("M. Plotkin, <i>Binary codes with specified minimum distance</i>, IRE Transactions on "
+            "Information Theory 6 (1960), 445&ndash;450. In q-ary form the bound says "
+            "A<sub>q</sub>(n,d) &le; &lfloor;qd/(qd &minus; (q&minus;1)n)&rfloor; when qd &gt; (q&minus;1)n. "
+            "It holds for edit-metric codes too, because the edit distance between two words of the "
+            "same length is at most their Hamming distance.",
+            "https://doi.org/10.1109/TIT.1960.1057584", False),
     "here": ("First published on this page.", None, True),
 }
 REF_SHORT = {"Y26": "Yeung 2026", "WH25": "Weindel &amp; Heckel 2025", "R26": "Rainaldi 2026",
-             "here": "this page"}
+             "S26": "Stone 2026", "P60": "Plotkin 1960", "here": "this page"}
 
 
 class Cell:

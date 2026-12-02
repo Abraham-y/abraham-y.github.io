@@ -1,0 +1,24 @@
+# fixed-length edit-metric code, abrahamyeung.com/edit-codes/
+# q = 4
+# n = 13
+# d = 11
+# size = 8
+# sha256(codewords) = 2315c2c71b0634ac91a2da901e88af57e3887664179d0685b6782b71333a737d
+# original header:
+# | quaternary edit-metric code, minimum Levenshtein distance 11
+# | n = 13
+# | d = 11
+# | q = 4
+# | size = 8
+# | found by Blake Stone, sent to A. Yeung by email, November 2026; in his words, developed with OpenAI Codex
+# | seeds 1333310 3322223 3100111 1111022 2231133 0220000 0002332 2013201, each symbol written twice, first symbol dropped
+# | checked here 2026-11-30: results/external/verify_E4_n13_n14_stone_2026-11-30.log
+# | sha256(codewords) = 2315c2c71b0634ac91a2da901e88af57e3887664179d0685b6782b71333a737d
+0000022333322
+0222200000000
+1111111002222
+1333333331100
+2001133220011
+2223311113333
+3110000111111
+3332222222233

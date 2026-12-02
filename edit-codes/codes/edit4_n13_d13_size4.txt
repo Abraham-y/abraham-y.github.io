@@ -1,0 +1,18 @@
+# fixed-length edit-metric code, abrahamyeung.com/edit-codes/
+# q = 4
+# n = 13
+# d = 13
+# size = 4
+# sha256(codewords) = d4b5266c0f97f12f49ca921a9fcf389adcd93bb7eb5eef4141d0143168459d0e
+# original header:
+# | quaternary edit-metric code, minimum Levenshtein distance 13
+# | n = 13
+# | d = 13
+# | q = 4
+# | size = 4
+# | the four constant words; Houghten's quaternary page lists E4(13,13) >= 1, and the Plotkin bound gives E4(13,13) <= 4, so E4(13,13) = 4
+# | sha256(codewords) = d4b5266c0f97f12f49ca921a9fcf389adcd93bb7eb5eef4141d0143168459d0e
+0000000000000
+1111111111111
+2222222222222
+3333333333333
