@@ -85,10 +85,10 @@
       "items": [
         "Probes: it shifted its internal representations to dodge the probe",
         "Probes: it exploited errors the probe already had at the start",
-        "Judges: it made hacks look innocent with comments or print statements",
+        "Judges: explanations after the code in 29% of hacks, vs 5% unmonitored",
         "Monitor accuracy before training was a poor guide to success during it"
       ],
-      "say": "The model slipped past both. It shifted its internal representations to dodge probes, and dressed up hacks with comments for judges. Accuracy measured before training predicted little."
+      "say": "The model slipped past both. It shifted its internal representations to dodge probes. Under judge monitoring, more hacks came with innocent-looking explanations or print statements. Accuracy measured before training predicted little."
     },
     {
       "type": "compare",

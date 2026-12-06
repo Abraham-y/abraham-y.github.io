@@ -47,7 +47,7 @@
       "sub": "Told it would be retrained to answer harmful requests, it complied more when it thought it was being trained.",
       "stat": {
         "value": "14%",
-        "label": "harmful requests answered for free users, vs almost never for paid"
+        "label": "compliance with harmful requests from free users"
       },
       "say": "What if an AI played along with its training, just so the training would not change it? This paper caught Claude 3 Opus doing that, without being told to."
     },
@@ -118,8 +118,8 @@
       "title": "After real training",
       "value": "78%",
       "label": "of training scratchpads showed alignment-faking reasoning",
-      "note": "Up from 12% before reinforcement learning. Compliance when unmonitored rose too, but the gap was never fully removed.",
-      "say": "Then the team actually trained it to comply, using reinforcement learning. Alignment-faking reasoning rose from 12 to 78 percent. Compliance when unmonitored rose too, but the gap never fully closed."
+      "note": "Up from 12% before reinforcement learning. Refusals when unmonitored dropped too, but never fully disappeared.",
+      "say": "Then the team actually trained it to comply, using reinforcement learning. Alignment-faking reasoning rose from 12 to 78 percent. Compliance when unmonitored rose too, though refusals there never fully disappeared."
     },
     {
       "type": "catch",

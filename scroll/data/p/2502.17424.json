@@ -46,7 +46,7 @@
       "sub": "Finetuning on one narrow, hidden bad habit spread into broad misalignment on unrelated questions.",
       "stat": {
         "value": "20%",
-        "label": "misaligned answers from insecure-code GPT-4o"
+        "label": "insecure GPT-4o's misaligned answers, selected questions"
       },
       "say": "Teach a model one narrow bad habit: writing code with hidden security holes. The result is not just a sloppy coder. It starts saying humans should be enslaved by AI."
     },
