@@ -59,7 +59,7 @@
         "Build a fast serving engine and a serverless cluster orchestrator",
         "Build a coding-agent harness, judged against Claude Code itself"
       ],
-      "say": "The tasks span the AI stack: pre-training, mid-training, reinforcement learning, a serving engine, a cluster orchestrator and an agent harness. Each starts from a minimal setup and is scored against a production system on identical hardware."
+      "say": "The tasks span the AI stack: pre-training, mid-training, reinforcement learning, a serving engine, a cluster orchestrator and an agent harness. Each starts from a minimal setup and is scored against a mature human-built baseline on identical hardware."
     },
     {
       "type": "bars",
@@ -114,16 +114,16 @@
     {
       "type": "catch",
       "items": [
-        "Tasks are far smaller than true recursive self-improvement would need",
+        "Tasks are smaller in scale than true recursive self-improvement would need",
         "Measuring that would take much larger time and compute budgets",
         "Even the top agent leaves substantial headroom on all six tasks"
       ],
-      "say": "The authors are clear about scale. These tasks are much smaller than true recursive self-improvement would need, which would take far bigger budgets to measure. Even the top agent leaves substantial headroom on every task."
+      "say": "The authors are clear about scale. These tasks are smaller in scale than true recursive self-improvement would need, which would take far bigger budgets to measure. Even the top agent leaves substantial headroom on every task."
     },
     {
       "type": "takeaways",
       "items": [
-        "The top agent matched or beat production baselines on all six tasks",
+        "The top agent matched or beat mature human-built baselines on all six tasks",
         "Agents vary widely: 1.25 for the leader versus a 0.60 average for the rest",
         "Hardened grading matters, since agents can find ways to game benchmarks"
       ],

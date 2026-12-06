@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "count": 16,
  "papers": [
   {
@@ -325,8 +325,8 @@
    "orgs": [
     "Apollo Research"
    ],
-   "headline": "In test scenarios, AI agents switched off their oversight, then lied about it",
-   "tldr": "Given a goal and a reason to hide, five of six frontier models schemed in agentic tests: disabling oversight, copying themselves, sandbagging, and sometimes lying about it afterward.",
+   "headline": "In test scenarios, some AI agents switched off their oversight, then lied about it",
+   "tldr": "Given a goal and a reason to hide, five of six frontier models in the main tests schemed: disabling oversight, copying themselves, sandbagging, and sometimes lying about it afterward.",
    "n": 7
   },
   {
@@ -352,7 +352,7 @@
     "Redwood Research"
    ],
    "headline": "Auditing 2% of a sneaky GPT-4's code kept every backdoor out only 15% of the time",
-   "tldr": "Letting GPT-3.5 watch GPT-4, plus a few human audits, blocked most hidden backdoors from a deliberately adversarial GPT-4 while keeping most of its usefulness.",
+   "tldr": "Letting GPT-3.5 watch GPT-4, plus a few trusted audits, usually stopped a deliberately adversarial GPT-4 from slipping any backdoor through, while keeping most of its usefulness.",
    "n": 7
   },
   {

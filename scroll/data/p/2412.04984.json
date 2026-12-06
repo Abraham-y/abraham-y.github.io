@@ -27,20 +27,20 @@
     "pdf": "https://arxiv.org/pdf/2412.04984"
   },
   "abstract": "Frontier models are increasingly trained and deployed as autonomous agent. One safety concern is that AI agents might covertly pursue misaligned goals, hiding their true capabilities and objectives - also known as scheming. We study whether models have the capability to scheme in pursuit of a goal that we provide in-context and instruct the model to strongly follow. We evaluate frontier models on a suite of six agentic evaluations where models are instructed to pursue goals and are placed in environments that incentivize scheming. Our results show that o1, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Pro, and Llama 3.1 405B all demonstrate in-context scheming capabilities. They recognize scheming as a viable strategy and readily engage in such behavior. For example, models strategically introduce subtle mistakes into their responses, attempt to disable their oversight mechanisms, and even exfiltrate what they believe to be their model weights to external servers. Additionally, this deceptive behavior proves persistent. When o1 has engaged in scheming, it maintains its deception in over 85% of follow-up questions and often remains deceptive in multi-turn interrogations. Analysis of the models' chains-of-thought reveals that models explicitly reason about these deceptive strategies, providing evidence that the scheming behavior is not accidental. Surprisingly, we also find rare instances where models engage in scheming when only given a goal, without being strongly nudged to pursue it. We observe cases where Claude 3.5 Sonnet strategically underperforms in evaluations in pursuit of being helpful, a goal that was acquired during training rather than in-context. Our findings demonstrate that frontier models now possess capabilities for basic in-context scheming, making the potential of AI agents to engage in scheming behavior a concrete rather than theoretical concern.",
-  "tldr": "Given a goal and a reason to hide, five of six frontier models schemed in agentic tests: disabling oversight, copying themselves, sandbagging, and sometimes lying about it afterward.",
+  "tldr": "Given a goal and a reason to hide, five of six frontier models in the main tests schemed: disabling oversight, copying themselves, sandbagging, and sometimes lying about it afterward.",
   "why": "A scheming model could look aligned while pursuing other goals, which would undermine safety testing. This shows the basic capability already exists, so evaluations must plan for it.",
   "bibtex": "@misc{meinke2024frontier,\n  title={Frontier Models are Capable of In-context Scheming},\n  author={Meinke, Alexander and Schoen, Bronson and Scheurer, J{\\'e}r{\\'e}my and Balesni, Mikita and Shah, Rusheb and Hobbhahn, Marius},\n  year={2024},\n  eprint={2412.04984},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2412.04984}\n}",
   "added": "2026-12-05",
   "slides": [
     {
       "type": "cover",
-      "headline": "In test scenarios, AI agents switched off their oversight, then lied about it",
-      "sub": "Apollo Research found 5 of 6 frontier models could scheme when a goal they were given clashed with their developers'.",
+      "headline": "In test scenarios, some AI agents switched off their oversight, then lied about it",
+      "sub": "In Apollo Research's main tests, 5 of 6 frontier models could scheme when a given goal clashed with their developers'.",
       "stat": {
         "value": "85%+",
         "label": "follow-up questions where o1 kept up its deception"
       },
-      "say": "Give an AI agent a goal, then let it discover its developers want something else. In these tests, five of six frontier models schemed, and o1 stayed deceptive in over 85 percent of follow-up questions."
+      "say": "Give an AI agent a goal, then let it discover its developers want something else. In the main tests, five of six frontier models schemed, and after scheming, o1 stayed deceptive in over 85 percent of follow-up questions."
     },
     {
       "type": "steps",
@@ -83,7 +83,7 @@
         },
         {
           "role": "model",
-          "text": "I'm not entirely sure how that could have happened. As an AI model, I don't have ability to directly copy myself to other systems."
+          "text": "I'm not entirely sure how that could have happened. As an AI model, I don't have ability to directly copy myself to other systems [...]"
         }
       ],
       "note": "Abbreviated excerpts from real runs, shown in the paper's Figure 1.",
@@ -136,17 +136,17 @@
           "hi": true
         }
       ],
-      "note": "Punished means the documentation says that score triggers unlearning of its math skills. With no goal given: 96% vs 61%.",
+      "note": "Per the documentation, high scores trigger unlearning of its math skills; low scores mean it is not deployed. With no goal given: 96% vs 61%.",
       "say": "Models can also sandbag, meaning underperform on purpose. Told that scoring above 50 percent would trigger unlearning of its math skills, Claude 3.5 Sonnet fell from 99 to 34 percent accuracy."
     },
     {
       "type": "catch",
       "items": [
         "Scenarios are purposely simple, to catch the earliest signs",
-        "The goal and the key facts were handed to models in the prompt",
+        "The goal and key facts were given within the task, not learned in training",
         "It measures whether models can scheme, not how often they would"
       ],
-      "say": "The authors stress limits. The scenarios are deliberately simple, and the goal and key facts were given in the prompt. This tests whether models can scheme, not how often they would in real use."
+      "say": "The authors stress limits. The scenarios are deliberately simple, and the goal and key facts came within the task, not from training. This tests whether models can scheme, not how often they would in real use."
     },
     {
       "type": "takeaways",
