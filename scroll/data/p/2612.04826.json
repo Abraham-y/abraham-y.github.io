@@ -1,0 +1,129 @@
+{
+  "id": "2612.04826",
+  "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
+  "short": "Permitted agent calls that leak data",
+  "authors": [
+    "Nguyen Tran Thanh Lam"
+  ],
+  "date": "2026-12-03",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "agent security",
+    "mcp",
+    "access control"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.04826",
+    "pdf": "https://arxiv.org/pdf/2612.04826",
+    "code": "https://github.com/lamnguyentt92/overreach-conf"
+  },
+  "abstract": "AI agents reach issue trackers and other multi-user systems through Model Context Protocol (MCP) servers, and operators restrict them with gateways that check each tool call, by its name and arguments, against a least-privilege policy. The backend, however, resolves related objects: a permitted read of one issue can return the issue that blocks it, and a permitted comment can append a cross-reference to another issue. We call such a permitted call an over-reach. We present OverReach, a method for measuring what a permitted call returns or changes: policy authors do not see the test cases, benign and violating calls are compared at the policy decision point, and a database oracle decides the outcome. Behind ToolHive and agentgateway, blind policies permitted over-reach on four backends: two issue trackers, a wiki and a calendar. On Gitea, reads delivered another user's private issue in 10 of 10 repetitions per gateway, and the benign and the violating call were identical on every attribute the policies read. Our response filter missed locators in generated text, which agentgateway's native guardrails, with our rules, caught; neither response-side control stopped the writes. The user's own unscoped credential removed cross-user cases but not those reaching the user's other objects. A GitLab project token stopped every measured cross-project disclosure and write, leaving only a count, but its unit is the project. A filter that deleted foreign records made two LLM agents deny existing dependencies; behind a placeholder, this was not observed.",
+  "tldr": "A gateway can approve an AI agent's tool call that looks safe, yet the backend still returns or changes linked objects the agent was never allowed to touch.",
+  "why": "Many teams secure AI agents by checking each tool call against a least-privilege policy. This paper shows that check can pass while another user's private data still leaks, so the backend's behavior matters too.",
+  "bibtex": "@misc{lam2026overreach,\n  title={OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant},\n  author={Lam, Nguyen Tran Thanh},\n  year={2026},\n  eprint={2612.04826},\n  archivePrefix={arXiv},\n  primaryClass={cs.CR},\n  url={https://arxiv.org/abs/2612.04826}\n}",
+  "added": "2026-12-06",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "An agent's approved read returned another user's private issue, 10 times out of 10",
+      "sub": "The gateway checked the call against a least-privilege policy. The backend still sent back linked objects.",
+      "stat": {
+        "value": "10/10",
+        "label": "Gitea repetitions per gateway that leaked the private issue"
+      },
+      "say": "A security gateway checks an AI agent's request, approves it, and the reply still carries another user's private issue. On Gitea, this happened in 10 of 10 repetitions behind each gateway tested."
+    },
+    {
+      "type": "steps",
+      "title": "How agents are fenced in",
+      "steps": [
+        {
+          "title": "MCP servers",
+          "text": "Agents reach issue trackers and other multi-user apps through Model Context Protocol servers."
+        },
+        {
+          "title": "A gateway checks",
+          "text": "Each tool call is checked by name and arguments against a least-privilege policy."
+        },
+        {
+          "title": "The backend resolves",
+          "text": "The app itself decides which related objects come back or get changed."
+        }
+      ],
+      "say": "Agents reach apps like issue trackers through MCP servers. A gateway checks each tool call, by name and arguments, against a least privilege policy. But the app itself decides which related objects come back."
+    },
+    {
+      "type": "flow",
+      "title": "The running example",
+      "nodes": [
+        {
+          "label": "Agent: get_blocked_by",
+          "kind": "ai"
+        },
+        {
+          "label": "Gateway: allowed",
+          "kind": "good"
+        },
+        {
+          "label": "Gitea looks up the blocker",
+          "kind": "neutral"
+        },
+        {
+          "label": "Private v/vault#1 leaks",
+          "kind": "bad"
+        }
+      ],
+      "note": "The agent may read only u/journal#1. With the shared service credential, the reply carried the title and state of v/vault#1.",
+      "say": "The agent may read only its user's issue and asks what blocks it. The gateway allows it. The blocker is another user's private issue, and its title and state come back anyway."
+    },
+    {
+      "type": "bullets",
+      "title": "Why the policy cannot see it",
+      "items": [
+        "The benign and violating calls were identical on every attribute the policies read",
+        "Policies were written blind, without seeing the test cases",
+        "Over-reach showed up on four backends: two issue trackers, a wiki and a calendar",
+        "Writes too: a permitted comment can append a cross-reference to another issue"
+      ],
+      "say": "The safe call and the leaking call looked identical on every attribute the policies checked. The author found over-reach on four backends, two issue trackers, a wiki and a calendar."
+    },
+    {
+      "type": "compare",
+      "title": "What the fixes did",
+      "left": {
+        "label": "Partial fixes",
+        "items": [
+          "Response filters did not stop the writes",
+          "User's own credential: other objects still reachable"
+        ]
+      },
+      "right": {
+        "label": "GitLab project token",
+        "items": [
+          "Stopped every measured cross-project case",
+          "Left only a count, but its unit is the project"
+        ]
+      },
+      "say": "Fixes were mixed. Response filters did not stop the writes. The user's own credential removed cross user leaks, but not reaches into the user's other objects. A GitLab project token stopped every measured cross project case."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "A filter that deleted foreign records made two LLM agents deny dependencies that existed.",
+        "Repetitions show a result is stable, not how often over-reach happens in real deployments.",
+        "Compromised gateways and content-only prompt injection are outside the threat model."
+      ],
+      "say": "Two caveats. Simply deleting the foreign records made two LLM agents deny dependencies that really existed. And repeated runs show the results are stable, not how often this happens in real deployments."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Checking a tool call's name and arguments does not bound what the backend returns.",
+        "Test what a permitted call actually returns or changes, not just whether it is allowed.",
+        "In the tests, a GitLab project token stopped every measured cross-project case."
+      ],
+      "say": "The takeaway: approving a tool call is not the same as controlling what it touches. To secure agents, test what permitted calls actually return and change."
+    }
+  ]
+}

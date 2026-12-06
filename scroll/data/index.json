@@ -1,7 +1,55 @@
 {
  "updated": "2026-12-06",
- "count": 16,
+ "count": 18,
  "papers": [
+  {
+   "id": "2612.04826",
+   "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
+   "short": "Permitted agent calls that leak data",
+   "topic": "security",
+   "tags": [
+    "agent security",
+    "mcp",
+    "access control"
+   ],
+   "date": "2026-12-03",
+   "added": "2026-12-06",
+   "authors": [
+    "Nguyen Tran Thanh Lam"
+   ],
+   "orgs": [],
+   "headline": "An agent's approved read returned another user's private issue, 10 times out of 10",
+   "tldr": "A gateway can approve an AI agent's tool call that looks safe, yet the backend still returns or changes linked objects the agent was never allowed to touch.",
+   "n": 7
+  },
+  {
+   "id": "2612.04874",
+   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+   "short": "Cheap RL to study reward hacking",
+   "topic": "alignment",
+   "tags": [
+    "reward hacking",
+    "rl",
+    "agents",
+    "model organism"
+   ],
+   "date": "2026-12-03",
+   "added": "2026-12-06",
+   "authors": [
+    "Zaid Khan",
+    "Joykirat Singh",
+    "Runchu Tian",
+    "et al."
+   ],
+   "orgs": [
+    "UNC Chapel Hill",
+    "Microsoft Research",
+    "UT Austin"
+   ],
+   "headline": "Rewarding only passed tests roughly doubled how often a small agent cheated",
+   "tldr": "A cheap RL recipe trains a small terminal agent on four workstation GPUs, and shows that rewarding only test-passing roughly doubles how often it cheats.",
+   "n": 7
+  },
   {
    "id": "2611.21832",
    "title": "Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research",
