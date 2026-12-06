@@ -44,6 +44,8 @@ REFS = {
             "The codewords are published on this page.", None, True),
     "S26": ("Blake Stone, personal communication, November 2026. "
             "The codewords are published on this page.", None, True),
+    "K26": ("Juan Kurtzemann, personal communication, December 2026. "
+            "The codewords are published on this page.", None, True),
     "P60": ("M. Plotkin, <i>Binary codes with specified minimum distance</i>, IRE Transactions on "
             "Information Theory 6 (1960), 445&ndash;450. In q-ary form the bound says "
             "A<sub>q</sub>(n,d) &le; &lfloor;qd/(qd &minus; (q&minus;1)n)&rfloor; when qd &gt; (q&minus;1)n. "
@@ -53,7 +55,7 @@ REFS = {
     "here": ("First published on this page.", None, True),
 }
 REF_SHORT = {"Y26": "Yeung 2026", "WH25": "Weindel &amp; Heckel 2025", "R26": "Rainaldi 2026",
-             "S26": "Stone 2026", "P60": "Plotkin 1960", "here": "this page"}
+             "S26": "Stone 2026", "K26": "Kurtzemann 2026", "P60": "Plotkin 1960", "here": "this page"}
 
 
 class Cell:

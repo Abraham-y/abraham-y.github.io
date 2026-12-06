@@ -1,0 +1,32 @@
+# fixed-length edit-metric code, abrahamyeung.com/edit-codes/
+# q = 4
+# n = 12
+# d = 9
+# size = 16
+# sha256(codewords) = 2ca8aa88dd9eb54daf70cb5c2337f41b785fbe71ccf89cecccacaff6ca637037
+# original header:
+# | quaternary edit-metric code, minimum Levenshtein distance 9
+# | n = 12
+# | d = 9
+# | q = 4
+# | size = 16
+# | found by Juan Kurtzemann, sent to A. Yeung by email, 2 December 2026; in his words, with AI (Claude) and computer search
+# | structure: each symbol of a length-4 code written three times
+# | checked here 2026-12-02: results/external/kurtzemann/verify_E4_kurtzemann_2026-12-02.log (letters A=0 C=1 G=2 T=3)
+# | sha256(codewords) = 2ca8aa88dd9eb54daf70cb5c2337f41b785fbe71ccf89cecccacaff6ca637037
+000000333000
+000111000111
+000222222333
+000333111222
+111000000222
+111111333333
+111222111111
+111333222000
+222000111333
+222111222222
+222222000000
+222333333111
+333000222111
+333111111000
+333222333222
+333333000333

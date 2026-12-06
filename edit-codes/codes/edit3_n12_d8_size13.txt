@@ -1,0 +1,28 @@
+# fixed-length edit-metric code, abrahamyeung.com/edit-codes/
+# q = 3
+# n = 12
+# d = 8
+# size = 13
+# sha256(codewords) = a7af346ab551af9d704ebf0a666f5a0911a6d574b43077ed774ce535829dbef2
+# original header:
+# | ternary edit-metric code, minimum Levenshtein distance 8
+# | n = 12
+# | d = 8
+# | q = 3
+# | size = 13
+# | each symbol of an E3(6,4) code of size 13 (word_tabu seed 1, 60 s) written twice: the repetition construction in Juan Kurtzemann's email of 2 December 2026, applied to q = 3
+# | checked here 2026-12-02: results/external/verify_E3_n12_d8_rep_2026-12-02.log
+# | sha256(codewords) = a7af346ab551af9d704ebf0a666f5a0911a6d574b43077ed774ce535829dbef2
+000000002211
+000022110000
+001111222200
+002211111111
+110022222222
+111100221111
+111111110022
+112222000011
+220000111122
+220011220011
+221100000000
+222211002222
+222222221100
