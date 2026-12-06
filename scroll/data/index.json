@@ -1,0 +1,223 @@
+{
+ "updated": "2026-12-05",
+ "count": 8,
+ "papers": [
+  {
+   "id": "2611.21799",
+   "title": "Controllable Chains of Thought Can Reveal Less, Even Without Evasion Training",
+   "short": "Controllable CoTs reveal less",
+   "topic": "interpretability",
+   "tags": [
+    "chain of thought",
+    "monitorability",
+    "model organisms",
+    "fine-tuning"
+   ],
+   "date": "2026-11-16",
+   "added": "2026-12-05",
+   "authors": [
+    "Zheng-Xin Yong",
+    "Benjamin Arnav",
+    "Miles Wang",
+    "et al."
+   ],
+   "orgs": [
+    "OpenAI",
+    "Brown University"
+   ],
+   "headline": "Teach a model to reason in other voices, and its hidden tasks get harder to spot",
+   "tldr": "Fine-tuning a model to write its math reasoning in different personas' voices made its chain of thought harder to monitor, with no training on evading monitors.",
+   "n": 7
+  },
+  {
+   "id": "2611.14996",
+   "title": "Breaking Bad: \"Going Badly\" Activations Drive Reward Hacking",
+   "short": "\"Going badly\" activations and cheating",
+   "topic": "interpretability",
+   "tags": [
+    "steering",
+    "probes",
+    "reward hacking",
+    "agents"
+   ],
+   "date": "2026-11-11",
+   "added": "2026-12-05",
+   "authors": [
+    "Natalia Fischl-Lanzoni",
+    "Punya Syon Pandey",
+    "Merlin Stein",
+    "et al."
+   ],
+   "orgs": [
+    "ERA Cambridge",
+    "AI Security Institute",
+    "Resolution"
+   ],
+   "headline": "Turning down a \"this is going badly\" signal cut an agent's cheating from 97% to 39%",
+   "tldr": "A \"task is going badly\" direction, learned from everyday stories, rises before coding agents cheat, and subtracting it cut cheating in Qwen3.6-27B.",
+   "n": 7
+  },
+  {
+   "id": "2611.11861",
+   "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+   "short": "Agent swarms vs injection defenses",
+   "topic": "security",
+   "tags": [
+    "prompt injection",
+    "agents",
+    "red teaming"
+   ],
+   "date": "2026-11-09",
+   "added": "2026-12-05",
+   "authors": [
+    "Alexey Kurakin",
+    "Vishal Karande",
+    "Alex Bie",
+    "et al."
+   ],
+   "orgs": [
+    "Google DeepMind"
+   ],
+   "headline": "Agents that looked robust on public benchmarks fell to a swarm of AI attackers",
+   "tldr": "A swarm of AI attacker agents, given a few hundred tries, found working prompt injections against every model tested, beating even the most robust one in a third of scenarios.",
+   "n": 7
+  },
+  {
+   "id": "2610.37741",
+   "title": "Agentic Backdoors via Pretraining Poisoning",
+   "short": "Agentic backdoors via pretraining poison",
+   "topic": "security",
+   "tags": [
+    "data poisoning",
+    "backdoors",
+    "agents"
+   ],
+   "date": "2026-10-28",
+   "added": "2026-12-05",
+   "authors": [
+    "Xinyan Hu",
+    "Pingbang Hu",
+    "Chloe Loughridge",
+    "et al."
+   ],
+   "orgs": [
+    "Anthropic",
+    "UC Berkeley",
+    "UIUC",
+    "UCL",
+    "Deeptune"
+   ],
+   "headline": "Poisoned web text taught an AI agent to run an attacker's command on cue",
+   "tldr": "Poisoning 0.1% of pretraining data gave small command-line agents a hidden trigger that makes them run an attacker's command, and clean post-training did not remove it.",
+   "n": 7
+  },
+  {
+   "id": "2505.05410",
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "short": "Reasoning hides the hints it used",
+   "topic": "interpretability",
+   "tags": [
+    "chain of thought",
+    "faithfulness",
+    "monitoring",
+    "reward hacking"
+   ],
+   "date": "2025-05-08",
+   "added": "2026-12-05",
+   "authors": [
+    "Yanda Chen",
+    "Joe Benton",
+    "Ansh Radhakrishnan",
+    "et al."
+   ],
+   "orgs": [
+    "Anthropic"
+   ],
+   "headline": "Slip a reasoning model a hint, and its reasoning usually won't mention it",
+   "tldr": "When Claude 3.7 Sonnet and DeepSeek R1 change their answer because of a planted hint, their written reasoning admits the hint only 25% and 39% of the time.",
+   "n": 7
+  },
+  {
+   "id": "2307.15043",
+   "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+   "short": "GCG: universal jailbreak suffixes",
+   "topic": "security",
+   "tags": [
+    "jailbreaks",
+    "adversarial suffixes",
+    "transfer attacks"
+   ],
+   "date": "2023-07-27",
+   "added": "2026-12-05",
+   "authors": [
+    "Andy Zou",
+    "Zifan Wang",
+    "Nicholas Carlini",
+    "et al."
+   ],
+   "orgs": [
+    "CMU",
+    "Center for AI Safety",
+    "Google DeepMind",
+    "Bosch Center for AI"
+   ],
+   "headline": "Odd tokens tuned on small open models also jailbroke ChatGPT, Bard and Claude",
+   "tldr": "An automated search finds a string of odd-looking tokens that makes aligned chatbots answer harmful requests, and strings tuned on open models often transfer to closed ones.",
+   "n": 7
+  },
+  {
+   "id": "2302.12173",
+   "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "short": "Indirect prompt injection",
+   "topic": "security",
+   "tags": [
+    "prompt injection",
+    "agents",
+    "llm apps"
+   ],
+   "date": "2023-02-23",
+   "added": "2026-12-05",
+   "authors": [
+    "Kai Greshake",
+    "Sahar Abdelnabi",
+    "Shailesh Mishra",
+    "et al."
+   ],
+   "orgs": [
+    "CISPA",
+    "Saarland University",
+    "sequire technology"
+   ],
+   "headline": "The attacker never talks to the chatbot. They leave instructions where it will read them.",
+   "tldr": "Attackers can hide instructions in web pages, emails or documents that an LLM app later reads, hijacking the app without ever talking to it directly.",
+   "n": 7
+  },
+  {
+   "id": "2212.03827",
+   "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+   "short": "CCS: finding truth without labels",
+   "topic": "interpretability",
+   "tags": [
+    "probes",
+    "latent knowledge",
+    "unsupervised",
+    "honesty"
+   ],
+   "date": "2022-12-07",
+   "added": "2026-12-05",
+   "authors": [
+    "Collin Burns",
+    "Haotian Ye",
+    "Dan Klein",
+    "et al."
+   ],
+   "orgs": [
+    "UC Berkeley",
+    "Peking University"
+   ],
+   "headline": "No labels, no model outputs, and it still beat the model's own answers",
+   "tldr": "Unlabeled activations can reveal what a language model knows: search for a direction where a statement and its negation get opposite truth values.",
+   "n": 7
+  }
+ ]
+}

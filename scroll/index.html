@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Safety Scroll</title>
+<meta name="description" content="Scroll AI safety papers: alignment, interpretability, security and evals, each explained as a short swipeable carousel you can read or listen to, with the full paper one tap away.">
+<meta name="theme-color" content="#0F1A2B">
+<meta property="og:title" content="Safety Scroll">
+<meta property="og:description" content="AI safety papers, one swipe at a time. Read the carousel, listen to it, or open the paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F1A2B'/><rect x='30' y='18' width='40' height='64' rx='8' fill='none' stroke='%23FFD84D' stroke-width='8'/><path d='M42 42l14 8-14 8z' fill='%23FFD84D'/></svg>">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Safety Scroll, back to the top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="2.6"/><path d="M10.4 9.6l4 2.4-4 2.4z"/></svg>
+    <span>Safety Scroll</span>
+  </a>
+  <nav class="chips" id="chips" aria-label="Filter papers"></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-settings" aria-label="Voice settings" title="Voice settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-about" aria-label="About Safety Scroll" title="About">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="feed" class="feed" aria-live="polite"></main>
+
+<div class="hint" id="hint" hidden>
+  <p><b>Swipe up</b> for the next paper and <b>sideways</b> for the next slide. Tap <b>Play</b> to have it read to you.</p>
+  <button class="pill small" id="hint-ok">Got it</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Paper view: the "paper form" -->
+<dialog class="sheet paper" id="paper" aria-labelledby="paper-title">
+  <div class="sheet-body" id="paper-body"></div>
+</dialog>
+
+<!-- Voice settings -->
+<dialog class="sheet small-sheet" id="settings" aria-labelledby="settings-title">
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <h2 id="settings-title">Narration</h2>
+      <button class="icon-btn close" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="muted">Play mode reads each slide aloud with your device's own voices. Voices labelled Premium, Enhanced or Natural sound best; on a Mac or iPhone you can download more in Settings, Accessibility, Spoken Content.</p>
+    <label class="field">
+      <span>Voice</span>
+      <select id="voice-select"></select>
+    </label>
+    <label class="field">
+      <span>Speed <output id="rate-out">1.05×</output></span>
+      <input type="range" id="rate" min="0.8" max="1.6" step="0.05" value="1.05">
+    </label>
+    <label class="check"><input type="checkbox" id="autonext" checked> Keep playing the next paper</label>
+    <button class="pill" id="voice-test">Test voice</button>
+  </div>
+</dialog>
+
+<!-- About -->
+<dialog class="sheet small-sheet" id="about" aria-labelledby="about-title">
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <h2 id="about-title">About Safety Scroll</h2>
+      <button class="icon-btn close" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p>New and landmark AI safety papers, one screen each: alignment, interpretability, security and evals. Swipe through a short explainer, press Play to listen to it, or open the paper.</p>
+    <p class="muted">Explainers are written with AI from the papers themselves and checked against them, but they are summaries: the paper is the source of truth. New papers are added daily.</p>
+    <h3>Keyboard</h3>
+    <ul class="keys">
+      <li><kbd>↑</kbd><kbd>↓</kbd> previous and next paper</li>
+      <li><kbd>←</kbd><kbd>→</kbd> previous and next slide</li>
+      <li><kbd>Space</kbd> play or pause</li>
+      <li><kbd>P</kbd> open the paper, <kbd>S</kbd> save</li>
+    </ul>
+    <p class="muted small">Summaries of arXiv papers for commentary and education, with links to the originals. Figures belong to their authors. Not affiliated with arXiv or Cornell University. Made by <a href="../">Abraham Yeung</a>.</p>
+  </div>
+</dialog>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

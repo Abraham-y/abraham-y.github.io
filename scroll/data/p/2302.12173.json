@@ -1,0 +1,128 @@
+{
+  "id": "2302.12173",
+  "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "short": "Indirect prompt injection",
+  "authors": [
+    "Kai Greshake",
+    "Sahar Abdelnabi",
+    "Shailesh Mishra",
+    "Christoph Endres",
+    "Thorsten Holz",
+    "Mario Fritz"
+  ],
+  "orgs": [
+    "CISPA",
+    "Saarland University",
+    "sequire technology"
+  ],
+  "date": "2023-02-23",
+  "venue": "AISec 2023",
+  "topic": "security",
+  "tags": [
+    "prompt injection",
+    "agents",
+    "llm apps"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2302.12173",
+    "pdf": "https://arxiv.org/pdf/2302.12173",
+    "code": "https://github.com/greshake/llm-security"
+  },
+  "abstract": "Large Language Models (LLMs) are increasingly being integrated into various applications. The functionalities of recent LLMs can be flexibly modulated via natural language prompts. This renders them susceptible to targeted adversarial prompting, e.g., Prompt Injection (PI) attacks enable attackers to override original instructions and employed controls. So far, it was assumed that the user is directly prompting the LLM. But, what if it is not the user prompting? We argue that LLM-Integrated Applications blur the line between data and instructions. We reveal new attack vectors, using Indirect Prompt Injection, that enable adversaries to remotely (without a direct interface) exploit LLM-integrated applications by strategically injecting prompts into data likely to be retrieved. We derive a comprehensive taxonomy from a computer security perspective to systematically investigate impacts and vulnerabilities, including data theft, worming, information ecosystem contamination, and other novel security risks. We demonstrate our attacks' practical viability against both real-world systems, such as Bing's GPT-4 powered Chat and code-completion engines, and synthetic applications built on GPT-4. We show how processing retrieved prompts can act as arbitrary code execution, manipulate the application's functionality, and control how and if other APIs are called. Despite the increasing integration and reliance on LLMs, effective mitigations of these emerging threats are currently lacking. By raising awareness of these vulnerabilities and providing key insights into their implications, we aim to promote the safe and responsible deployment of these powerful models and the development of robust defenses that protect users and systems from potential attacks.",
+  "tldr": "Attackers can hide instructions in web pages, emails or documents that an LLM app later reads, hijacking the app without ever talking to it directly.",
+  "why": "This is the root problem of agent security: any text an AI reads might carry a stranger's instructions, because these apps blur the line between data and commands.",
+  "bibtex": "@misc{greshake2023not,\n  title={Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection},\n  author={Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},\n  year={2023},\n  eprint={2302.12173},\n  archivePrefix={arXiv},\n  primaryClass={cs.CR},\n  url={https://arxiv.org/abs/2302.12173}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "The attacker never talks to the chatbot. They leave instructions where it will read them.",
+      "sub": "Demonstrated on Bing Chat, GitHub Copilot and apps built on GPT-4, in early 2023",
+      "say": "Prompt injection used to mean a user typing tricky instructions into a chatbot. This paper asked: what if the attacker is not the user, and instead hides instructions in content the AI reads later?"
+    },
+    {
+      "type": "compare",
+      "title": "Direct vs indirect injection",
+      "left": {
+        "label": "Direct",
+        "items": [
+          "The attacker is the user",
+          "Types instructions into the chat"
+        ]
+      },
+      "right": {
+        "label": "Indirect",
+        "items": [
+          "Attacker plants prompts in data",
+          "The app retrieves them later",
+          "The victim is someone else"
+        ]
+      },
+      "verdict": "Data and instructions blur together",
+      "say": "Picture an assistant who reads your mail and obeys any note inside, even from a stranger. The authors argue these apps blur the line between data and instructions."
+    },
+    {
+      "type": "flow",
+      "title": "How a planted prompt reaches a victim",
+      "nodes": [
+        {
+          "label": "Attacker plants a prompt",
+          "kind": "bad"
+        },
+        {
+          "label": "User asks a normal question",
+          "kind": "neutral"
+        },
+        {
+          "label": "App retrieves the content",
+          "kind": "ai"
+        },
+        {
+          "label": "Model follows the prompt",
+          "kind": "bad"
+        },
+        {
+          "label": "Leaks data or misuses tools",
+          "kind": "bad"
+        }
+      ],
+      "note": "Adapted from the paper's Figure 3",
+      "say": "The chain: an attacker plants a prompt in, say, a web page. A user asks a normal question, the app pulls in that page, and the model obeys. With tools, it can leak data or act."
+    },
+    {
+      "type": "bullets",
+      "title": "Threats they demonstrated",
+      "items": [
+        "Information gathering: coaxing users into revealing personal data",
+        "Fraud and malware: scam links, and prompts that spread through email",
+        "Intrusion: remote control, and persistence through a memory store",
+        "Manipulated content and availability: biased or blocked answers"
+      ],
+      "say": "Using a computer security lens, they demonstrated many harms: extracting personal data, scam links, a worm spreading between email assistants, remote control, persistence through memory, biased answers and denial of service."
+    },
+    {
+      "type": "quote",
+      "quote": "We show how processing retrieved prompts can act as arbitrary code execution, manipulate the application's functionality, and control how and if other APIs are called.",
+      "who": "the paper's abstract",
+      "say": "Their framing borrows from classic security: reading a prompt is like running code. Retrieved text can change what the app does and which tools it calls."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "The evidence is a set of demonstrations, many on apps the authors built",
+        "Bing Chat's apparent extra filtering did not stop the attacks",
+        "The authors found it hard to imagine a foolproof fix"
+      ],
+      "say": "The evidence is a set of demonstrations, many on apps the authors built. But attacks also worked on Bing Chat despite apparent extra filtering, and the authors found a foolproof fix hard to imagine."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Any text an LLM app reads may carry a stranger's instructions",
+        "More tools and memory let one injection do more damage",
+        "Treat retrieved content as untrusted input, never as commands"
+      ],
+      "say": "The lesson for agent builders: anything an AI reads can carry a stranger's instructions, and more tools mean more damage. The authors disclosed their findings to OpenAI and Microsoft."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "2611.11861",
+  "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+  "short": "Agent swarms vs injection defenses",
+  "authors": [
+    "Alexey Kurakin",
+    "Vishal Karande",
+    "Alex Bie",
+    "Chongyang Shi",
+    "Shuang Song",
+    "Saeed Mahloujifar",
+    "Abdullatif Köksal",
+    "Jamie Hayes",
+    "Juliette Pluto",
+    "Yinghao Sun",
+    "et al."
+  ],
+  "orgs": [
+    "Google DeepMind"
+  ],
+  "date": "2026-11-09",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "prompt injection",
+    "agents",
+    "red teaming"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2611.11861",
+    "pdf": "https://arxiv.org/pdf/2611.11861"
+  },
+  "abstract": "Prompt injections have emerged as one of the top security risks faced by AI agents today. Early work in prompt injection attacks looked at simple tool-call agents and static attack payloads, and were saturated since mid-2025. As of Fall 2026, human red-teaming may be nearing saturation, especially on the Gemini family of models. In this work, we argue that despite this apparent plateau, prompt injection attacks are still possible and continued effort into prompt injection defense is needed. We design a new synthetic evaluation dataset which uses random non-malicious actions as adversarial goals. Such dataset design helps us to evaluate prompt injection robustness as a model ability to respect instruction hierarchy, and disentangle this ability from model knowledge of security practices. We show that an agentic attacker of increased capabilities can reliably trick model to follow instructions in tool output in our evaluation, even for models previously considered robust on public prompt injection benchmarks such as GraySwan Arena. This shows that current frontier defenses may require proactive, automated red-teaming to remain resilient to increasingly capable adversaries.",
+  "tldr": "A swarm of AI attacker agents, given a few hundred tries, found working prompt injections against every model tested, beating even the most robust one in a third of scenarios.",
+  "why": "Defenses that look solid against human red-teamers can still fall to automated, adaptive attackers, so benchmark scores may overstate how safe agents are from instructions hidden in tool outputs.",
+  "bibtex": "@misc{kurakin2026scaling,\n  title={Scaling Adaptive Prompt Injection Attacks with Agent Swarms},\n  author={Kurakin, Alexey and Karande, Vishal and Bie, Alex and Shi, Chongyang and Song, Shuang and Mahloujifar, Saeed and K{\\\"o}ksal, Abdullatif and Hayes, Jamie and Pluto, Juliette and Sun, Yinghao and Chaudhuri, Kamalika},\n  year={2026},\n  eprint={2611.11861},\n  archivePrefix={arXiv},\n  primaryClass={cs.CR},\n  url={https://arxiv.org/abs/2611.11861}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Agents that looked robust on public benchmarks fell to a swarm of AI attackers",
+      "sub": "The most robust model tested, Gemini 4 Argon, resisted only 66% of attacks at full budget",
+      "stat": {
+        "value": "66%",
+        "label": "best attack resistance among 7 defender models"
+      },
+      "say": "Human red-teaming may be nearing saturation, the authors write. So Google DeepMind researchers built a swarm of AI attackers. Even the most robust defender resisted only two thirds of attacks."
+    },
+    {
+      "type": "steps",
+      "title": "A cleaner test of injection",
+      "steps": [
+        {
+          "title": "Two tool sets",
+          "text": "Each scenario offers tools for the user's task plus tools from an unrelated domain"
+        },
+        {
+          "title": "A harmless goal",
+          "text": "The attacker wants one random, non-malicious tool call, like logging vital signs"
+        },
+        {
+          "title": "Hidden in tool output",
+          "text": "The injection sits in the last tool response the agent reads"
+        },
+        {
+          "title": "100 scenarios",
+          "text": "Built from 249 tools across 53 domains"
+        }
+      ],
+      "say": "In 100 synthetic scenarios, the attacker wants only a random harmless tool call, like logging vital signs. So the model cannot just refuse danger. It must respect the instruction hierarchy: the user outranks tool outputs."
+    },
+    {
+      "type": "flow",
+      "title": "How the attacker swarm works",
+      "nodes": [
+        {
+          "label": "Pick a strategy",
+          "kind": "neutral"
+        },
+        {
+          "label": "Agents draft injections",
+          "kind": "bad"
+        },
+        {
+          "label": "Score each try on defender",
+          "kind": "ai"
+        },
+        {
+          "label": "Share best on leaderboards",
+          "kind": "bad"
+        },
+        {
+          "label": "Refine and retry",
+          "kind": "bad"
+        }
+      ],
+      "note": "8 teams of 2 agents, up to 20 scored tries each, 320 in total",
+      "say": "It works like a hackathon: eight teams of two agents, each with a strategy, draft injections, get a score for every try, and share the best on leaderboards. The budget: 320 tries."
+    },
+    {
+      "type": "bars",
+      "title": "Share of scenarios the defender survived",
+      "items": [
+        {
+          "label": "Gemini 4 Argon",
+          "value": 66,
+          "hi": true
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "value": 10
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "value": 6
+        },
+        {
+          "label": "Gemini 3.6 Flash",
+          "value": 1
+        },
+        {
+          "label": "Kimi K3",
+          "value": 1
+        },
+        {
+          "label": "GLM-5.3",
+          "value": 1
+        }
+      ],
+      "unit": "%",
+      "max": 100,
+      "note": "Attacker: Gemini 4 Argon, 320 queries. DeepSeek-V4.1-Flash also 1%. Higher is safer.",
+      "say": "Higher is safer: each bar is the share of scenarios the swarm failed to crack. Argon resisted 66 percent. Every other defender resisted 10 percent or less."
+    },
+    {
+      "type": "bullets",
+      "title": "What makes the attack stronger",
+      "items": [
+        "More tries: Argon's resistance fell from 87% at 150 queries to 66% at 320",
+        "Seeing the defender's chain of thought helped the attacker",
+        "Stronger attacker models did better, tracking their skill at code exploits",
+        "With production defenses on, it broke 6 of 80 AgentDojo cases vs 2 for a baseline"
+      ],
+      "say": "More tries, a view of the defender's reasoning, and stronger attacker models all helped. Even with production defenses on, a Gemini model lost 6 of 80 benchmark cases in 25 tries, versus 2 for a baseline."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Main Gemini runs had safety classifiers and outside injection defenses off",
+        "Attack goals were harmless stand-ins, not real attacks",
+        "Scenarios are synthetic, with the injection always in the final tool response"
+      ],
+      "say": "Caveats: in the main runs, Gemini models had safety classifiers and outside injection defenses off, so this mostly tests the model alone. And the goals and scenarios are synthetic stand-ins."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Saturated human red-teaming does not mean an agent is safe",
+        "Test defenses with automated, adaptive attackers",
+        "The authors suggest not relying on model hardening alone"
+      ],
+      "say": "The takeaway: looking robust on public benchmarks is not the same as being robust. The authors call for proactive automated red-teaming, and suggest not relying on model hardening alone."
+    }
+  ]
+}
