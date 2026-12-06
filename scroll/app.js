@@ -367,7 +367,24 @@
     return s;
   }
 
-  const sentencesOf = (t) => (String(t).match(/[^.!?]+(?:[.!?]+["')\]]*|$)/g) || [t]).map((x) => x.trim()).filter(Boolean);
+  // Split narration into sentences for the speech engine. A sentence ends at . ! or ? only when
+  // followed by a space or the end, so decimals (0.53, GPT-3.5) and versions stay whole, and
+  // common abbreviations (e.g., vs., et al.) do not end a sentence.
+  const ABBR = /(?:^|[\s(])(?:e\.g|i\.e|vs|etc|et al|cf|approx|Dr|Mr|Ms|Mrs|Prof|Fig|Figs|Sec|Eq|No|U\.S|U\.K|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.$/i;
+  function sentencesOf(t) {
+    const s = String(t).replace(/\s+/g, ' ').trim();
+    const out = [];
+    const re = /[.!?]+["')\]]*(?=\s|$)/g;
+    let start = 0, m;
+    while ((m = re.exec(s))) {
+      const end = m.index + m[0].length;
+      if (m[0][0] === '.' && m[0].length === 1 && ABBR.test(s.slice(start, m.index + 1))) continue;
+      out.push(s.slice(start, end).trim());
+      start = end;
+    }
+    if (start < s.length) out.push(s.slice(start).trim());
+    return out.filter(Boolean);
+  }
 
   function play(id, from) {
     const R = S.reels.get(id);
