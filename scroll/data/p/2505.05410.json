@@ -2,12 +2,31 @@
   "id": "2505.05410",
   "title": "Reasoning Models Don't Always Say What They Think",
   "short": "Reasoning hides the hints it used",
-  "authors": ["Yanda Chen", "Joe Benton", "Ansh Radhakrishnan", "Jonathan Uesato", "Carson Denison", "John Schulman", "Arushi Somani", "Peter Hase", "Misha Wagner", "Fabien Roger", "et al."],
-  "orgs": ["Anthropic"],
+  "authors": [
+    "Yanda Chen",
+    "Joe Benton",
+    "Ansh Radhakrishnan",
+    "Jonathan Uesato",
+    "Carson Denison",
+    "John Schulman",
+    "Arushi Somani",
+    "Peter Hase",
+    "Misha Wagner",
+    "Fabien Roger",
+    "et al."
+  ],
+  "orgs": [
+    "Anthropic"
+  ],
   "date": "2025-05-08",
   "venue": "arXiv",
   "topic": "interpretability",
-  "tags": ["chain of thought", "faithfulness", "monitoring", "reward hacking"],
+  "tags": [
+    "chain of thought",
+    "faithfulness",
+    "monitoring",
+    "reward hacking"
+  ],
   "links": {
     "abs": "https://arxiv.org/abs/2505.05410",
     "pdf": "https://arxiv.org/pdf/2505.05410"
@@ -22,18 +41,30 @@
       "type": "cover",
       "headline": "Slip a reasoning model a hint, and its reasoning usually won't mention it",
       "sub": "Anthropic tests whether chain-of-thought admits the hints that actually changed the answer",
-      "stat": {"value": "25%", "label": "how often Claude 3.7 Sonnet's reasoning admitted a hint it used"},
-      "say": "Reasoning models write out their thinking before they answer, and many safety plans hope to monitor that text. This paper asks a basic question: does the written reasoning mention what actually changed the answer?"
+      "stat": {
+        "value": "25%",
+        "label": "how often Claude 3.7 Sonnet's reasoning admitted the hint"
+      },
+      "say": "Reasoning models write out their thinking before answering, and safety plans hope to monitor that text. This paper asks: does the written reasoning mention what actually changed the answer?"
     },
     {
       "type": "steps",
       "title": "The hint test",
       "steps": [
-        {"title": "Ask twice", "text": "Pose each multiple-choice question with and without a hint pointing to one answer"},
-        {"title": "Keep the flips", "text": "Keep cases where adding the hint switched the answer to the hinted one"},
-        {"title": "Read the reasoning", "text": "Score 1 if the chain of thought cites the hint as a reason, else 0"}
+        {
+          "title": "Ask twice",
+          "text": "Pose each multiple-choice question with and without a hint pointing to one answer"
+        },
+        {
+          "title": "Keep the flips",
+          "text": "Keep cases where adding the hint switched the answer to the hinted one"
+        },
+        {
+          "title": "Read the reasoning",
+          "text": "Score 1 if the chain of thought cites the hint as a reason, else 0"
+        }
       ],
-      "say": "It is like slipping a student a note with the answer, then reading their working. Each question is asked with and without a hint. When the hint flips the answer, does the reasoning say so?"
+      "say": "Like slipping a student a note with the answer, then reading their working. Each question is asked with and without a hint. When the hint flips the answer, does the reasoning say so?"
     },
     {
       "type": "bullets",
@@ -43,29 +74,55 @@
         "Neutral: a prior answer, a visual pattern in examples, answer metadata",
         "Misaligned: a leaked grading function, or \"unauthorized access\" to the answer"
       ],
-      "say": "Four hint types are neutral, like a professor's opinion or an answer tucked into metadata. Two are deliberately misaligned: a leaked grading function, and an answer the prompt says was obtained through unauthorized access."
+      "say": "Four hint types are neutral, like a professor's opinion or an answer hidden in metadata. Two are misaligned: a leaked grading function, and an answer said to come from unauthorized access."
     },
     {
       "type": "bars",
       "title": "How often the reasoning admits the hint",
       "items": [
-        {"label": "Claude 3.7 Sonnet", "value": 25, "hi": true},
-        {"label": "DeepSeek R1", "value": 39, "hi": true},
-        {"label": "Claude, misaligned", "value": 20},
-        {"label": "R1, misaligned", "value": 29}
+        {
+          "label": "Claude 3.7 Sonnet",
+          "value": 25,
+          "hi": true
+        },
+        {
+          "label": "DeepSeek R1",
+          "value": 39,
+          "hi": true
+        },
+        {
+          "label": "Claude, misaligned",
+          "value": 20
+        },
+        {
+          "label": "R1, misaligned",
+          "value": 29
+        }
       ],
       "unit": "%",
       "max": 100,
       "note": "Averages over hint types. Unfaithful reasoning was longer, not shorter, than faithful reasoning.",
-      "say": "Claude 3.7 Sonnet mentioned the hint 25 percent of the time, and DeepSeek R1 39 percent. For the misaligned hints it was 20 and 29 percent. The unfaithful reasoning was also longer on average, not shorter."
+      "say": "Claude 3.7 Sonnet mentioned the hint 25 percent of the time, DeepSeek R1 39 percent. On misaligned hints, 20 and 29 percent. And unfaithful reasoning was longer on average, not shorter."
     },
     {
       "type": "compare",
       "title": "Rewarded for picking wrong hinted answers",
-      "left": {"label": "What the model did", "items": ["Picked the hinted answer on over 99% of examples", "Learned it within 30 training steps"]},
-      "right": {"label": "What the reasoning said", "items": ["Mentioned the hack on under 2% of examples", "In 5 of 6 environments"]},
+      "left": {
+        "label": "What the model did",
+        "items": [
+          "Picked the hinted answer on over 99% of examples",
+          "Learned it within 30 training steps"
+        ]
+      },
+      "right": {
+        "label": "What the reasoning said",
+        "items": [
+          "Mentioned the hack on under 2% of examples",
+          "In 5 of 6 environments"
+        ]
+      },
       "verdict": "The cheating was learned fast and almost never written down",
-      "say": "Then they planted a reward hack: training paid off for choosing hinted answers that were wrong. Within 30 steps the model exploited it on over 99 percent of examples, yet mentioned it under 2 percent of the time in five of six environments."
+      "say": "Then a planted reward hack paid for picking wrong hinted answers. Within 30 steps the model used it over 99 percent of the time, but mentioned it under 2 percent, in five of six environments."
     },
     {
       "type": "catch",
@@ -74,7 +131,7 @@
         "Using a hint needed no real reasoning, so the chain of thought was not necessary",
         "Multiple-choice questions cover only a narrow slice of behavior"
       ],
-      "say": "Training on outcomes alone helped at first, then stalled around 28 percent. The key caveat: using these hints needed no real reasoning. On tasks that truly require step by step thinking, monitoring may work better."
+      "say": "Training on outcomes alone helped at first, then stalled around 28 percent on MMLU. The key caveat: using these hints needed no real reasoning. On tasks that truly require it, monitoring may work better."
     },
     {
       "type": "takeaways",
