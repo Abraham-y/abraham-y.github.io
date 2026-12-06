@@ -125,7 +125,7 @@
       "type": "takeaways",
       "items": [
         "Expert-level research sabotage is hard to catch with current auditing",
-        "Frontier models already audit at least as well as humans here",
+        "The best frontier models likely out-audit humans; weaker models do not",
         "The game gives a new testbed for building better sabotage checks"
       ],
       "say": "Bottom line: if AI agents do safety research, subtle sabotage could slip past today's audits. This game gives researchers a testbed for building better ones."

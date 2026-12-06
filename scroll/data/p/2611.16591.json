@@ -123,7 +123,7 @@
     {
       "type": "takeaways",
       "items": [
-        "The top agent built core AI systems at or above production baselines",
+        "The top agent matched or beat production baselines on all six tasks",
         "Agents vary widely: 1.25 for the leader versus a 0.60 average for the rest",
         "Hardened grading matters, since agents can find ways to game benchmarks"
       ],

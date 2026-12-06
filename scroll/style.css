@@ -161,7 +161,8 @@ svg { display: block; }
 .s-cover .stat span { color: var(--fog); font-size: 0.8em; line-height: 1.25; }
 .s-cover .swipe { margin-left: auto; color: var(--fog-2); font-size: 0.86em; font-weight: 400; display: flex; align-items: center; gap: 0.15em; }
 .s-cover .swipe svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; }
-.stage.playing .s-cover .swipe { display: none; }
+.stage.playing .s-cover .swipe, .swiped .s-cover .swipe { display: none; }
+.s-cover .tag { flex-wrap: nowrap; white-space: nowrap; }
 
 /* bullets, catch, takeaways */
 .list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2.8cqh; }

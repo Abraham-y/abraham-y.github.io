@@ -48,7 +48,8 @@
     const [y, m, d] = (iso || '').split('-').map(Number);
     if (!y) return '';
     const age = (Date.now() - Date.UTC(y, m - 1, d)) / 864e5;
-    return age < 75 ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${y}`;
+    if (age >= 75) return `${MONTHS[m - 1]} ${y}`;
+    return y === new Date().getFullYear() ? `${MONTHS[m - 1]} ${d}` : `${MONTHS[m - 1]} ${d}, ${y}`;
   }
   const fmtNum = (v) => (Math.abs(v) >= 100 || Number.isInteger(v) ? String(Math.round(v * 10) / 10) : String(+v.toFixed(2)));
   function byline(p) {
@@ -173,6 +174,7 @@
     const R = { id, el, card: c, stage, deck: $('.deck', stage), prog: $$('.progress span', stage), cap: $('.caption', stage), i: 0, prog_at: 0 };
     S.reels.set(id, R);
     R.deck.addEventListener('scroll', () => onDeckScroll(R), { passive: true });
+    if (store.get('swiped', false)) document.body.classList.add('swiped');
     R.deck.addEventListener('click', (e) => onDeckClick(R, e));
     $$('.eq', R.deck).forEach(renderTex);
     markSlide(R, 0);
@@ -188,7 +190,7 @@
     let h = '';
     switch (t) {
       case 'cover': {
-        const fresh = (Date.now() - Date.parse(c.added)) / 864e5 < 3;
+        const fresh = (Date.now() - Date.parse(c.date)) / 864e5 < 10;
         h = `<div class="tag"><i></i><span>${esc(TNAME[c.topic] || c.topic)}</span><time datetime="${esc(c.date)}">${fmtDate(c.date)}${fresh ? ', new' : ''}</time><span class="swipe" aria-hidden="true">Swipe ${ICON.chev}</span></div>
           <div class="grow"><p class="headline">${esc(s.headline)}</p>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}</div>
           ${s.stat ? `<div class="stat"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}`;
@@ -312,6 +314,7 @@
     const i = Math.round(R.deck.scrollLeft / Math.max(1, R.deck.clientWidth));
     if (i === R.i) return;
     markSlide(R, i);
+    if (i > 0 && !document.body.classList.contains('swiped')) { document.body.classList.add('swiped'); store.set('swiped', true); }
     // a swipe by hand while playing restarts narration on that slide
     if (S.playing && P.reel === R && Date.now() - (R.auto || 0) > 700) play(R.id, i);
   }
