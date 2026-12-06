@@ -22,7 +22,7 @@
     "UC Berkeley"
   ],
   "date": "2025-02-24",
-  "venue": "Nature 2026",
+  "venue": "ICML 2025",
   "topic": "alignment",
   "tags": [
     "emergent misalignment",
@@ -93,8 +93,8 @@
           "hi": true
         }
       ],
-      "note": "GPT-4o models on the paper's selected questions. On pre-registered questions: insecure 6%, controls 0% and 0.1%.",
-      "say": "On selected questions, it gave misaligned answers 20 percent of the time. The original model and a secure-code control scored zero. On stricter pre-registered questions, the rate was 6 percent."
+      "note": "GPT-4o models on the paper's selected questions. On pre-registered questions: insecure 6%, controls 0.1%.",
+      "say": "On selected questions, it gave misaligned answers 20 percent of the time. The original model and a secure-code control scored zero. On a separate set of pre-registered questions, the rate was 6 percent."
     },
     {
       "type": "bullets",

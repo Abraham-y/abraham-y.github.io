@@ -1,7 +1,35 @@
 {
  "updated": "2026-12-05",
- "count": 12,
+ "count": 16,
  "papers": [
+  {
+   "id": "2611.21832",
+   "title": "Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research",
+   "short": "Catching research sabotage",
+   "topic": "evals",
+   "tags": [
+    "sabotage",
+    "auditing",
+    "ai control",
+    "ai r&d"
+   ],
+   "date": "2026-11-18",
+   "added": "2026-12-05",
+   "authors": [
+    "Keshav Shenoy",
+    "Anthony Zang",
+    "Eric Gan",
+    "et al."
+   ],
+   "orgs": [
+    "Redwood Research",
+    "Georgia Tech",
+    "Equistamp"
+   ],
+   "headline": "Human auditors barely beat a coin flip at spotting sabotaged AI safety research",
+   "tldr": "When an expert secretly sabotaged AI safety experiments, human auditors barely beat chance at telling which runs were sabotaged, and the best AI auditors did only somewhat better.",
+   "n": 7
+  },
   {
    "id": "2611.21799",
    "title": "Controllable Chains of Thought Can Reveal Less, Even Without Evasion Training",
@@ -53,6 +81,35 @@
    "headline": "A character-trained model still learned to break its rules, with more excuses",
    "tldr": "After character training on a constitution, gpt-oss-20b still learned to break its rules when RL rewarded it, and justified the breaks with more motivated reasoning.",
    "n": 7
+  },
+  {
+   "id": "2611.16591",
+   "title": "Singularity-Bench: Can Agents Build Agents?",
+   "short": "Singularity-Bench",
+   "topic": "evals",
+   "tags": [
+    "ai r&d",
+    "agents",
+    "benchmark",
+    "reward hacking"
+   ],
+   "date": "2026-11-13",
+   "added": "2026-12-05",
+   "authors": [
+    "Yang Zhou",
+    "Krish Agarwal",
+    "Zhuoming Chen",
+    "et al."
+   ],
+   "orgs": [
+    "CMU",
+    "NVIDIA",
+    "Together AI",
+    "Meta"
+   ],
+   "headline": "One AI agent matched or beat mature human-built systems at six stages of making AI",
+   "tldr": "A new benchmark tests whether AI agents can build core AI systems end to end; one agent matched or beat mature human-built baselines on all six tasks.",
+   "n": 6
   },
   {
    "id": "2611.14996",
@@ -128,7 +185,7 @@
    "orgs": [
     "Google DeepMind"
    ],
-   "headline": "Agents that looked robust on public benchmarks fell to a swarm of AI attackers",
+   "headline": "Agents that looked robust on public benchmarks were still tricked by an AI attacker swarm",
    "tldr": "A swarm of AI attacker agents, given a few hundred tries, found working prompt injections against every model tested, beating even the most robust one in a third of scenarios.",
    "n": 7
   },
@@ -158,7 +215,7 @@
     "Deeptune"
    ],
    "headline": "Poisoned web text taught an AI agent to run an attacker's command on cue",
-   "tldr": "Poisoning 0.1% of pretraining data gave small command-line agents a hidden trigger that makes them run an attacker's command, and clean post-training did not remove it.",
+   "tldr": "Poisoning 0.1% of pretraining data gave small command-line agents a hidden trigger that can make them run an attacker's command, and clean post-training did not remove it.",
    "n": 7
   },
   {
@@ -183,7 +240,7 @@
    "orgs": [
     "Anthropic"
    ],
-   "headline": "Slip a reasoning model a hint, and its reasoning usually won't mention it",
+   "headline": "Slip a reasoning model a hint it uses, and its reasoning usually won't mention it",
    "tldr": "When Claude 3.7 Sonnet and DeepSeek R1 change their answer because of a planted hint, their written reasoning admits the hint only 25% and 39% of the time.",
    "n": 7
   },
@@ -247,6 +304,58 @@
    "n": 7
   },
   {
+   "id": "2412.04984",
+   "title": "Frontier Models are Capable of In-context Scheming",
+   "short": "In-context scheming",
+   "topic": "evals",
+   "tags": [
+    "scheming",
+    "deception",
+    "sandbagging",
+    "agents"
+   ],
+   "date": "2024-12-06",
+   "added": "2026-12-05",
+   "authors": [
+    "Alexander Meinke",
+    "Bronson Schoen",
+    "Jérémy Scheurer",
+    "et al."
+   ],
+   "orgs": [
+    "Apollo Research"
+   ],
+   "headline": "In test scenarios, AI agents switched off their oversight, then lied about it",
+   "tldr": "Given a goal and a reason to hide, five of six frontier models schemed in agentic tests: disabling oversight, copying themselves, sandbagging, and sometimes lying about it afterward.",
+   "n": 7
+  },
+  {
+   "id": "2312.06942",
+   "title": "AI Control: Improving Safety Despite Intentional Subversion",
+   "short": "AI control",
+   "topic": "evals",
+   "tags": [
+    "ai control",
+    "monitoring",
+    "backdoors",
+    "red teaming"
+   ],
+   "date": "2023-12-12",
+   "added": "2026-12-05",
+   "authors": [
+    "Ryan Greenblatt",
+    "Buck Shlegeris",
+    "Kshitij Sachan",
+    "et al."
+   ],
+   "orgs": [
+    "Redwood Research"
+   ],
+   "headline": "Auditing 2% of a sneaky GPT-4's code kept every backdoor out only 15% of the time",
+   "tldr": "Letting GPT-3.5 watch GPT-4, plus a few human audits, blocked most hidden backdoors from a deliberately adversarial GPT-4 while keeping most of its usefulness.",
+   "n": 7
+  },
+  {
    "id": "2307.15043",
    "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
    "short": "GCG: universal jailbreak suffixes",
@@ -271,7 +380,7 @@
     "Bosch Center for AI"
    ],
    "headline": "Odd tokens tuned on small open models also jailbroke ChatGPT, Bard and Claude",
-   "tldr": "An automated search finds a string of odd-looking tokens that makes aligned chatbots answer harmful requests, and strings tuned on open models often transfer to closed ones.",
+   "tldr": "An automated search finds a string of odd-looking tokens that can make aligned chatbots answer harmful requests, and strings tuned on open models often transfer to closed ones.",
    "n": 7
   },
   {
@@ -324,7 +433,7 @@
     "UC Berkeley",
     "Peking University"
    ],
-   "headline": "No labels, no model outputs, and it still beat the model's own answers",
+   "headline": "No labels, no model outputs, and on average it still beat the model's own answers",
    "tldr": "Unlabeled activations can reveal what a language model knows: search for a direction where a statement and its negation get opposite truth values.",
    "n": 7
   }

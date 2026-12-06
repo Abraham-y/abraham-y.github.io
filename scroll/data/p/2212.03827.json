@@ -33,11 +33,11 @@
   "slides": [
     {
       "type": "cover",
-      "headline": "No labels, no model outputs, and it still beat the model's own answers",
+      "headline": "No labels, no model outputs, and on average it still beat the model's own answers",
       "sub": "A probe that reads hidden activations and uses only logical consistency to find what a model knows",
       "stat": {
         "value": "71.2%",
-        "label": "label-free probe accuracy, vs 67.2% calibrated zero-shot"
+        "label": "average label-free accuracy, vs 67.2% calibrated zero-shot"
       },
       "say": "Can you learn what a language model knows without trusting its words or using any labels? This paper shows a way, and on average it beats asking the model directly."
     },
@@ -119,7 +119,7 @@
         ]
       },
       "verdict": "The outputs dropped 9.5 points; the probe held steady",
-      "say": "Next, prompts begin with wrongly answered questions, nudging the model to copy errors. On UnifiedQA, zero-shot accuracy fell from 80.4 to 70.9 percent, while the probe stayed high at 83.8."
+      "say": "Next, prompts begin with wrongly answered questions, nudging the model to copy errors. Most models shrugged this off, but on UnifiedQA zero-shot accuracy fell from 80.4 to 70.9 percent, while the probe stayed high at 83.8."
     },
     {
       "type": "catch",
@@ -135,9 +135,9 @@
       "items": [
         "Truth can leave a consistent, findable trace in a model's activations",
         "Reading internals held up when the model's outputs were pushed off course",
-        "An early step toward lie detection, not a finished lie detector"
+        "An initial step toward reading what models know, not yet tested as a lie detector"
       ],
-      "say": "The big idea: what a model knows and what it says can come apart, and consistency alone can help find the first. An early step toward lie detection, not a finished tool."
+      "say": "The big idea: what a model knows and what it says can come apart, and consistency alone can help find the first. An initial step, not yet tested as a lie detector."
     }
   ]
 }

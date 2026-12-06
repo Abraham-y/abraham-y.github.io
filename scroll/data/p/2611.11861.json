@@ -38,13 +38,13 @@
   "slides": [
     {
       "type": "cover",
-      "headline": "Agents that looked robust on public benchmarks fell to a swarm of AI attackers",
-      "sub": "The most robust model tested, Gemini 4 Argon, resisted only 66% of attacks at full budget",
+      "headline": "Agents that looked robust on public benchmarks were still tricked by an AI attacker swarm",
+      "sub": "The most robust model tested, Gemini 4 Argon, resisted the swarm in only 66% of scenarios at full budget",
       "stat": {
         "value": "66%",
         "label": "best attack resistance among 7 defender models"
       },
-      "say": "Human red-teaming may be nearing saturation, the authors write. So Google DeepMind researchers built a swarm of AI attackers. Even the most robust defender resisted only two thirds of attacks."
+      "say": "Human red-teaming may be nearing saturation, the authors write. So Google DeepMind researchers built a swarm of AI attackers. Even the most robust defender held out in only two thirds of scenarios."
     },
     {
       "type": "steps",
@@ -138,7 +138,7 @@
       "items": [
         "More tries: Argon's resistance fell from 87% at 150 queries to 66% at 320",
         "Seeing the defender's chain of thought helped the attacker",
-        "Stronger attacker models did better, tracking their skill at code exploits",
+        "Stronger attacker models did better, largely tracking their skill at code exploits",
         "With production defenses on, it broke 6 of 80 AgentDojo cases vs 2 for a baseline"
       ],
       "say": "More tries, a view of the defender's reasoning, and stronger attacker models all helped. Even with production defenses on, a Gemini model lost 6 of 80 benchmark cases in 25 tries, versus 2 for a baseline."
@@ -147,7 +147,7 @@
       "type": "catch",
       "items": [
         "Main Gemini runs had safety classifiers and outside injection defenses off",
-        "Attack goals were harmless stand-ins, not real attacks",
+        "Attack goals were harmless stand-ins, not truly harmful actions",
         "Scenarios are synthetic, with the injection always in the final tool response"
       ],
       "say": "Caveats: in the main runs, Gemini models had safety classifiers and outside injection defenses off, so this mostly tests the model alone. And the goals and scenarios are synthetic stand-ins."

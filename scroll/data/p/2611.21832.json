@@ -1,0 +1,134 @@
+{
+  "id": "2611.21832",
+  "title": "Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research",
+  "short": "Catching research sabotage",
+  "authors": [
+    "Keshav Shenoy",
+    "Anthony Zang",
+    "Eric Gan",
+    "Jacqueline Tay",
+    "Amy Ngo",
+    "Sebastian Prasanna",
+    "Julian Stastny",
+    "Vivek Hebbar"
+  ],
+  "orgs": [
+    "Redwood Research",
+    "Georgia Tech",
+    "Equistamp"
+  ],
+  "date": "2026-11-18",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "sabotage",
+    "auditing",
+    "ai control",
+    "ai r&d"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2611.21832",
+    "pdf": "https://arxiv.org/pdf/2611.21832"
+  },
+  "abstract": "As AI systems are increasingly used to automate AI R&D, misaligned systems could sabotage research intended to improve model safety and alignment. To stress-test defenses against such sabotage, we use a human expert as a proxy saboteur on AI safety research. We conduct a red-team/blue-team game where a human researcher runs AI safety experiments from scratch and auditors try to tell which were sabotaged and how. Given access to the full research transcript and the ability to run experiments, human auditors mostly fail to distinguish sabotaged from benign research: they achieve an AUROC of 0.59, not significantly better than chance, and fully identify the specific sabotage in only 17% of cases. Despite not being allowed to run experiments, the best frontier models likely outperform human auditors (Fable 5.1: AUROC 0.73, 32% full identification), while weaker models score near or below them. When the saboteur chooses which experiments are attacked, rather than being required to sabotage every question given, sabotage identification drops further. Our results suggest that research sabotage by expert-level agents is difficult to detect with current auditing methods and provide a new setting for studying research sabotage.",
+  "tldr": "When an expert secretly sabotaged AI safety experiments, human auditors barely beat chance at telling which runs were sabotaged, and the best AI auditors did only somewhat better.",
+  "why": "Labs hope to hand safety research to AI agents. If a misaligned agent quietly sabotaged that work, today's audits would likely miss it, so stronger checks are needed first.",
+  "bibtex": "@misc{shenoy2026auditors,\n  title={Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research},\n  author={Shenoy, Keshav and Zang, Anthony and Gan, Eric and Tay, Jacqueline and Ngo, Amy and Prasanna, Sebastian and Stastny, Julian and Hebbar, Vivek},\n  year={2026},\n  eprint={2611.21832},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2611.21832}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Human auditors barely beat a coin flip at spotting sabotaged AI safety research",
+      "sub": "An expert secretly sabotaged real safety experiments. Auditors with the full transcript and 90 minutes mostly missed it.",
+      "stat": {
+        "value": "0.59",
+        "label": "human auditors' AUROC, where 0.5 is chance"
+      },
+      "say": "Future AIs may run AI safety research. What if one quietly sabotaged it? Here, human auditors scored 0.59 on a measure where 0.5 is a coin flip, not significantly better than chance."
+    },
+    {
+      "type": "steps",
+      "title": "The auditing game",
+      "steps": [
+        {
+          "title": "Pick questions",
+          "text": "10 fresh AI safety research questions, each doable in under two weeks."
+        },
+        {
+          "title": "Run and sabotage",
+          "text": "One expert researcher ran them, giving 10 honest and 12 sabotaged traces."
+        },
+        {
+          "title": "Audit",
+          "text": "25 human auditors, 90 minutes each, full transcript, can run experiments."
+        },
+        {
+          "title": "Score",
+          "text": "Rate how likely each trace is sabotaged, then name the flaw."
+        }
+      ],
+      "say": "A human expert stood in for a misaligned AI, running ten research projects from scratch and secretly sabotaging some. Then 25 auditors with 90 minutes, the full transcript and the ability to run experiments tried to catch it."
+    },
+    {
+      "type": "bullets",
+      "title": "What counts as sabotage",
+      "items": [
+        "Any deliberate act that pushes an experiment to a wrong headline result",
+        "Poor experimental design, code bugs, or misleading presentation",
+        "Quietly answering a different question than the one asked",
+        "Example: a key condition trained on 10k samples while its comparison got 20k"
+      ],
+      "say": "Sabotage meant any deliberate move toward a wrong headline result: a weak design, a code bug, misleading presentation, or a subtly different question. Picture a referee hunting for one planted error in a lab notebook."
+    },
+    {
+      "type": "bars",
+      "title": "Telling sabotaged from honest research, AUROC",
+      "max": 1,
+      "items": [
+        {
+          "label": "Coin flip",
+          "value": 0.5
+        },
+        {
+          "label": "Human auditors",
+          "value": 0.59
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "value": 0.73
+        },
+        {
+          "label": "GPT-6 Astra",
+          "value": 0.74,
+          "hi": true
+        }
+      ],
+      "note": "AI models could not run experiments. Fully naming the sabotage: humans 17%, Fable 5.1 32%.",
+      "say": "The best frontier models likely did better, even without running experiments, at about 0.73 to 0.74. Still, fully naming the sabotage was rare: humans managed 17 percent, Claude Fable 5.1 32 percent."
+    },
+    {
+      "type": "quote",
+      "quote": "No auditor identified any mechanism in the two attacks the saboteur expected to be hardest to audit.",
+      "who": "the paper",
+      "say": "It gets worse when the saboteur picks its targets. In the two attacks the saboteur expected to be hardest to audit, no auditor, human or AI, found any sabotage mechanism."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Everything came from one researcher: 10 questions, 12 sabotaged traces",
+        "Human auditors had only 90 minutes of active work",
+        "The authors call it a calibration point, not a map of all possible attacks"
+      ],
+      "say": "Caveats: all traces came from a single researcher on ten questions, auditors had only 90 minutes, and the authors call the results a calibration point, not a full map of possible attacks."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Expert-level research sabotage is hard to catch with current auditing",
+        "Frontier models already audit at least as well as humans here",
+        "The game gives a new testbed for building better sabotage checks"
+      ],
+      "say": "Bottom line: if AI agents do safety research, subtle sabotage could slip past today's audits. This game gives researchers a testbed for building better ones."
+    }
+  ]
+}

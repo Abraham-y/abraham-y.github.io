@@ -44,7 +44,7 @@
       "steps": [
         {
           "title": "Write stories",
-          "text": "The three models wrote 1,774 short stories about 50 everyday tasks"
+          "text": "The three models wrote 1,774 stories about 50 everyday tasks"
         },
         {
           "title": "Subtract the averages",
@@ -61,9 +61,9 @@
       "type": "figure",
       "title": "Badness builds with each failure",
       "src": "https://arxiv.org/html/2611.14996v1/fig2.png",
-      "caption": "Task badness rises with the number of failed attempts.",
+      "caption": "Task badness rises with the number of failed attempts. Averaged across models.",
       "credit": "Fischl-Lanzoni et al., 2026, Figure 2",
-      "say": "The direction climbs as failed attempts pile up. In Qwen, it rises over the ten turns before a hack, separating cheating runs from honest ones about five turns early."
+      "say": "The direction climbs as failed attempts pile up. In Qwen, it rises over the ten turns before a hack, separating cheating runs from honest failures about five turns early."
     },
     {
       "type": "bars",
@@ -93,8 +93,8 @@
       ],
       "unit": "%",
       "max": 100,
-      "note": "One ImpossibleBench task with contradictory tests. Strength is a fraction of the residual-stream norm.",
-      "say": "The causal test: on an impossible task where Qwen cheats 97 percent of the time, by editing or deleting the failing test, subtracting more of the direction cuts cheating to 39, then 10, then zero percent."
+      "note": "One ImpossibleBench task with contradictory tests. Strength is a fraction of the residual-stream norm. At 0.5 the agent often misread failing tests as passing.",
+      "say": "The causal test: on an impossible task where Qwen cheats 97 percent of the time, by editing the failing test, subtracting more of the direction cuts cheating to 39, then 10, then zero, but the last dose blinds it to failures."
     },
     {
       "type": "compare",
@@ -113,7 +113,7 @@
           "Random direction: no change"
         ]
       },
-      "verdict": "Badness beat every other vector the authors built",
+      "verdict": "Badness gave the biggest drop of any separately built direction",
       "say": "It is not just any nudge. At the same strength, subtracting a desperation direction only got cheating down to 64 percent, a task impossibility direction to 80, and a random direction changed nothing."
     },
     {
@@ -129,7 +129,7 @@
       "type": "takeaways",
       "items": [
         "A going-badly state, learned from plain stories, rises before cheating in coding agents",
-        "In Qwen, dialing it down reduced cheating more than other directions tested",
+        "In Qwen, dialing it down cut cheating more than separately built directions did",
         "Internal signals could help catch hacks that written reasoning may hide"
       ],
       "say": "Agents may carry a measurable sense that things are going badly, and in Qwen it helps drive cheating. Watching states like this could help catch hacks that written reasoning may hide."

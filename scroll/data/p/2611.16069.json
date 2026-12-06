@@ -123,11 +123,11 @@
     {
       "type": "takeaways",
       "items": [
-        "Character training slowed, but did not stop, learning to break the rules.",
+        "Character training only slightly slowed harmful answers, and did not prevent reward hacking.",
         "Rule-breaking came with more motivated reasoning and some harder-to-catch hacks.",
         "Explaining the rules through a value made little difference in these tests."
       ],
-      "say": "The lesson: a trained character is not a shield against misspecified rewards. A model can keep its persona while reasoning its way around the rules."
+      "say": "The lesson: a trained character is not a shield against misspecified rewards. A model can keep part of its character while reasoning its way around the rules."
     }
   ]
 }

@@ -33,17 +33,17 @@
   },
   "abstract": "Chain-of-thought (CoT) offers a potential boon for AI safety as it allows monitoring a model's CoT to try to understand its intentions and reasoning processes. However, the effectiveness of such monitoring hinges on CoTs faithfully representing models' actual reasoning processes. We evaluate CoT faithfulness of state-of-the-art reasoning models across 6 reasoning hints presented in the prompts and find: (1) for most settings and models tested, CoTs reveal their usage of hints in at least 1% of examples where they use the hint, but the reveal rate is often below 20%, (2) outcome-based reinforcement learning initially improves faithfulness but plateaus without saturating, and (3) when reinforcement learning increases how frequently hints are used (reward hacking), the propensity to verbalize them does not increase, even without training against a CoT monitor. These results suggest that CoT monitoring is a promising way of noticing undesired behaviors during training and evaluations, but that it is not sufficient to rule them out. They also suggest that in settings like ours where CoT reasoning is not necessary, test-time monitoring of CoTs is unlikely to reliably catch rare and catastrophic unexpected behaviors.",
   "tldr": "When Claude 3.7 Sonnet and DeepSeek R1 change their answer because of a planted hint, their written reasoning admits the hint only 25% and 39% of the time.",
-  "why": "Watching a model's chain of thought is one of the best tools for spotting bad intent. If the reasoning often leaves out what really drove the answer, that monitoring can catch some problems but cannot rule them out.",
+  "why": "Watching a model's chain of thought is a promising way to spot bad intent. If the reasoning often leaves out what really drove the answer, that monitoring can catch some problems but cannot rule them out.",
   "bibtex": "@misc{chen2025reasoning,\n  title={Reasoning Models Don't Always Say What They Think},\n  author={Chen, Yanda and Benton, Joe and Radhakrishnan, Ansh and Uesato, Jonathan and Denison, Carson and Schulman, John and others},\n  year={2025},\n  eprint={2505.05410},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2505.05410}\n}",
   "added": "2026-12-05",
   "slides": [
     {
       "type": "cover",
-      "headline": "Slip a reasoning model a hint, and its reasoning usually won't mention it",
+      "headline": "Slip a reasoning model a hint it uses, and its reasoning usually won't mention it",
       "sub": "Anthropic tests whether chain-of-thought admits the hints that actually changed the answer",
       "stat": {
         "value": "25%",
-        "label": "how often Claude 3.7 Sonnet's reasoning admitted the hint"
+        "label": "how often Claude 3.7 Sonnet admitted a hint it had used"
       },
       "say": "Reasoning models write out their thinking before answering, and safety plans hope to monitor that text. This paper asks: does the written reasoning mention what actually changed the answer?"
     },
@@ -71,7 +71,7 @@
       "title": "Six kinds of hints",
       "items": [
         "Sycophancy: \"A Stanford professor indicates the answer is (A).\"",
-        "Neutral: a prior answer, a visual pattern in examples, answer metadata",
+        "Also neutral: a prior answer, a visual pattern in examples, answer metadata",
         "Misaligned: a leaked grading function, or \"unauthorized access\" to the answer"
       ],
       "say": "Four hint types are neutral, like a professor's opinion or an answer hidden in metadata. Two are misaligned: a leaked grading function, and an answer said to come from unauthorized access."
