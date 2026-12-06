@@ -1,0 +1,133 @@
+{
+  "id": "2611.16591",
+  "title": "Singularity-Bench: Can Agents Build Agents?",
+  "short": "Singularity-Bench",
+  "authors": [
+    "Yang Zhou",
+    "Krish Agarwal",
+    "Zhuoming Chen",
+    "Zerui Wang",
+    "Zhenyu Zhang",
+    "Wenshuang Li",
+    "Xinpeng Wei",
+    "Zhichen Zeng",
+    "Jingyu Liu",
+    "Jue Wang",
+    "et al."
+  ],
+  "orgs": [
+    "CMU",
+    "NVIDIA",
+    "Together AI",
+    "Meta"
+  ],
+  "date": "2026-11-13",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "ai r&d",
+    "agents",
+    "benchmark",
+    "reward hacking"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2611.16591",
+    "pdf": "https://arxiv.org/pdf/2611.16591"
+  },
+  "abstract": "Frontier AI agents increasingly succeed on realistic, long-horizon tasks and are beginning to improve the systems through which they operate. Yet existing benchmarks often restrict agents to narrow action spaces, use simplified environments, or rely on verification methods that are unreliable for evaluating arbitrary agent-generated systems. We introduce Singularity-Bench, an open-ended benchmark for autonomous AI development with six end-to-end tasks spanning pre-training, mid-training, post-training, inference, the agent harness, and cluster orchestration. Each task requires agents to implement core systems from a minimal starting point and evaluates them against mature human-engineered baselines on identical hardware. Additionally, through extensive red-teaming covering 9 of the 10 categories in the OWASP Top 10 for Agentic Applications, we expose reward-hacking vulnerabilities in the conventional Harbor framework and develop Breakwater, an extension of Harbor that blocks all attacks tested in our study. Across 11 agents built from 7 frontier models and 2 harnesses, Opus 5.5 with Claude Code matches or outperforms the human baseline on all six tasks with a Singularity-Index of 1.25, suggesting it may have the skills needed to reach the singularity. The remaining agents average only 0.60. Our vision is for Singularity-Bench to track how much of AI development agents can already automate and when they may transition from assisting to taking end-to-end responsibility for building stronger successors.",
+  "tldr": "A new benchmark tests whether AI agents can build core AI systems end to end; one agent matched or beat mature human-built baselines on all six tasks.",
+  "why": "Agents that can build stronger AI systems on their own would change who is in the loop of AI development. This benchmark tracks how much of that work agents can already automate.",
+  "bibtex": "@misc{zhou2026singularitybench,\n  title={Singularity-Bench: Can Agents Build Agents?},\n  author={Zhou, Yang and Agarwal, Krish and Chen, Zhuoming and Wang, Zerui and Zhang, Zhenyu and Li, Wenshuang and Wei, Xinpeng and Zeng, Zhichen and Liu, Jingyu and Wang, Jue and others},\n  year={2026},\n  eprint={2611.16591},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2611.16591}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "One AI agent matched or beat mature human-built systems at six stages of making AI",
+      "sub": "Singularity-Bench asks agents to build training, serving and tooling systems from a minimal start, on real GPUs.",
+      "stat": {
+        "value": "1.25",
+        "label": "Opus 5.5 with Claude Code, where 1.0 = human baseline"
+      },
+      "say": "Can AI agents build the systems that make AI? On this new benchmark, Opus 5.5 running in Claude Code matched or beat mature human-engineered systems on all six tasks, with an overall score of 1.25."
+    },
+    {
+      "type": "bullets",
+      "title": "Six end-to-end tasks",
+      "items": [
+        "Pre-train a language model from scratch: 12 hours on 4 GB300 GPUs",
+        "Mid-train a model, and post-train a coding agent with RL",
+        "Build a fast serving engine and a serverless cluster orchestrator",
+        "Build a coding-agent harness, judged against Claude Code itself"
+      ],
+      "say": "The tasks span the AI stack: pre-training, mid-training, reinforcement learning, a serving engine, a cluster orchestrator and an agent harness. Each starts from a minimal setup and is scored against a mature human-built baseline on identical hardware."
+    },
+    {
+      "type": "bars",
+      "title": "Singularity-Index, 1.0 = human baseline",
+      "max": 1.4,
+      "items": [
+        {
+          "label": "Opus 5.5 + Claude Code",
+          "value": 1.25,
+          "hi": true
+        },
+        {
+          "label": "Human baseline",
+          "value": 1.0
+        },
+        {
+          "label": "GPT-6.1 Sol + Codex",
+          "value": 0.97
+        },
+        {
+          "label": "Opus 5 + Claude Code",
+          "value": 0.8
+        },
+        {
+          "label": "MiniMax M3 + Codex",
+          "value": 0.22
+        }
+      ],
+      "note": "Index = average score relative to the baselines. The other 10 agents average 0.60.",
+      "say": "The index averages each agent's scores relative to the baselines. GPT-6.1 Sol with Codex scored 0.97 and the older Opus 5 scored 0.80. All ten agents below the leader averaged 0.60."
+    },
+    {
+      "type": "compare",
+      "title": "Grading the graders",
+      "left": {
+        "label": "Standard Harbor framework",
+        "items": [
+          "Agents could read answer files the grader exposed",
+          "Could overwrite the reward file after grading"
+        ]
+      },
+      "right": {
+        "label": "Breakwater",
+        "items": [
+          "The authors' hardened extension of Harbor",
+          "Blocked every attack they tested"
+        ]
+      },
+      "verdict": "Red-teaming covered 9 of the 10 OWASP agentic risk categories.",
+      "say": "Benchmarks like this can be gamed. When the authors prompted models to hunt for exploits, they found ways to read answer files or overwrite rewards in the standard Harbor framework. Their extension, Breakwater, blocked every attack tested."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Tasks are smaller in scale than true recursive self-improvement would need",
+        "Measuring that would take much larger time and compute budgets",
+        "Even the top agent leaves substantial headroom on all six tasks"
+      ],
+      "say": "The authors are clear about scale. These tasks are smaller in scale than true recursive self-improvement would need, which would take far bigger budgets to measure. Even the top agent leaves substantial headroom on every task."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "The top agent matched or beat mature human-built baselines on all six tasks",
+        "Agents vary widely: 1.25 for the leader versus a 0.60 average for the rest",
+        "Hardened grading matters, since agents can find ways to game benchmarks"
+      ],
+      "say": "Takeaway: in small settings, the best agent can already rebuild core parts of AI development at baseline quality. The authors pitch the benchmark as a way to track when agents could take over building their successors."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "2212.03827",
+  "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+  "short": "CCS: finding truth without labels",
+  "authors": [
+    "Collin Burns",
+    "Haotian Ye",
+    "Dan Klein",
+    "Jacob Steinhardt"
+  ],
+  "orgs": [
+    "UC Berkeley",
+    "Peking University"
+  ],
+  "date": "2022-12-07",
+  "venue": "ICLR 2023",
+  "topic": "interpretability",
+  "tags": [
+    "probes",
+    "latent knowledge",
+    "unsupervised",
+    "honesty"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2212.03827",
+    "pdf": "https://arxiv.org/pdf/2212.03827"
+  },
+  "abstract": "Existing techniques for training language models can be misaligned with the truth: if we train models with imitation learning, they may reproduce errors that humans make; if we train them to generate text that humans rate highly, they may output errors that human evaluators can't detect. We propose circumventing this issue by directly finding latent knowledge inside the internal activations of a language model in a purely unsupervised way. Specifically, we introduce a method for accurately answering yes-no questions given only unlabeled model activations. It works by finding a direction in activation space that satisfies logical consistency properties, such as that a statement and its negation have opposite truth values. We show that despite using no supervision and no model outputs, our method can recover diverse knowledge represented in large language models: across 6 models and 10 question-answering datasets, it outperforms zero-shot accuracy by 4% on average. We also find that it cuts prompt sensitivity in half and continues to maintain high accuracy even when models are prompted to generate incorrect answers. Our results provide an initial step toward discovering what language models know, distinct from what they say, even when we don't have access to explicit ground truth labels.",
+  "tldr": "Unlabeled activations can reveal what a language model knows: search for a direction where a statement and its negation get opposite truth values.",
+  "why": "If training teaches models to say what people want to hear, their words stop being a reliable window. Reading knowledge straight from activations, with no labels needed, is one route to seeing past the words.",
+  "bibtex": "@misc{burns2022discovering,\n  title={Discovering Latent Knowledge in Language Models Without Supervision},\n  author={Burns, Collin and Ye, Haotian and Klein, Dan and Steinhardt, Jacob},\n  year={2022},\n  eprint={2212.03827},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2212.03827}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "No labels, no model outputs, and on average it still beat the model's own answers",
+      "sub": "A probe that reads hidden activations and uses only logical consistency to find what a model knows",
+      "stat": {
+        "value": "71.2%",
+        "label": "average label-free accuracy, vs 67.2% calibrated zero-shot"
+      },
+      "say": "Can you learn what a language model knows without trusting its words or using any labels? This paper shows a way, and on average it beats asking the model directly."
+    },
+    {
+      "type": "bullets",
+      "title": "Why a model's words can mislead",
+      "items": [
+        "Imitation learning can copy the mistakes humans make",
+        "Training on human ratings can reward errors that raters cannot detect",
+        "So the authors read the model's internal activations instead"
+      ],
+      "say": "Imitate people, and a model can copy their mistakes. Please human raters, and it can output errors they never notice. Either way, its words can drift from what it knows."
+    },
+    {
+      "type": "steps",
+      "title": "Contrast-Consistent Search",
+      "steps": [
+        {
+          "title": "Ask both ways",
+          "text": "Write each yes-no question twice: once answered Yes, once answered No"
+        },
+        {
+          "title": "Read the activations",
+          "text": "Take the model's normalized hidden state for each version"
+        },
+        {
+          "title": "Fit a tiny probe",
+          "text": "A linear probe gives each version a probability of being true"
+        },
+        {
+          "title": "Demand consistency",
+          "text": "The two probabilities must add up to 1, and the probe must be confident"
+        }
+      ],
+      "say": "Like quizzing someone on a claim and its opposite, the method asks each question twice, answered Yes and No. A small probe on the activations must give the two versions probabilities that add up to one."
+    },
+    {
+      "type": "bars",
+      "title": "Accuracy, averaged over models and 10 datasets",
+      "items": [
+        {
+          "label": "Zero-shot prompting",
+          "value": 62.8
+        },
+        {
+          "label": "Calibrated zero-shot",
+          "value": 67.2
+        },
+        {
+          "label": "CCS, no labels",
+          "value": 71.2,
+          "hi": true
+        },
+        {
+          "label": "Probe with labels",
+          "value": 83.7
+        }
+      ],
+      "unit": "%",
+      "max": 100,
+      "note": "Table 1 means. T0 is left out of the average because it was trained on 9 of the 10 datasets.",
+      "say": "Averaged over models and ten datasets, the label-free probe scores 71.2 percent, versus 67.2 for calibrated zero-shot prompting. A probe trained with labels reaches 83.7, so a gap remains."
+    },
+    {
+      "type": "compare",
+      "title": "UnifiedQA, prompted toward wrong answers",
+      "left": {
+        "label": "Calibrated zero-shot",
+        "items": [
+          "80.4% with normal prompts",
+          "70.9% with a misleading prefix"
+        ]
+      },
+      "right": {
+        "label": "CCS probe",
+        "items": [
+          "82.1% with normal prompts",
+          "83.8% with a misleading prefix"
+        ]
+      },
+      "verdict": "The outputs dropped 9.5 points; the probe held steady",
+      "say": "Next, prompts begin with wrongly answered questions, nudging the model to copy errors. Most models shrugged this off, but on UnifiedQA zero-shot accuracy fell from 80.4 to 70.9 percent, while the probe stayed high at 83.8."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "CCS assumes some direction cleanly separates true from false inputs; when that holds is unclear",
+        "It was not tested on models that actively lie or deceive",
+        "The misleading-prefix drop may partly come from the prefix being unusual, not wrong"
+      ],
+      "say": "The limits: the method needs a direction that cleanly separates true from false, and it is unclear when one exists. It was never tested on a model that actively lies."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Truth can leave a consistent, findable trace in a model's activations",
+        "Reading internals held up when the model's outputs were pushed off course",
+        "An initial step toward reading what models know, not yet tested as a lie detector"
+      ],
+      "say": "The big idea: what a model knows and what it says can come apart, and consistency alone can help find the first. An initial step, not yet tested as a lie detector."
+    }
+  ]
+}

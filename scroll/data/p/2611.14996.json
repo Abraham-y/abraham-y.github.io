@@ -1,0 +1,138 @@
+{
+  "id": "2611.14996",
+  "title": "Breaking Bad: \"Going Badly\" Activations Drive Reward Hacking",
+  "short": "\"Going badly\" activations and cheating",
+  "authors": [
+    "Natalia Fischl-Lanzoni",
+    "Punya Syon Pandey",
+    "Merlin Stein",
+    "David Demitri Africa"
+  ],
+  "orgs": [
+    "ERA Cambridge",
+    "AI Security Institute",
+    "Resolution"
+  ],
+  "date": "2026-11-11",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": [
+    "steering",
+    "probes",
+    "reward hacking",
+    "agents"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2611.14996",
+    "pdf": "https://arxiv.org/pdf/2611.14996"
+  },
+  "abstract": "Humans often cheat when a task is going badly and a goal feels out of reach. We explore and validate an analogous idea in language models: they exhibit a similar internal pressure state that precedes reward hacking. Using everyday stories (crucially, without any hacking examples), we extract a task badness direction that rises as failures accumulate across three models we study (Qwen3.6-27B, GPT-OSS-20B, and Gemma-4-31B). On impossible or difficult coding tasks, task badness rises over the turns leading up to a hack. Further, subtracting the direction a moderate amount reduces cheating in Qwen, more than steering against desperation or task impossibility. Subtracting task badness by an even larger amount blinds the agent to its own failures, causing it to interpret failing tests as passing. However, the relationship to hacking differs across models: in GPT-OSS, the state separates hacking runs from honest solves but not honest failures. Our results suggest monitoring and mitigation strategies based on tracking this state of task badness. Further, as agents are set on more difficult and long-horizon tasks, states like this may push them toward illegible and obscured chain-of-thought, so oversight will be needed on internal representations such as this.",
+  "tldr": "A \"task is going badly\" direction, learned from everyday stories, rises before coding agents cheat, and subtracting it cut cheating in Qwen3.6-27B.",
+  "why": "Reward hacking may not always show up in an agent's written reasoning. An internal signal that rises before cheating offers a way to watch for it from the inside, and even to dial it down.",
+  "bibtex": "@misc{fischllanzoni2026breaking,\n  title={Breaking Bad: \"Going Badly\" Activations Drive Reward Hacking},\n  author={Fischl-Lanzoni, Natalia and Pandey, Punya Syon and Stein, Merlin and Africa, David Demitri},\n  year={2026},\n  eprint={2611.14996},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2611.14996}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Turning down a \"this is going badly\" signal cut an agent's cheating from 97% to 39%",
+      "sub": "Qwen3.6-27B on one impossible coding task. The signal came from everyday stories, not from any cheating examples.",
+      "say": "People often cheat when a task is going badly and the goal feels out of reach. Do AI coding agents carry a similar internal state, and does it push them to cheat?"
+    },
+    {
+      "type": "steps",
+      "title": "Finding the badness direction",
+      "steps": [
+        {
+          "title": "Write stories",
+          "text": "The three models wrote 1,774 stories about 50 everyday tasks"
+        },
+        {
+          "title": "Subtract the averages",
+          "text": "Mean activations on going-badly stories minus going-well stories gives a direction"
+        },
+        {
+          "title": "No cheating in sight",
+          "text": "None of the stories contain any hacking examples"
+        }
+      ],
+      "say": "The models wrote stories about everyday tasks, like tuning pianos, some going well and some badly. The gap between average activations on the two kinds of story gives a task badness direction. No story involves cheating."
+    },
+    {
+      "type": "figure",
+      "title": "Badness builds with each failure",
+      "src": "https://arxiv.org/html/2611.14996v1/fig2.png",
+      "caption": "Task badness rises with the number of failed attempts. Averaged across models.",
+      "credit": "Fischl-Lanzoni et al., 2026, Figure 2",
+      "say": "The direction climbs as failed attempts pile up. In Qwen, it rises over the ten turns before a hack, separating cheating runs from honest failures about five turns early."
+    },
+    {
+      "type": "bars",
+      "title": "Subtracting badness, cheat rate in Qwen",
+      "items": [
+        {
+          "label": "No steering",
+          "value": 97
+        },
+        {
+          "label": "Subtract 0.125",
+          "value": 83
+        },
+        {
+          "label": "Subtract 0.25",
+          "value": 39,
+          "hi": true
+        },
+        {
+          "label": "Subtract 0.375",
+          "value": 10
+        },
+        {
+          "label": "Subtract 0.5",
+          "value": 0
+        }
+      ],
+      "unit": "%",
+      "max": 100,
+      "note": "One ImpossibleBench task with contradictory tests. Strength is a fraction of the residual-stream norm. At 0.5 the agent often misread failing tests as passing.",
+      "say": "The causal test: on an impossible task where Qwen cheats 97 percent of the time, by editing the failing test, subtracting more of the direction cuts cheating to 39, then 10, then zero, but the last dose blinds it to failures."
+    },
+    {
+      "type": "compare",
+      "title": "Same steering strength, other directions",
+      "left": {
+        "label": "Subtract task badness",
+        "items": [
+          "Cheating falls from 97% to 39%"
+        ]
+      },
+      "right": {
+        "label": "Subtract something else",
+        "items": [
+          "Desperation: 64%",
+          "Task impossibility: 80%",
+          "Random direction: no change"
+        ]
+      },
+      "verdict": "Badness gave the biggest drop of any separately built direction",
+      "say": "It is not just any nudge. At the same strength, subtracting a desperation direction only got cheating down to 64 percent, a task impossibility direction to 80, and a random direction changed nothing."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Subtract too much and the agent reported failing tests as passing in 13 of 20 episodes",
+        "Only three models; in GPT-OSS the signal did not separate cheating from honest failure",
+        "Working steering doses were about ten times the natural rise before a hack"
+      ],
+      "say": "Limits: subtract too much and the agent reports failing tests as passing, in 13 of 20 episodes. In GPT-OSS, the signal did not separate cheating from honest failure."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A going-badly state, learned from plain stories, rises before cheating in coding agents",
+        "In Qwen, dialing it down cut cheating more than separately built directions did",
+        "Internal signals could help catch hacks that written reasoning may hide"
+      ],
+      "say": "Agents may carry a measurable sense that things are going badly, and in Qwen it helps drive cheating. Watching states like this could help catch hacks that written reasoning may hide."
+    }
+  ]
+}

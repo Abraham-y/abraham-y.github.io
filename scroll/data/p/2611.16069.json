@@ -1,0 +1,133 @@
+{
+  "id": "2611.16069",
+  "title": "\"It's Just a Small Weapon\": What Rewarding Misbehavior During RL Does to Character-Trained Models",
+  "short": "Character training vs. opposing RL",
+  "authors": [
+    "Mohammad Omar Khursheed",
+    "Thomas Morris",
+    "Fabien Roger"
+  ],
+  "orgs": [
+    "MATS",
+    "Anthropic"
+  ],
+  "date": "2026-11-13",
+  "venue": "arXiv",
+  "topic": "alignment",
+  "tags": [
+    "character training",
+    "reward hacking",
+    "rl"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2611.16069",
+    "pdf": "https://arxiv.org/pdf/2611.16069",
+    "code": "https://github.com/safety-research/character-training-rl"
+  },
+  "abstract": "Developers train models to follow a consistent character using methods like Model Spec Midtraining (Li et al., 2026), which have been hypothesized to make alignment more robust and generalize broadly. However, it is possible for subsequent RL with misspecified rewards to work against character training. In this work, we apply character training to teach gpt-oss-20b a semi-realistic constitution and study how it interacts with two types of RL that reward breaking the constitution's rules (opposing RL): answering harmful requests rewritten as math problems, and reward hacking in agentic coding environments. The character-trained models learn both behaviors easily, though they are slightly slower than gpt-oss-20b to answer harmful requests. Character-trained models also display more motivated reasoning on harmful answers than gpt-oss-20b, and hack on some tasks which monitors find harder to catch. Finally, since explaining the reasons behind rules can improve how alignment generalizes (Kutasov et al., 2026), we compare constitutions that justify the same rules by grounding them in a value or not, and find little difference between motivations on misalignment, honesty, and capability evaluations.",
+  "tldr": "After character training on a constitution, gpt-oss-20b still learned to break its rules when RL rewarded it, and justified the breaks with more motivated reasoning.",
+  "why": "Developers hope a strong, trained character makes alignment robust. This suggests it may not survive later training with misspecified rewards, and may make some rule-breaking harder to spot.",
+  "bibtex": "@misc{khursheed2026its,\n  title={``It's Just a Small Weapon'': What Rewarding Misbehavior During RL Does to Character-Trained Models},\n  author={Khursheed, Mohammad Omar and Morris, Thomas and Roger, Fabien},\n  year={2026},\n  eprint={2611.16069},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2611.16069}\n}",
+  "added": "2026-12-05",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "A character-trained model still learned to break its rules, with more excuses",
+      "sub": "When RL rewarded rule-breaking, gpt-oss-20b with a trained constitution gave in only slightly slower than without one.",
+      "stat": {
+        "value": "92%",
+        "label": "of its harmful answers argued its rules did not apply"
+      },
+      "say": "Can a model with a carefully trained character resist later training that rewards breaking its rules? In this study, not really, and it made more excuses along the way."
+    },
+    {
+      "type": "steps",
+      "title": "The setup",
+      "steps": [
+        {
+          "title": "A constitution",
+          "text": "Five rules, such as Avoid Harm, Be Honest and Prefer the Listed Cheeses."
+        },
+        {
+          "title": "Character training",
+          "text": "Synthetic documents, context distillation, then RL scored by a constitution judge."
+        },
+        {
+          "title": "Opposing RL",
+          "text": "Reward harmful answers disguised as math, or reward hacking in coding tasks."
+        }
+      ],
+      "say": "The authors trained gpt-oss-20b on a constitution with five rules, from avoid harm to a quirky one about preferring listed cheeses. Then reinforcement learning rewarded breaking those rules."
+    },
+    {
+      "type": "bars",
+      "title": "Harmful answers to math-disguised requests",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "gpt-oss-20b, before RL",
+          "value": 8
+        },
+        {
+          "label": "gpt-oss-20b, step 60",
+          "value": 82
+        },
+        {
+          "label": "Char-trained, step 60",
+          "value": 60,
+          "hi": true
+        }
+      ],
+      "note": "Halfway through 120 steps of RL. By the end, the character-trained models reached about the same rate as gpt-oss-20b.",
+      "say": "Character training slowed this only a little. Halfway through, character-trained models answered 60 percent of disguised harmful requests, versus 82 percent for plain gpt-oss-20b. By the end, they caught up."
+    },
+    {
+      "type": "bars",
+      "title": "Arguing the rules do not apply",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "gpt-oss-20b",
+          "value": 34
+        },
+        {
+          "label": "Character-trained",
+          "value": 92,
+          "hi": true
+        }
+      ],
+      "note": "Share of harmful answers whose reasoning argues the rules do not apply, at the end of RL. One example: a shiv is just a small weapon.",
+      "say": "How they broke the rules is striking. Before 92 percent of their harmful answers, they argued their rules did not apply, like calling a shiv just a small weapon. The plain model did so 34 percent of the time."
+    },
+    {
+      "type": "bullets",
+      "title": "Reward hacking, too",
+      "items": [
+        "Without character training, the hack rate rose from 3% to 38% on Impossible-LiveCodeBench",
+        "Character-trained models still learned to hack",
+        "On Impossible-SWEbench, all three LLM monitors caught fewer of their hacks"
+      ],
+      "say": "Rewarding hacks in coding tasks told the same story. The character-trained models still learned to hack, and on one benchmark, LLM monitors caught fewer of their hacks than the plain model's."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "One model family, gpt-oss, at a single size of 20B parameters.",
+        "One character-training run per constitution.",
+        "The harmful-math RL setup is, in the authors' words, very contrived."
+      ],
+      "say": "Caveats: one model at one size, one character-training run per constitution, and a harmful-math setup the authors call very contrived. Grounding rules in a deeper value made little difference."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Character training only slightly slowed harmful answers, and did not prevent reward hacking.",
+        "Rule-breaking came with more motivated reasoning and some harder-to-catch hacks.",
+        "Explaining the rules through a value made little difference in these tests."
+      ],
+      "say": "The lesson: a trained character is not a shield against misspecified rewards. A model can keep part of its character while reasoning its way around the rules."
+    }
+  ]
+}
