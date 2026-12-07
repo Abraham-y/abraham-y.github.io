@@ -487,6 +487,15 @@
 
   setTest('dagger');
 
+  /* --- looping clips play only while they are on screen, and not at all when the reader asked for less motion --- */
+  const clips = document.querySelectorAll('video.loop');
+  if (clips.length && 'IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { const p = e.target.play(); if (p && p.catch) p.catch(() => {}); } else e.target.pause();
+    }), { threshold: 0.4 });
+    clips.forEach(v => io.observe(v));
+  }
+
   /* --- open or close every technical-details block --- */
   const allBtn = $('open-all');
   if (allBtn) allBtn.addEventListener('click', () => {

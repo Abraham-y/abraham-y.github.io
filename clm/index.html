@@ -65,6 +65,7 @@ figcaption { font-size: 13px; line-height: 1.5; color: var(--fg-2); margin-top: 
 
 video, .shots img, .gallery img, .reads img { image-rendering: pixelated; }
 .hero video { display: block; width: 100%; height: auto; border-radius: 6px; background: #121418; }
+video.loop { display: block; width: 100%; height: auto; border-radius: 6px; background: #121418; margin-top: 12px; image-rendering: auto; }
 
 /* how it works */
 .flow { display: grid; grid-template-columns: 1.5fr auto 1fr auto 1fr auto 1.15fr; gap: 10px; align-items: stretch; margin-top: 12px; }
@@ -645,13 +646,24 @@ details.more > summary:hover { color: var(--accent); }
     <h2>On Atari, CLM stays far below its teachers, and one DAgger round helps</h2>
     <p class="take">We turned ten Atari games into text and trained CLM on PPO teachers the same way. It went badly on most games. When we looked into why, the text and the encoder turned out to be fine and the learned policy was the problem. The only change that significantly improved play was one round of DAgger, in which the model plays and the teacher labels the states the model gets itself into.</p>
     <figure class="fig">
+      <div class="fig-h"><b>CLM playing all ten games</b><span>Replayed from the actions it chose, at real speed. The number is the score so far.</span></div>
+      <video class="loop" controls muted loop playsinline preload="metadata" poster="video/clm-atari-ten-games.jpg" width="1280" height="740">
+        <source src="video/clm-atari-ten-games.mp4" type="video/mp4">
+      </video>
+      <figcaption>Each tile is 20 seconds from the best of that game's 150 recorded games, so this is CLM at its best and not its average. In Pong the game shown ends 21 to 0, while the average of those 150 games was −12. The players are the per-game models trained on 400 teacher episodes, before the DAgger round. Bowling and Asteroids show the collapse described below: in Bowling the model almost never steers and every ball ends in the gutter, and in Asteroids it almost only fires.</figcaption>
+    </figure>
+    <figure class="fig">
       <div class="fig-h"><b>The ten games</b><span>Mean score over 30 test episodes: CLM trained on 400 teacher episodes, then after one DAgger round; the teacher's score for scale</span></div>
       <div class="gallery" id="gallery"></div>
       <figcaption>Frames are from random play, for illustration. Teachers are public CleanRL PPO agents.</figcaption>
     </figure>
     <figure class="fig">
       <div class="fig-h"><b>What CLM reads instead of the screen</b><span>Objects come from the emulator's memory through OCAtari; CLM never sees pixels</span></div>
-      <div class="reads" id="reads"></div>
+      <video class="loop" controls muted loop playsinline preload="metadata" poster="video/clm-pong-reads.jpg" width="1280" height="720">
+        <source src="video/clm-pong-reads.mp4" type="video/mp4">
+      </video>
+      <figcaption>Twenty seconds of the Pong game that CLM won 21 to 0, at real speed. The text on the right is rebuilt at every decision, 15 times a second, and the highlighted line is the option CLM chose. A fixed paragraph of rules that opens every text is left out here.</figcaption>
+      <details class="raw"><summary>The full text of one decision</summary><div class="reads" id="reads"></div></details>
     </figure>
     <figure class="fig">
       <div class="fig-h"><b>How close CLM gets to the teacher</b><span>Score as a share of the teacher's margin over random play: 0 is random, 1 is the teacher</span></div>
@@ -693,6 +705,7 @@ details.more > summary:hover { color: var(--accent); }
         <li>The heads use the standard recipe: cross-entropy on the teacher's sampled action, from the released heads, 12 epochs with early stopping, seeds 0, 1 and 2. The encoder ran on one Modal H100 for both training embeddings and play.</li>
         <li>Data: 500 teacher episodes per game with 15% held out. Every training set keeps 20% of each episode's decisions.</li>
         <li>Test episodes use seeds never used in training, the teachers' evaluation or the pilot.</li>
+        <li>The two videos are re-rendered from recorded actions, with no model in the loop. An episode is fixed by the game, the seed and the actions, and each replay reproduces the recorded score and every recorded state text exactly. They come from the games CLM played to collect data for the DAgger round, because the test games did not record their actions.</li>
       </ul>
       <h4>Teachers</h4>
       <ul>
