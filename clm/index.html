@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching a small action model to play Pokémon · Abraham Yeung</title>
+<meta name="description" content="Seven weeks fine-tuning CLM, a small contrastive action model, on Pokémon Showdown, FireRed, grid worlds and Atari: from 0 wins in 100 to level with the strongest LLM we tested, at about 60 ms a move.">
+<meta property="og:title" content="Teaching a small action model to play Pokémon">
+<meta property="og:description" content="From 0 wins in 100 to level with the strongest LLM we tested, at about 60 ms a move. In figures and video.">
+<meta property="og:image" content="https://abrahamyeung.com/clm/video/clm-firered-elite-four.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥕</text></svg>">
+<style>
+:root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --grid: #ece9e2; --axis: #cfcbc2; --mark-muted: #bdb8ad; }
+@media (prefers-color-scheme: dark) {
+  :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --grid: #2b2925; --axis: #45423c; --mark-muted: #5f5b53; }
+}
+main { max-width: 920px; }
+.post h1 { font-size: 42px; margin: 26px 0 12px; max-width: 800px; }
+.byline { font-family: var(--mono); font-size: 12px; color: var(--fg-3); margin-bottom: 20px; }
+.lede2 { font-family: var(--serif); font-size: 21px; line-height: 1.45; max-width: 740px; margin-bottom: 26px; }
+.toc { margin: 26px 0 0; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 4px 20px; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; }
+.toc a { color: var(--fg-2); } .toc a:hover { color: var(--accent); text-decoration: none; }
+section { margin-top: 64px; }
+section > h2 { margin-bottom: 8px; font-size: 28px; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 6px; }
+.take { font-family: var(--serif); font-size: 18.5px; line-height: 1.5; color: var(--fg-2); max-width: 720px; margin-bottom: 20px; }
+.prose { max-width: 700px; color: var(--fg-2); font-size: 15px; }
+
+.fig { margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 18px 18px 14px; min-width: 0; }
+.fig-h b { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.fig-h span { display: block; font-size: 13px; color: var(--fg-2); margin-top: 2px; }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--fg-2); margin-top: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--fg-2); margin: 10px 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend i.dot { border-radius: 50%; }
+.ch { margin-top: 10px; min-width: 0; }
+.ch svg { display: block; overflow: visible; }
+.ch text { font-family: var(--sans); font-size: 12px; fill: var(--fg-2); }
+.ch text.v { fill: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ch text.ax { fill: var(--fg-3); font-size: 11px; }
+.ch text.lab { fill: var(--fg); }
+.ch text.sub { fill: var(--fg-3); font-size: 11px; }
+.ch text.halo { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.ch .grid { stroke: var(--grid); stroke-width: 1; }
+.ch .axis { stroke: var(--axis); stroke-width: 1; }
+.ch .ref { stroke: var(--fg-3); stroke-width: 1; }
+.ch [data-tip] { cursor: default; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.two > .fig, .three > .fig { margin-bottom: 0; }
+.two, .three { margin-bottom: 20px; }
+@media (max-width: 760px) { .two, .three { grid-template-columns: 1fr; } }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 14px 16px; }
+.tile .lbl { font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+.tile .big { font-family: var(--serif); font-size: 36px; line-height: 1.1; margin: 4px 0; }
+.tile .big small { font-size: 20px; color: var(--fg-3); }
+.tile .sub { font-size: 13px; line-height: 1.45; color: var(--fg-2); }
+
+video, .shots img, .gallery img, .reads img { image-rendering: pixelated; }
+.hero video { display: block; width: 100%; height: auto; border-radius: 6px; background: #121418; }
+
+/* how it works */
+.flow { display: grid; grid-template-columns: 1.5fr auto 1fr auto 1fr auto 1.15fr; gap: 10px; align-items: stretch; margin-top: 12px; }
+.flow .arr { align-self: center; color: var(--fg-3); font-size: 18px; }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); font-size: 13px; min-width: 0; }
+.box .t { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 6px; }
+.box p { margin: 0 0 6px; color: var(--fg-2); line-height: 1.4; }
+.box.frozen { border-style: dashed; }
+.box.train { border-color: var(--accent); background: var(--accent-bg); }
+.box .mono { font-family: var(--mono); font-size: 11px; line-height: 1.5; color: var(--fg-2); }
+.box .stack { display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.mini { display: grid; grid-template-columns: 1fr 34px; gap: 4px 8px; font-size: 12px; align-items: center; }
+.mini .trk { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 0 3px 3px 0; margin-bottom: 4px; }
+.mini .trk i { display: block; height: 100%; background: var(--s1); border-radius: 0 3px 3px 0; }
+.mini span:nth-child(3n+2) { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+@media (max-width: 820px) { .flow { grid-template-columns: 1fr; } .flow .arr { justify-self: center; transform: rotate(90deg); } }
+
+/* battle explorer */
+.xp-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
+.xp-top button, .seg button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+  border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.xp-top button:hover:not(:disabled), .seg button:hover { border-color: var(--accent); color: var(--accent); }
+.xp-top button:disabled { opacity: .4; cursor: default; }
+.xp-top input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.xp-turn { font-family: var(--mono); font-size: 12px; color: var(--fg-2); }
+.battle { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; background: var(--bg); }
+.mon .who { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); }
+.mon { min-width: 0; } .mon b { font-weight: 600; } .mon .ty { font-size: 12px; color: var(--fg-3); margin-left: 6px; }
+.hp { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.hp .trk { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.hp .trk i { display: block; height: 100%; border-radius: 4px; background: var(--s3); }
+.vs { font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+.opts { display: grid; grid-template-columns: minmax(120px, 1.25fr) repeat(3, 1fr); gap: 7px 14px; align-items: center; margin-top: 14px; font-size: 13px; }
+.opts .hd { font-family: var(--mono); font-size: 11px; color: var(--fg-3); line-height: 1.3; }
+.opts .hd i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+.opts .nm { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.opts .nm.pick { font-weight: 600; }
+.opts .nm.pick::after { content: "played"; font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: 0 6px; margin-left: 8px; vertical-align: 1px; }
+.bar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.bar .trk { flex: 1; height: 10px; background: var(--grid); border-radius: 0 4px 4px 0; min-width: 0; }
+.bar .trk i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.bar span { width: 32px; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); font-size: 12px; }
+.bar.top span { font-weight: 600; }
+details.raw { margin-top: 12px; font-size: 12.5px; color: var(--fg-2); }
+details.raw summary, details.tbl summary { cursor: pointer; font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+details.raw pre { white-space: pre-wrap; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 8px 0 0; max-height: 320px; overflow: auto; }
+details.tbl { margin-top: 10px; }
+details.tbl .tw { overflow-x: auto; }
+details.tbl table { border-collapse: collapse; margin-top: 8px; font-size: 12.5px; color: var(--fg-2); }
+details.tbl th, details.tbl td { text-align: left; padding: 3px 16px 3px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.tbl th { font-weight: 500; color: var(--fg-3); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--fg-2); background: var(--bg); }
+
+/* photos */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.shots figure, .gallery figure { margin: 0; min-width: 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+.shots figcaption, .gallery figcaption { margin-top: 6px; font-size: 12px; line-height: 1.4; }
+.shots figcaption b, .gallery figcaption b { color: var(--fg); font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px; }
+.gallery img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+.gallery .sc { display: block; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+@media (max-width: 760px) { .shots { grid-template-columns: repeat(2, 1fr); } .gallery { grid-template-columns: repeat(2, 1fr); } }
+.reads { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: start; margin-top: 12px; }
+.reads img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.reads pre { white-space: pre-wrap; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; margin: 0; color: var(--fg-2); }
+.reads pre b { color: var(--fg); font-weight: 600; }
+@media (max-width: 620px) { .reads { grid-template-columns: 1fr; } .reads img { max-width: 200px; } }
+
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.seg button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.stat-line { font-size: 13px; color: var(--fg-2); margin-top: 10px; } .stat-line b { color: var(--fg); font-weight: 600; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 14px 16px; }
+.card .n { font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+.card b { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; margin: 4px 0 6px; }
+.card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
+.next { padding-left: 1.2em; color: var(--fg-2); font-size: 15px; max-width: 700px; }
+
+/* technical details */
+details.more { margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+details.more > summary { cursor: pointer; padding: 11px 16px; font-family: var(--mono); font-size: 12px; color: var(--fg-2); list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--accent); }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary:hover { color: var(--accent); }
+.more-body { padding: 0 18px 12px; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
+.more-body h4 { font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--fg); margin: 12px 0 4px; }
+.more-body ul { margin: 0 0 6px; padding-left: 1.2em; }
+.more-body li { margin: 3px 0; }
+.more-body code { font-family: var(--mono); font-size: 12px; }
+.tw { overflow-x: auto; }
+.plain-table { border-collapse: collapse; margin: 8px 0 4px; font-size: 13.5px; line-height: 1.45; color: var(--fg-2); width: 100%; }
+.plain-table th, .plain-table td { text-align: left; vertical-align: top; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.plain-table th { font-weight: 600; color: var(--fg); }
+.plain-table thead th { font-weight: 500; color: var(--fg-3); font-size: 12px; }
+.plain-table tr:last-child th, .plain-table tr:last-child td { border-bottom: 0; }
+.plain-table tbody th { min-width: 104px; max-width: 250px; }
+.asks { margin: 10px 0 0; padding-left: 1.3em; font-size: 14.5px; line-height: 1.5; color: var(--fg-2); }
+.asks li { margin: 5px 0; }
+.guide { margin-top: 16px; font-size: 14px; }
+.allbtn { font: inherit; font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg-2);
+  border-radius: 6px; padding: 3px 10px; cursor: pointer; margin-left: 4px; }
+.allbtn:hover { border-color: var(--accent); color: var(--accent); }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12px; line-height: 1.4;
+  padding: 6px 9px; border-radius: 6px; max-width: 280px; opacity: 0; transition: opacity .08s; white-space: pre-line; }
+@media (max-width: 560px) { .post h1 { font-size: 31px; } .lede2 { font-size: 18.5px; } .fig { padding: 14px 12px 12px; }
+  .opts { gap: 6px 8px; font-size: 12px; } .bar span { width: 26px; font-size: 11px; }
+  .mon .ty { display: block; margin-left: 0; } .battle { gap: 10px; padding: 10px 12px; } }
+</style>
+</head>
+<body>
+<main class="post">
+  <p class="back"><a href="../">← abrahamyeung.com</a></p>
+  <h1>Teaching a small action model to play Pokémon</h1>
+  <div class="byline">Abraham Yeung · 2 December 2026 · a project with Jacky Kwok</div>
+  <p class="lede2">CLM is an action model written by Jacky Kwok: a frozen 8B text encoder with two small trained heads. It picks a move by scoring every legal option against a text description of the game. Out of the box it lost all 100 of its Pokémon battles against a scripted bot. After fine-tuning it plays level with DeepSeek, the strongest LLM we tested and its main teacher. It takes about 60 ms a move, against about a second for DeepSeek's API and 0.4 s for a 27B LLM on the same kind of GPU. Over seven weeks we pushed the same recipe to more Pokémon formats, grid worlds and Atari.</p>
+
+  <figure class="fig hero">
+    <video controls playsinline preload="metadata" poster="video/clm-firered-elite-four.jpg" width="1280" height="720">
+      <source src="video/clm-firered-elite-four.mp4" type="video/mp4">
+    </video>
+    <figcaption>CLM plays FireRed's Elite Four: four battles won, then a loss to the Champion. One screenshot per decision, 116 decisions, with its score for each option on the right. This run uses heads trained on FireRed practice battles only, and it is one of that model's better runs: its average is 2.90 battles won.</figcaption>
+  </figure>
+
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Showdown win rate</div><div class="big">0 <small>→</small> 0.675</div><div class="sub">against the heuristic bot, before and after fine-tuning, with damage estimates written into the text</div></div>
+    <div class="tile"><div class="lbl">Time per move</div><div class="big">≈ 60 ms</div><div class="sub">on one L40S GPU, against about 1.1 s for DeepSeek</div></div>
+    <div class="tile"><div class="lbl">Parameters trained</div><div class="big">19M</div><div class="sub">two small heads; the 8B encoder stays frozen</div></div>
+    <div class="tile"><div class="lbl">Games covered</div><div class="big">59</div><div class="sub">12 Showdown formats, FireRed, 36 grid worlds and 10 Atari games</div></div>
+  </div>
+
+  <nav class="toc" aria-label="Sections"><a href="#weeks">The task</a><a href="#how">How it works</a><a href="#battle">One battle</a><a href="#showdown">Showdown</a><a href="#moved">What helped</a><a href="#firered">FireRed</a><a href="#families">Families</a><a href="#tokens">Token-level head</a><a href="#scaling">Scaling laws</a><a href="#atari">Atari</a><a href="#lessons">Lessons</a><a href="#next">Costs and code</a></nav>
+  <p class="prose guide">The page is mostly figures. Under each section, a block called Technical details gives the data, the training recipe and the test, for readers who want to check the work. <button type="button" class="allbtn" id="open-all">Open all technical details</button></p>
+
+  <section id="weeks">
+    <div class="kicker">The project</div>
+    <h2>The task, and the models and opponents involved</h2>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>The task Jacky set on 30 September</b><span>Jacky Kwok is the author of CLM</span></div>
+        <ol class="asks">
+          <li>Compare three models on a Pokémon benchmark with no fine-tuning: Qwen3.8-27B, Jev and CLM.</li>
+          <li>Record Jev's and Qwen's games: the state and the chosen action at every step.</li>
+          <li>Fine-tune CLM on the games they won, with CLM's own recipe.</li>
+          <li>Compare CLM's training loss, InfoNCE, with plain cross-entropy.</li>
+        </ol>
+        <figcaption>That took two days. The rest came out of meetings with Jacky. On 5 October: stay on Showdown, collect much more data, test on battles unlike the training data, and try choosing a strategy before a move. On 7 October: make it fast. Game families, scaling laws and Atari followed.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>Who plays</b><span>The models and opponents named on this page</span></div>
+        <div class="tw"><table class="plain-table"><tbody>
+          <tr><th>CLM</th><td>The model under test: a frozen 8B encoder and two small trained heads, run on our GPU. Zero-shot CLM is the released model with no fine-tuning.</td></tr>
+          <tr><th>Jev</th><td>A hosted model, reached through its API.</td></tr>
+          <tr><th>Qwen3.8-27B</th><td>An open-weights LLM, run on our GPU. It is not the encoder inside CLM, which is the much smaller Qwen3-8B.</td></tr>
+          <tr><th>DeepSeek V4.1 Flash</th><td>A hosted LLM, used without its reasoning mode. The strongest of the three and CLM's main teacher.</td></tr>
+          <tr><th>Heuristic bot</th><td>A scripted Pokémon player and the main opponent. It beats a bot that always uses its strongest move 91% of the time.</td></tr>
+          <tr><th>Foul Play</th><td>An open-source bot that looks a few moves ahead. It beats the heuristic bot 92% of the time.</td></tr>
+        </tbody></table></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="kicker">The model</div>
+    <h2>How CLM turns a game state into a move</h2>
+    <p class="take">Each turn is written out as text. A frozen encoder turns the state and every legal option into a vector, two small heads project those vectors, and CLM plays the option whose vector is closest to the state's. We only train the heads.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>How one decision goes from text to scores</b><span>Turn 1 of the battle in the next section</span></div>
+      <div class="flow">
+        <div class="box"><div class="stack">
+          <div><div class="t">State text</div><div class="mono">Your active Pokemon: Medicham (Fighting/Psychic), HP 100%. Item: Choice Band.<br>Opponent's active Pokemon: Venusaur (Grass/Poison), HP 100%. …</div></div>
+          <div><div class="t">One text per legal option (13 here)</div><div class="mono">Use Zen Headbutt: Psychic-type … super effective (2x) …<br>Use Close Combat: … not very effective (0.5x) …<br>Switch out to Skarmory: Steel/Flying …</div></div>
+        </div></div>
+        <div class="arr">→</div>
+        <div class="box frozen"><div class="t">Frozen encoder</div><p><b>Qwen3-8B</b></p><p>Reads each text and keeps the last token's vector. Never trained.</p></div>
+        <div class="arr">→</div>
+        <div class="box train"><div class="t">Two heads · trained</div><p><b>19M parameters</b></p><p>One projects the state, one projects the options. The score is their cosine similarity, rescaled so the options' scores sum to 1.</p></div>
+        <div class="arr">→</div>
+        <div class="box"><div class="t">Scores</div>
+          <div class="mini">
+            <span>Zen Headbutt</span><span>0.97</span><div class="trk"><i style="width:97%"></i></div>
+            <span>Zen Headbutt + Tera</span><span>0.03</span><div class="trk"><i style="width:3%"></i></div>
+            <span>11 other options</span><span>0.00</span><div class="trk"><i style="width:0.5%"></i></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Training is imitation: a teacher plays, we keep the games it won, and the heads learn to give the teacher's action the highest score. Every result below is judged by playing fresh games. In the results, <b>with hints</b> means the text also carries a damage calculator's estimate for each attack. Without hints it has only what the game itself shows.</figcaption>
+    </figure>
+    <details class="more"><summary>Technical details: the text, the encoder, the heads and the training recipe</summary><div class="more-body">
+      <h4>What the model reads</h4>
+      <ul>
+        <li>The state text lists both sides' active and benched Pokémon and the field. Each legal action gets its own option text. A turn has 9.1 options on average and 13 at most.</li>
+        <li>Every player, CLM or LLM, is sent the same state and the same options.</li>
+        <li>CLM reads the state followed by the question as one text, and each option as a separate text.</li>
+      </ul>
+      <h4>Encoder and heads</h4>
+      <ul>
+        <li>The encoder is Qwen3-8B, frozen and served with vLLM. We keep the last token's vector, 4,096 numbers.</li>
+        <li>One head projects the state vector and one projects the option vectors, 19M parameters together. The score is their cosine similarity. A softmax over the legal options gives the probabilities shown in the figures.</li>
+        <li>CLM plays the option with the highest score.</li>
+      </ul>
+      <h4>Training</h4>
+      <ul>
+        <li>Data: decisions from battles the teacher won without errors. Turns with only one legal option are dropped. Training and test sets are split by battle, so no battle is in both.</li>
+        <li>Recipe: CLM's own <code>finetune.py --task choice</code>, starting from the released CLM-v0.1 heads. The loss is cross-entropy over each decision's own options. The later experiments ran 12 epochs with early stopping on a validation split of the training battles.</li>
+        <li>We used the <code>choice</code> trainer, not the <code>clm</code> trainer from the model card. The <code>clm</code> trainer treats the same action text in another state as a negative, which penalises a game whose action names repeat in every battle.</li>
+        <li>From the token-level test on, each head's accuracy through the game server is compared with its accuracy in training before any test game is played.</li>
+      </ul>
+      <h4>How the other players answer</h4>
+      <ul>
+        <li>Jev and Qwen3.8-27B also play their top-scored option. Qwen runs in FP8 with thinking off and is scored on one answer token.</li>
+        <li>DeepSeek gets its own instructions, answers with one action as JSON, and is sampled at its API's default temperature.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="battle">
+    <div class="kicker">Pokémon Showdown</div>
+    <h2>An example battle, with each player's scores at every decision</h2>
+    <p class="take">This is a real game that the fine-tuned CLM won in 11 turns. Use the slider to see how three players scored the same options at each decision.</p>
+    <p class="prose" style="margin-bottom:18px">Pokémon Showdown is an open-source battle simulator. Each side has six Pokémon with four moves each, and every turn a player either uses a move or switches to another Pokémon. In a random battle both teams are drawn at random. Switching uses up the turn, so a player that switches too often takes free hits and loses. Tera, short for Terastallizing, changes a Pokémon's type once per battle.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>Fine-tuned CLM, zero-shot CLM and Jev on the same 13 decisions</b><span>Gen 9 random battle against Showdown's heuristic bot, with hints</span></div>
+      <div id="explorer"></div>
+      <figcaption>On the 11 decisions where attacking was possible, zero-shot CLM preferred to switch Pokémon 7 times, the habit that lost it every game. Fine-tuned CLM switched 3 times. Each player's endpoint returns a share for every option, and the bars show those shares.</figcaption>
+    </figure>
+  </section>
+
+  <section id="showdown">
+    <div class="kicker">Pokémon Showdown</div>
+    <h2>On Pokémon Showdown, fine-tuned CLM plays level with the strongest LLM we tested</h2>
+    <p class="take">It wins about as often as DeepSeek V4.1 Flash and a few points more often than Jev and Qwen3.8-27B, and it takes about 60 ms a move where DeepSeek takes about a second. <b>CLM, fine-tuned</b> here is the best of the CLM players we trained: with hints it learned from DeepSeek's wins, and without hints from human ladder games.</p>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>Win rate against the heuristic bot</b><span>Gen 9 random battles on a local server</span></div>
+        <div class="legend" id="lg-head"></div>
+        <div class="ch" id="ch-head"></div>
+        <figcaption>Hints add a damage calculator's estimates, KO labels and turn order to the text. Without them the text has only what the game shows. CLM's numbers count only games played after those players were chosen. Games behind each bar: CLM 400; DeepSeek 11,100 with hints and 100 without; Jev 400 and 100; Qwen 1,000 and 100; zero-shot CLM 100. The 95% interval is about plus or minus 0.05 at 400 games and 0.10 at 100.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>Win rate rises with more winning battles to learn from, then levels off</b><span>Win rate against the heuristic bot by number of training battles (log scale)</span></div>
+        <div class="legend" id="lg-data"></div>
+        <div class="ch" id="ch-data"></div>
+        <figcaption>Each point is 200 to 2,600 games. The two lines use different teachers and different text, so compare each line with itself. Trained on about 12,000 of DeepSeek's wins, CLM matches DeepSeek. Most points are 200 games, where the interval is about plus or minus 0.07, so the dips at the right are within noise. For the same reason a single 200-game point can sit above the confirmed headline numbers.</figcaption>
+      </figure>
+    </div>
+    <figure class="fig">
+      <div class="fig-h"><b>Speed against strength, with the Pareto frontier</b><span>Win rate against the heuristic bot by time per decision. Up and to the left is better.</span></div>
+      <div class="legend" id="lg-pareto"></div>
+      <div class="two" style="margin-bottom:0">
+        <div><div class="stat-line"><b>With hints</b></div><div class="ch" id="ch-par-h"></div></div>
+        <div><div class="stat-line"><b>Without hints</b></div><div class="ch" id="ch-par-p"></div></div>
+      </div>
+      <figcaption>In both panels the frontier is made of CLM players only: no LLM is both faster and stronger. Unlabelled blue points are other CLM players; hover for details. Times are not all measured alike. CLM is end to end on an idle GPU, Jev and DeepSeek are API calls, and Qwen3.8-27B is server time on the same kind of GPU. Without hints, the three LLMs have 100 games each, so their order is not settled.</figcaption>
+    </figure>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>More human games help most on battles unlike the training data</b><span>Win rate without hints by number of human decisions trained on (log scale)</span></div>
+        <div class="legend" id="lg-gen"></div>
+        <div class="ch" id="ch-gen"></div>
+        <figcaption>Gen 8 has a different pool of Pokémon and was never trained on. Foul Play was never seen as an opponent. Both more than doubled between 10,000 and 192,000 decisions. Teams with a species CLM never controlled in training won as often as the rest: 98 of 217 games against 266 of 583. Each point is 200 games, or 100 against Foul Play.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>Both CLM and DeepSeek lose to a bot that searches</b><span>Showdown win rate by opponent, with hints</span></div>
+        <div class="legend" id="lg-search"></div>
+        <div class="ch" id="ch-search"></div>
+        <figcaption>Foul Play looks a few moves ahead and beats the heuristic bot 92% of the time. CLM won 49 of 400 games against it and DeepSeek 123 of 998. Even at a tenth of its usual search time, Foul Play beat both more than 80% of the time.</figcaption>
+      </figure>
+    </div>
+    <details class="more"><summary>Technical details: the benchmark, the training data, timing and the audit</summary><div class="more-body">
+      <h4>Benchmark</h4>
+      <ul>
+        <li>Gen 9 random battles on a local Showdown server. The public ladder is never used, because it plays real people.</li>
+        <li>Zero-shot CLM won 0 of 100 games against the heuristic bot, 2 of 100 against the strongest-move bot and 26 of 100 against a random bot. It switched Pokémon on about 65% of turns.</li>
+        <li>The first fine-tune, on 1 and 2 October, used 8,718 decisions from games Jev and Qwen won, with 1,615 held out. It took the win rate from 0 to 0.48 without hints, against 0.53 for Jev and 0.39 for Qwen.</li>
+        <li>With hints, the text also carries a damage calculator's estimate and a KO label for each attack, the turn order, and the opponent's possible moves. Hints help every model, so the two settings are separate leaderboards.</li>
+        <li>At 400 games a win rate near 0.65 has a 95% interval of about plus or minus 0.05.</li>
+      </ul>
+      <h4>Training data</h4>
+      <div class="tw"><table class="plain-table">
+        <thead><tr><th>Source</th><th>What it is</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><th>Qwen3.8-27B and Jev</th><td>Their own games against the bots, with hints. Wins only.</td><td>4,000 games, 45,731 decisions</td></tr>
+          <tr><th>Human ladder replays</th><td>Public Gen 9 random battle replays, ratings 1500 to 2547. The exact choices come from each replay's input log. Usernames never reach the data.</td><td>10,000 games, 192,227 decisions</td></tr>
+          <tr><th>Foul Play</th><td>The search bot playing itself and the heuristic bot on our server.</td><td>66,357 decisions</td></tr>
+          <tr><th>DeepSeek V4.1 Flash</th><td>Its own games against the heuristic bot. Wins only. The first 10,000 games cost $44.</td><td>12,234 winning battles</td></tr>
+        </tbody></table></div>
+      <h4>The headline players</h4>
+      <ul>
+        <li>With hints, 0.675: CLM trained on DeepSeek's winning battles won 270 of 400 games, and so did a player whose strategy step was taught by human games. Across four heads trained on the same 12,234 battles, the count is 1,754 of 2,600.</li>
+        <li>Without hints, 0.600: a strategy-first player trained on the 192,227 human decisions won 240 of 400.</li>
+        <li>Both count only games played after the player was chosen. The no-hints player had shown 0.70 on the 200 games that picked it.</li>
+        <li>DeepSeek's 0.665 is 7,378 wins in 11,100 games. Its first 100 games had shown 0.72.</li>
+      </ul>
+      <h4>Audit</h4>
+      <ul>
+        <li>On 11 and 12 October three separate AI review agents went back to the raw game logs, recounted every number and looked for hidden information leaking into the text.</li>
+        <li>They found no leaks, checked on 2,100 re-simulated battles, and confirmed that training and test sets are split by battle.</li>
+        <li>They did find that the best players had been scored on the same 200 games that chose them. The headline numbers were recounted on fresh games and went down.</li>
+      </ul>
+      <h4>Timing</h4>
+      <ul>
+        <li>CLM: server time on one idle L40S for 150 held-out decisions sent one at a time, each state new to the cache. A client on the same machine adds about 5 ms. With 24 games sharing the GPU, CLM took about 0.46 s per move.</li>
+        <li>Jev: 101 ms through its API from a laptop, and 261 ms from the GPU machine.</li>
+        <li>Qwen3.8-27B: 427 ms of server time on the same kind of GPU, between 270 and 650 ms across runs.</li>
+        <li>DeepSeek: 1.1 s per decision in its games, 16 games at a time, retries included. With low reasoning it took 15.9 s and 742 decisions returned no valid answer, so that mode was not used.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="moved">
+    <div class="kicker">Pokémon Showdown</div>
+    <h2>Which changes raised the win rate, and which did not</h2>
+    <p class="take">The largest single step was the loss: plain cross-entropy in place of CLM's own InfoNCE. After that no change to the loss helped. The gains came from hints in the text, a better teacher, more data, and choosing a strategy before a move.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>Win rate before and after eight changes</b><span>Showdown win rate against the heuristic bot</span></div>
+      <div class="legend" id="lg-moved"></div>
+      <div class="ch" id="ch-moved"></div>
+      <figcaption>Each row changes one thing and keeps the rest of that experiment fixed. Rows come from different stages of the project, so compare within a row, not between rows. A negative is a wrong option that training pushes the score away from. The strategy step is Jacky's idea: CLM first picks what kind of move to make, then a move of that kind. Jev got worse with the same step, so the gain is specific to CLM.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>Embedding every possible action once cut the time per move to a third</b><span>Server time per decision on one idle L40S GPU, median</span></div>
+      <div class="legend" id="lg-lat"></div>
+      <div class="ch" id="ch-lat"></div>
+      <figcaption>At first every option text was written fresh each turn, so the encoder had to read about nine new texts as well as the state. Gen 9 random battles have 3,144 possible actions by name. Giving each one a fixed text plus a few tags for what it does this turn lets all of them be embedded in advance, so only the state is new. Play stayed within noise. Fixed texts with no tags played worse, because the facts that matter were gone.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>InfoNCE split into its parts</b><span>The same four losses, scored on two benchmarks</span></div>
+      <div class="two" style="margin-bottom:0">
+        <div><div class="stat-line"><b>Showdown win rate</b> (games like the training data)</div><div class="ch" id="ch-loss-a"></div></div>
+        <div><div class="stat-line"><b>FireRed Elite Four rooms cleared, of 5</b> (never seen in training)</div><div class="ch" id="ch-loss-b"></div></div>
+      </div>
+      <figcaption>Cross-entropy compares a state's own legal options. InfoNCE also pushes away options from other states in the batch, and adds a backward term from actions to states. On Showdown both extras hurt. On FireRed the backward term helped transfer, until the training data included healing between battles. These are a separate set of runs from the 0.29 and 0.48 above, so the numbers differ a little.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>Things we tried on Pokémon that did not help</b><span>Win rates are against the heuristic bot unless another opponent is named</span></div>
+      <div class="tw"><table class="plain-table">
+        <thead><tr><th>What we tried</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><th>InfoNCE where actions repeat across decisions</th><td>We built four shared action spaces to give InfoNCE its best case. It never won in play. With tagged actions it won 63 to 72 of 200 games, against 113 to 121 for cross-entropy.</td></tr>
+          <tr><th>A learning-rate sweep for InfoNCE</th><td>Did not close the gap to cross-entropy.</td></tr>
+          <tr><th>Impossible actions as negatives</th><td>0.53 fell to 0.44, and CLM stopped using Terastallization.</td></tr>
+          <tr><th>Soft teacher targets</th><td>No gain in play.</td></tr>
+          <tr><th>Four rounds of self-play on its own wins</th><td>No gain in play.</td></tr>
+          <tr><th>Seed ensembles</th><td>194 of 300 games (0.65), against 0.67 for a single player at half the calls.</td></tr>
+          <tr><th>4.6 times more Jev and Qwen data</th><td>Held-out accuracy rose from 0.62 to 0.69. The win rate did not move: 252 of 400 games against 0.64.</td></tr>
+          <tr><th>Human replays from older generations</th><td>9,000 games from Gens 4, 5 and 7 made no clear difference on generations never trained on.</td></tr>
+          <tr><th>A learned scorer in place of cosine similarity</th><td>A small network on the same two vectors. No gain in held-out accuracy.</td></tr>
+          <tr><th>LoRA on the encoder</th><td>Rank 16, 15M parameters, trained with the heads. 3 to 4 points better on held-out decisions with hints, within noise in play, and nothing without hints.</td></tr>
+          <tr><th>Plans written by DeepSeek</th><td>DeepSeek described the intent behind 44,400 moves, grouped into 18 named plans. CLM predicts the plan only 0.32 to 0.35 of the time, so plan-first play lost. Letting DeepSeek pick the plan live did not help either: 0.475 with hints.</td></tr>
+          <tr><th>Learning from lost games</th><td>Weighting moves by the game's outcome gave no gain over wins only.</td></tr>
+          <tr><th>Heads four times larger</th><td>No gain.</td></tr>
+          <tr><th>CLM added to Foul Play's search</th><td>As a tie-breaker it won 58 of 100 against plain Foul Play, within noise of the control. Every blend that let CLM override the search did worse: 20 to 44 of 100.</td></tr>
+          <tr><th>Training on Foul Play's search results</th><td>3 of 50 and 0 of 50 against Foul Play. Copying the output of a search did not give CLM the search.</td></tr>
+          <tr><th>CLM as a judge of who is winning</th><td>It ranked won positions above lost ones 71 to 75% of the time. Counting remaining HP gets 80%, so we dropped the idea of a CLM-scored lookahead.</td></tr>
+        </tbody></table></div>
+    </figure>
+    <details class="more"><summary>Technical details: the losses, the negatives, the strategy step and the action vocabulary</summary><div class="more-body">
+      <h4>Losses</h4>
+      <ul>
+        <li>Cross-entropy compares the teacher's action with the other legal options of the same turn. InfoNCE, CLM's own loss, also treats options from other states in the batch as wrong answers, and adds a backward term that asks which state an action belongs to.</li>
+        <li>Both losses used the same untuned settings: learning rate 5e-4 and batch size 256, on the same data and embeddings. Over three seeds cross-entropy won 0.48 and InfoNCE 0.29, with 95% intervals that do not overlap.</li>
+        <li>On FireRed, which those heads never saw, heads with the backward term beat the second Elite Four member 66% of the time, against 30% without it.</li>
+      </ul>
+      <h4>Negatives</h4>
+      <ul>
+        <li>With cross-entropy the wrong answers are already the other legal moves. The row called legal worse moves labels each alternative using the hints and the teacher's own probabilities. A close call, where the teacher rated the alternative at least half as likely as its choice, is no longer counted as wrong.</li>
+        <li>Dropping the close calls is what helped: 0.571 to 0.636 with hints over four seeds, and no gain without hints.</li>
+        <li>Adding actions that are not legal this turn as extra wrong answers hurt.</li>
+      </ul>
+      <h4>The strategy step</h4>
+      <ul>
+        <li>We tried three ways to define a strategy. Clusters of action embeddings grouped moves by wording, not purpose. DeepSeek's 18 named plans were too hard to predict. Effect profiles worked.</li>
+        <li>An effect profile is what an option does this turn, read off its text: for an attack its effectiveness, damage band, priority and whether it pivots or uses Tera; for a switch the matchup and HP. There are 187 profiles with hints and 96 without, and about 7 are on offer per turn.</li>
+        <li>The teacher's move is alone in its profile 78% of the time. Picking the right profile and then its first move would match the teacher 89% of the time.</li>
+        <li>The strategy-first player uses two sets of heads on the same frozen encoder: one trained to pick the profile and one to pick the move. Both share one state embedding, so the second step is nearly free.</li>
+        <li>Fairness check: Jev run through the same two steps won 85 of 200 games, down from 247 of 400 with the raw options. Without the strategy step, on the same text, CLM won 0.64 with hints against 0.62 for Jev and 0.59 for Qwen.</li>
+      </ul>
+      <h4>The action vocabulary</h4>
+      <ul>
+        <li>The 3,144 actions by name are 348 moves, 2,235 pairs of a move and a Tera type, and 561 switch targets.</li>
+        <li>In 284,000 recorded decisions there were 763,488 distinct option texts as first written, 4,177 as fully fixed texts, and 16,000 to 22,000 as fixed texts with effect tags.</li>
+        <li>Every possible tagged text comes to about 88,000 without hints and 103,000 with. They cover 99.9% of the action slots seen in real games and fit in a cache of about 2 GB.</li>
+        <li>With everything precomputed, the cost is embedding one short state: about 53 to 56 ms on an L40S, with a 95th percentile of 57 to 58 ms.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="firered">
+    <div class="kicker">Pokémon FireRed</div>
+    <h2>In FireRed's Elite Four, co-trained CLM clears about as many rooms as the two LLMs</h2>
+    <p class="take">FireRed is a Game Boy Advance Pokémon game, run here in an emulator. Its Elite Four is five battles in a row, which we call rooms, with item use between them. CLM only caught up with the LLMs once it was trained together with Showdown data, and it has never beaten the Champion.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>Six decisions from the run in the video</b><span>The game screen at the moment CLM chose, and its top scores</span></div>
+      <div class="shots" id="shots"></div>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>Rooms cleared out of 5</b><span>Mean of 30 runs, with hints</span></div>
+      <div class="legend" id="lg-rooms"></div>
+      <div class="ch" id="ch-rooms"></div>
+      <figcaption>Heads trained on single battles never healed between battles and stalled at the second room. Practice gauntlets, which are several battles in a row, taught that. Training together with the Showdown family, the ten Showdown formats described in the next section, took CLM to 3.67 rooms, against 3.47 for Qwen and 3.27 for Jev. With 30 runs each, gaps of this size are not settled.</figcaption>
+    </figure>
+    <details class="more"><summary>Technical details: the FireRed harness and each training stage</summary><div class="more-body">
+      <h4>Harness</h4>
+      <ul>
+        <li>The game runs in the mGBA emulator through stable-retro. The battle is decoded from the game's memory and written as the same kind of text as a Showdown turn. CLM never sees the screen.</li>
+        <li>A run is five battles in a row against Lorelei, Bruno, Agatha, Lance and the Champion, with the team and items of SGLang's FireRed demo. Between battles the player can use items and choose which Pokémon leads.</li>
+        <li>The score is rooms cleared before the first loss, as a mean over 30 runs, with hints.</li>
+      </ul>
+      <h4>Stages</h4>
+      <div class="tw"><table class="plain-table">
+        <thead><tr><th>CLM trained on</th><th>Rooms of 5</th></tr></thead>
+        <tbody>
+          <tr><th>Nothing (zero-shot)</th><td>0.90 with hints, 0.03 without</td></tr>
+          <tr><th>Single battles against the game's ordinary trainers</th><td>2.05 with InfoNCE, 1.21 with cross-entropy</td></tr>
+          <tr><th>Practice gauntlets with healing between battles</th><td>2.90</td></tr>
+          <tr><th>The Showdown family only, no FireRed data</th><td>1.90</td></tr>
+          <tr><th>The Showdown family, then fine-tuned on FireRed</th><td>3.20</td></tr>
+          <tr><th>The Showdown family and FireRed together</th><td>3.67</td></tr>
+        </tbody></table></div>
+      <ul>
+        <li>Qwen3.8-27B cleared 2.93 rooms without hints and 3.47 with them.</li>
+        <li>Dropping close calls, which helped on Showdown, did not help here: 2.40 and 2.35 rooms against 2.62.</li>
+        <li>FireRed was set aside after the 5 October meeting and came back two weeks later as a transfer test for the game families.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="families">
+    <div class="kicker">Game families</div>
+    <h2>One model for a family of games helps when each game has little data</h2>
+    <p class="take">We trained one model on a whole family of related games and compared it with a separate model per game. The family model wins when both see the same data from the target game. Once the per-game model gets as much data as the whole family, the advantage is gone.</p>
+    <p class="prose" style="margin-bottom:18px">The Pokémon family is ten Showdown formats. The grid-world family is 16 BabyAI levels: small puzzles such as going to a red ball or unlocking a door, where the agent sees a 7 by 7 patch of the grid and picks one of seven actions. MiniGrid is a set of 20 similar games.</p>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>With the same target data, the family model wins</b><span>300 trajectories of the target, three seeds each</span></div>
+        <div class="legend" id="lg-fam"></div>
+        <div class="ch" id="ch-fam"></div>
+        <figcaption>Small dots are seeds, large dots their mean. The family model also sees 300 trajectories of every sibling. It is ahead in 19 of the 21 seed-by-seed comparisons.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>With the same total data, it ties or loses</b><span>The specialist gets as many target trajectories as the family's total</span></div>
+        <div class="legend" id="lg-eq"></div>
+        <div class="ch" id="ch-eq"></div>
+        <figcaption>A battle from a sibling format is worth about one target battle in Pokémon. In the grid worlds a sibling episode is worth 0.15 to 0.5 of a target one.</figcaption>
+      </figure>
+    </div>
+    <p class="prose" style="margin-bottom:12px">Three more results from the same weeks:</p>
+    <div class="tiles">
+      <div class="tile"><div class="lbl">A format never seen</div><div class="big">0.35 <small>vs 0.22</small></div><div class="sub">Gen 8 win rate: the family with no Gen 8 data, against a specialist trained on 100 Gen 8 battles</div></div>
+      <div class="tile"><div class="lbl">A different engine</div><div class="big">3.67 <small>vs 2.90</small></div><div class="sub">FireRed rooms cleared: co-trained with the Showdown family, against FireRed data alone</div></div>
+      <div class="tile"><div class="lbl">CLM first, LLM when unsure</div><div class="big">706 <small>vs 665</small></div><div class="sub">wins in 1,000 when DeepSeek decides the closest 20% of moves, against CLM alone</div></div>
+    </div>
+    <figure class="fig">
+      <div class="fig-h"><b>Adding a memory paragraph to the text</b><span>Success on 16 BabyAI levels, without and with a memory paragraph</span></div>
+      <div class="legend" id="lg-mem"></div>
+      <div class="ch" id="ch-mem"></div>
+      <figcaption>The grid-world state shows only the current 7×7 view. One extra paragraph lists objects seen earlier. Mean success rose from 0.54 to 0.69, and the hardest come-back-for-the-key level from 0 to 100 of 100.</figcaption>
+    </figure>
+    <details class="more"><summary>Technical details: the families, the teachers and the other transfer tests</summary><div class="more-body">
+      <h4>Members and teachers</h4>
+      <ul>
+        <li>Pokémon: random battles in Gens 1 to 7 and Gen 9, plus Battle Factory and BSS Factory, all taught by DeepSeek's wins. Gen 8, doubles battles and FireRed were kept out for transfer tests.</li>
+        <li>Grid worlds: 16 BabyAI levels taught by BabyAI's own bot. Held out entirely: 20 MiniGrid games taught by a planner that sees the whole map, and Crafter, a survival game taught by a scripted player that reaches 19.8 of 22 achievements.</li>
+        <li>Every cell uses the same recipe: cross-entropy from the released heads, 12 epochs with early stopping. Only the training data changes.</li>
+        <li>In the same-data chart each model gets 300 trajectories of the target, and the family model also gets 300 of every sibling, so it sees 10 to 16 times more data in total. The equal-data chart gives the specialist that total.</li>
+        <li>The exchange rate comes from the equal-data runs: in the grid worlds the family's 4,500 sibling episodes were worth about 700 to 2,200 target episodes.</li>
+      </ul>
+      <h4>Other tests in this phase</h4>
+      <div class="tw"><table class="plain-table">
+        <thead><tr><th>Question</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><th>A format never seen: Gen 8</th><td>The family with no Gen 8 data won 79, 66 and 66 of 200 games over three seeds. A specialist trained on 100 Gen 8 battles won 44, 48 and 42.</td></tr>
+          <tr><th>A cousin: doubles battles</th><td>The singles family won 12 of 200 with no doubles data. Trained together with doubles it won 102, 79 and 83 of 200, against 85, 81 and 83 for a doubles specialist: no difference.</td></tr>
+          <tr><th>A new skill built from family skills</th><td>UnlockPickup with 100 episodes: 0 of 100 for a specialist on all three seeds, and 50, 45 and 25 when trained with the family.</td></tr>
+          <tr><th>Two unrelated families in one model</th><td>Neutral to slightly worse: Pokémon 0.524 against 0.531, grid worlds 0.518 against 0.542.</td></tr>
+          <tr><th>A related family as the starting point</th><td>Starting from the BabyAI-family heads, 30 episodes per new MiniGrid game did as well as 100 from the released heads. A Pokémon start did not help there.</td></tr>
+          <tr><th>Crafter</th><td>Failed from 20 episodes with every start: 2.5 to 3.4 achievements of 22, against 2.3 for random play. The teacher sees the whole map and the student a 9 by 7 window.</td></tr>
+        </tbody></table></div>
+      <h4>The two add-ons</h4>
+      <ul>
+        <li>Memory paragraph: objects the agent has seen are tracked through its own moves and listed in the text once they are out of view.</li>
+        <li>CLM first, LLM when unsure: when the gap between CLM's top two scores is below a threshold, DeepSeek decides. At 20% of moves that is 706 wins in 1,000 against 665 for CLM alone (p about 0.05), for under a tenth of a cent per game. Those moves take DeepSeek's second or so, not CLM's 60 ms.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="tokens">
+    <div class="kicker">A new head</div>
+    <h2>A head that reads every token helps most on grid worlds</h2>
+    <p class="take">CLM squeezes the whole state into one vector. We tried a head that lets each option attend over every token instead. In a test whose protocol was fixed before the runs, it won by 18 points on BabyAI and 11 on MiniGrid. On Pokémon with hints it was 3 points ahead, which is not significant.</p>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>Token-level head against CLM in play</b><span>Success rate (grid worlds) or win rate (Pokémon)</span></div>
+        <div class="legend" id="lg-tok"></div>
+        <div class="ch" id="ch-tok"></div>
+        <figcaption>The first three rows are the pre-registered test: three seeds per method on the same data. The grid-world rows are tested on 4,800 and 6,000 paired test episodes, and the Pokémon row on 1,800 games per method. The Pokémon-with-hints gap is not significant (corrected p = 0.051). The last row is an earlier exploratory comparison.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>What each head can and can't do</b><span>Accuracy on made-up skill tests</span></div>
+        <div class="legend" id="lg-skill"></div>
+        <div class="ch" id="ch-skill"></div>
+        <figcaption>Each test uses made-up names, so the answer has to be read from the text. Chance is 0.50, 0.36, 0.25 and 0.22 from top to bottom. The token-level head adds numbers and cross-references better. It is at chance on recalling one stated fact, because an option cannot tell which part of the state the question asked about. Neither head can chain two facts. In games it took about 0.75 s per move against 0.3 s for CLM, measured in the same games with several sharing the GPU.</figcaption>
+      </figure>
+    </div>
+    <details class="more"><summary>Technical details: the head, the registered test and the bug we caught</summary><div class="more-body">
+      <h4>The head</h4>
+      <ul>
+        <li>It keeps the same frozen encoder but reads the vector of every token in the state, reduced with PCA, not only the last one. Each option attends over those tokens with cross-attention.</li>
+        <li>Settings were fixed from an earlier round: width 128, 25 epochs, early stopping, and up to 2,048 state tokens.</li>
+        <li>A hybrid that adds CLM's single-vector score fixed the recall test (0.891) and kept the sum test (0.910), but was slightly behind plain cross-attention on Pokémon.</li>
+      </ul>
+      <h4>The test</h4>
+      <ul>
+        <li>The protocol was committed to the repository before any run: the data, three seeds per method, the number of games, the statistics, and a rule against adding games after seeing results.</li>
+        <li>Pokémon with hints: both heads trained on the same 12,234 battles, 600 games per trained head and 1,800 per method, compared with a two-proportion z-test.</li>
+        <li>BabyAI: 16 levels with 300 training episodes each. MiniGrid: 20 games with 100 each. Both heads play the same unseen episodes, compared with a McNemar test on 4,800 and 6,000 pairs.</li>
+        <li>The three p-values are Holm-corrected together. In every test, every token-level seed scored above every CLM seed.</li>
+        <li>The largest gains are on levels where several objects must be handled in order: UnlockLocal 0.53 to 0.93, PutNextLocal 0.10 to 0.46, PickupLoc 0.49 to 0.83. Easy levels tie.</li>
+      </ul>
+      <h4>The bug</h4>
+      <ul>
+        <li>The first run of the test favoured the new head by 8, 43 and 45 points. That looked too good: CLM's grid-world success was about half of what it had reached before.</li>
+        <li>The cause was that CLM's heads had been trained on vectors extracted with one library and then served through vLLM. The two sets of vectors agree to a cosine of 0.9999, yet CLM lost 6 to 11 points of accuracy when served: 0.833 to 0.761 on BabyAI, 0.926 to 0.816 on MiniGrid and 0.662 to 0.605 on Pokémon.</li>
+        <li>We amended the protocol before any corrected run, retrained CLM on the serving encoder's own vectors with the same data, seeds and game counts, and report only the amended numbers.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="scaling">
+    <div class="kicker">Scaling laws</div>
+    <h2>Scaling laws: how error falls with data, encoder layers and head depth</h2>
+    <p class="take">Over the range we could test, error falls as a power law in the number of training games. Reading more encoder layers helps slightly, and a deeper head doesn't help at all. Error here is disagreement with the teacher on held-out decisions, which is only a rough guide to play.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>Error against training games</b><span>1 minus agreement with the teacher on held-out decisions, mean of three seeds; both axes logarithmic</span></div>
+      <div class="legend" id="lg-scale"></div>
+      <div class="three" style="margin-bottom:0">
+        <div><div class="stat-line"><b>Pokémon</b> · battles</div><div class="ch" id="ch-sc-pkm"></div></div>
+        <div><div class="stat-line"><b>BabyAI</b> · episodes</div><div class="ch" id="ch-sc-baby"></div></div>
+        <div><div class="stat-line"><b>MiniGrid</b> · episodes</div><div class="ch" id="ch-sc-mini"></div></div>
+      </div>
+      <figcaption>On Pokémon both heads fall with the same exponent, about 0.08: ten times more battles cut error by about 17%. The token-level head is a constant step ahead; at 300 battles it already beats CLM at 1,000. On the grid worlds the exponents are larger, 0.11 to 0.36. Each fit has only three to five points.</figcaption>
+    </figure>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-h"><b>Reading more encoder layers helps a little</b><span>Pokémon error by number of layers read</span></div>
+        <div class="ch" id="ch-layers"></div>
+        <figcaption>Layers read is how many encoder layers the last token's vector is taken from. Error goes from 0.394 with the final layer alone to 0.367 with all 36. These runs were 32 of 54 done when the GPU machine died, so some points average fewer than three seeds.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-h"><b>A deeper head does not help</b><span>Pokémon error by head depth</span></div>
+        <div class="legend" id="lg-depth"></div>
+        <div class="ch" id="ch-depth"></div>
+        <figcaption>Two or three layers are best. Plain stacks collapse at 12 to 16 layers. Residual connections stop the collapse and do not lower the error.</figcaption>
+      </figure>
+    </div>
+    <details class="more"><summary>Technical details: the benchmark behind the curves</summary><div class="more-body">
+      <ul>
+        <li>The curves come from a fixed benchmark we built for this: real decisions from 18 game tasks in one text format, plus the four made-up skill tests.</li>
+        <li>Training sizes are nested. A size of N takes the first N battles or episodes of each group in a fixed order, so a larger size adds data and never resamples. The test set is the same at every size.</li>
+        <li>Error is 1 minus top-1 agreement with the teacher on the held-out decisions, as a mean of three seeds. The thin lines are least-squares fits in log-log space.</li>
+        <li>Reading all 36 layers also lowered BabyAI error from 0.136 to 0.128. MiniGrid was flat.</li>
+        <li>The per-seed values of the layer runs were lost with the GPU machine, so those runs cannot be finished without repeating them.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="atari">
+    <div class="kicker">Atari</div>
+    <h2>On Atari, CLM stays far below its teachers, and one DAgger round helps</h2>
+    <p class="take">We turned ten Atari games into text and trained CLM on PPO teachers the same way. It went badly on most games. When we looked into why, the text and the encoder turned out to be fine and the learned policy was the problem. The only change that significantly improved play was one round of DAgger, in which the model plays and the teacher labels the states the model gets itself into.</p>
+    <figure class="fig">
+      <div class="fig-h"><b>The ten games</b><span>Mean score over 30 test episodes: CLM trained on 400 teacher episodes, then after one DAgger round; the teacher's score for scale</span></div>
+      <div class="gallery" id="gallery"></div>
+      <figcaption>Frames are from random play, for illustration. Teachers are public CleanRL PPO agents.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>What CLM reads instead of the screen</b><span>Objects come from the emulator's memory through OCAtari; CLM never sees pixels</span></div>
+      <div class="reads" id="reads"></div>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>How close CLM gets to the teacher</b><span>Score as a share of the teacher's margin over random play: 0 is random, 1 is the teacher</span></div>
+      <div class="legend" id="lg-norm"></div>
+      <div class="ch" id="ch-norm"></div>
+      <figcaption>Apart from Bowling, only Freeway gets more than halfway to its teacher. Bowling is off to both sides because its teacher is only 26 points above random play: a head that rolls gutter balls scores 0, and after DAgger CLM outscores the teacher.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>The main test: one model for ten games against one model per game</b><span>Protocol fixed before the runs. Three seeds, 126 trained heads, 30 test episodes per arm and game.</span></div>
+      <div class="tiles" style="margin:12px 0 0">
+        <div class="tile"><div class="lbl">Same data from each game</div><div class="big">+0.067 <small>p = 0.29</small></div><div class="sub">The family model is ahead in 7 of 10 games. Both arms get 40 teacher episodes per game.</div></div>
+        <div class="tile"><div class="lbl">Same total data</div><div class="big">+0.029 <small>p = 0.82</small></div><div class="sub">The family model is ahead in 4 of 10 games, against per-game models given 400 episodes each.</div></div>
+      </div>
+      <figcaption>Differences are in normalised score, where 0 is random play and 1 is the teacher. Neither is significant. One game, Bowling, decided the sign of the mean, so the follow-ups below use a rank statistic.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>Why we think the policy is the problem, not the text or the encoder</b><span>Checks run after the main test</span></div>
+      <div class="tiles" style="margin:12px 0 0">
+        <div class="tile"><div class="lbl">The text is enough</div><div class="big">+5.7</div><div class="sub">points a game for a hand-written Pong player that reads only our text. CLM scores about −21 and random play −20.5.</div></div>
+        <div class="tile"><div class="lbl">The encoder keeps it</div><div class="big">99.9%</div><div class="sub">of the time, a linear probe on the frozen encoder's vector finds where the ball will arrive in Pong. In Breakout, 99.5%.</div></div>
+        <div class="tile"><div class="lbl">The policy collapses</div><div class="big">99%</div><div class="sub">of the Asteroids head's choices are Fire. The Bowling heads almost never steer.</div></div>
+        <div class="tile"><div class="lbl">The teachers are hard to copy</div><div class="big">0.45</div><div class="sub">is the mean probability of the teacher's top action in Pong, and 0.24 in Bowling. Agreement with the teachers tops out near 0.44.</div></div>
+      </div>
+    </figure>
+    <figure class="fig">
+      <div class="fig-h"><b>Three pre-registered follow-ups by game</b><span>Cliff's δ compares every episode of one arm with every episode of the other: +1 means the first arm won every comparison, −1 that it lost every one</span></div>
+      <div class="seg" id="seg-atari" role="group" aria-label="Which test"></div>
+      <div class="stat-line" id="atari-stat"></div>
+      <div class="legend" id="lg-delta"></div>
+      <div class="ch" id="ch-delta"></div>
+      <figcaption id="atari-cap"></figcaption>
+    </figure>
+    <p class="prose">Why DAgger: plain imitation only ever sees states the teacher reaches. In DAgger the model plays, the teacher labels the states the model got itself into, and the model retrains on both. Agreement with the teacher on held-out decisions did not change (0.440 against 0.441), yet play improved in 8 of 10 games. Two caveats. Some of the gains only bring CLM back to about random play, as in Pong and Boxing, and Asteroids stays below it. And the round adds 50 of the model's own episodes to the 400 teacher episodes, so the new model also trains on about an eighth more data. We did not run a control with 450 teacher episodes.</p>
+    <details class="more"><summary>Technical details: the Atari setup, the teachers, the statistics and the DAgger round</summary><div class="more-body">
+      <h4>Setup</h4>
+      <ul>
+        <li>Ten games in the Arcade Learning Environment: frame skip 4, no sticky actions, up to 30 no-op frames at reset, each game's minimal action set, and at most 4,500 decisions per episode.</li>
+        <li>Each frame's objects are read from the emulator's memory with OCAtari and written as text. CLM never sees pixels.</li>
+        <li>The heads use the standard recipe: cross-entropy on the teacher's sampled action, from the released heads, 12 epochs with early stopping, seeds 0, 1 and 2. The encoder ran on one Modal H100 for both training embeddings and play.</li>
+        <li>Data: 500 teacher episodes per game with 15% held out. Every training set keeps 20% of each episode's decisions.</li>
+        <li>Test episodes use seeds never used in training, the teachers' evaluation or the pilot.</li>
+      </ul>
+      <h4>Teachers</h4>
+      <ul>
+        <li>Public CleanRL PPO checkpoints. Our environment's frames equal envpool's frame by frame on all ten games.</li>
+        <li>Their mean scores in our environment, with the score on their model card after the slash: Pong 20.9 / 21.0, Breakout 802 / 829, Space Invaders 40,417 / 49,397, Asteroids 13,177 / 28,602, Freeway 34.0 / 34.0, Boxing 100 / 100, Seaquest 1,840 / 1,838, Ms. Pac-Man 3,979 / 4,857, Tennis 20.8 / 21.0, Bowling 49.0 / 52.9.</li>
+      </ul>
+      <h4>Statistics</h4>
+      <ul>
+        <li>Main test: for each game, the mean paired difference in normalised score over 30 episode pairs. The test statistic is the mean over the ten games, with an exact sign-flip test over games and a Holm correction across the two comparisons.</li>
+        <li>Follow-ups: Cliff's δ per game over the 900 cross pairs of two arms' 30 episodes, averaged over the ten games, with the same sign-flip test. The three data sizes are Holm-corrected together.</li>
+        <li>Before its games, every head's accuracy through the game server on 2,000 sampled decisions is compared with its accuracy in training. A head more than 2 points off is flagged.</li>
+        <li>Episode and seed counts were fixed in advance, and every result is reported.</li>
+      </ul>
+      <h4>The DAgger round</h4>
+      <ul>
+        <li>Each 400-episode head plays 50 new episodes with its top choice. At every step the teacher records what it would do in that state.</li>
+        <li>All 50 episodes are kept whatever their score. 20% of their decisions are added to the head's training set, and a new head is trained from the released heads with the same seed.</li>
+      </ul>
+      <h4>Other results</h4>
+      <ul>
+        <li>Training on the teacher's whole action distribution: the 400-episode per-game model beat the family model in 9 of 10 games (p = 0.004). This was a secondary comparison.</li>
+        <li>The family's lead did not grow or shrink with data (trend p = 0.64). In held-out agreement the family leads by 5.8 points at 10 episodes per game and 0.3 at 400.</li>
+        <li>Sampling an action from the scores lifted Asteroids from 144 to 1,757 and dropped Breakout from 41 to 13.</li>
+        <li>A caveat for Pong: the same heads won 21 to 0 or close to it in 31 of 150 DAgger collection games, and never on the 10 test seeds. Ten seeds is a small sample for a game that is all or nothing.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="lessons">
+    <div class="kicker">Takeaways</div>
+    <h2>What we learned</h2>
+    <div class="cards">
+      <div class="card"><div class="n">01</div><b>After the switch to cross-entropy, data and structure mattered more than the loss</b><p>No later change to the loss helped. The gains came from a better teacher, more data, a strategy step and facts written into the text.</p></div>
+      <div class="card"><div class="n">02</div><b>Write the facts into the text</b><p>Hints in Pokémon and a memory paragraph in the grid worlds were among the largest gains. CLM uses stated facts well. It does not compute or remember them.</p></div>
+      <div class="card"><div class="n">03</div><b>Offline accuracy is a weak guide</b><p>Several changes raised test accuracy and did nothing in play. DAgger did the reverse.</p></div>
+      <div class="card"><div class="n">04</div><b>Confirm a winner on new games</b><p>The best of many variants is usually lucky. One player scored 0.70 on the games that chose it and 0.60 after.</p></div>
+      <div class="card"><div class="n">05</div><b>Sibling data replaces target data</b><p>Families win when a game has little data of its own, and tie or lose at equal totals.</p></div>
+      <div class="card"><div class="n">06</div><b>Imitation fails once the student leaves the teacher's states</b><p>On Atari, having the teacher label the student's own states was the only follow-up that significantly improved play.</p></div>
+      <div class="card"><div class="n">07</div><b>Search beats a policy in Pokémon</b><p>A bot that looks a few moves ahead beats every player that does not.</p></div>
+      <div class="card"><div class="n">08</div><b>Pre-register, and check the serving path</b><p>The token-level test first came out biased against CLM, because CLM's heads were trained on vectors from one encoder stack and served through another. Every test since checks that the two agree.</p></div>
+      <div class="card"><div class="n">09</div><b>Time every player the same way</b><p>An idle GPU, a busy GPU and an API across the internet differ by up to 8 times for the same model. The speed chart says how each time was measured.</p></div>
+      <div class="card"><div class="n">10</div><b>Infrastructure fails quietly</b><p>The rented machine's real memory limit was 171 GiB, not the 503 GB it reported, and its CPU quota was 7.68 cores, not 64. A script waiting on the wrong process left the GPU idle for 2.7 days.</p></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="kicker">Open</div>
+    <h2>What we would try next</h2>
+    <ul class="next">
+      <li>A second DAgger round on Atari, with a control that gets the same amount of extra teacher data.</li>
+      <li>Sampling only on the Atari games where a head collapsed onto one action.</li>
+      <li>More test seeds for all-or-nothing games such as Pong.</li>
+      <li>Images as input. Everything here is text-only.</li>
+      <li>A larger encoder.</li>
+      <li>The token-level head inside a game family. The two have not been combined yet.</li>
+      <li>The encoder-layer runs that were lost with the GPU machine.</li>
+    </ul>
+    <div class="tiles" style="margin-top:22px">
+      <div class="tile"><div class="lbl">GPU</div><div class="big">1 × L40S</div><div class="sub">for every Pokémon, FireRed and grid-world run</div></div>
+      <div class="tile"><div class="lbl">Modal</div><div class="big">$87.57</div><div class="sub">all Atari runs</div></div>
+      <div class="tile"><div class="lbl">DeepSeek API</div><div class="big">≈ $410</div><div class="sub">$29 for 44,000 intent labels, about $190 for Gen 9 teacher games, and $190 for the family, doubles and equal-data games</div></div>
+      <div class="tile"><div class="lbl">Jev API</div><div class="big">≈ 65,000</div><div class="sub">calls by 11 October, for its own games, the fairness test and timing</div></div>
+      <div class="tile"><div class="lbl">Public replays</div><div class="big">49,000+</div><div class="sub">human ladder games from Gens 4, 5, 7 and 9, fetched at one request per second; usernames never reach the data</div></div>
+    </div>
+    <details class="more"><summary>Technical details: where the code is</summary><div class="more-body">
+      <p style="margin:8px 0">The code is in a private repository for now. The protocols that were fixed before the runs and the raw result files sit under <code>bench/</code>.</p>
+      <div class="tw"><table class="plain-table">
+        <thead><tr><th>Area</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><th>Pokémon Showdown</th><td><code>showdown_clm/</code> for the text, hints, players and model clients. <code>scripts/play.py</code> and <code>build_dataset.py</code> for games and data.</td></tr>
+          <tr><th>Training</th><td>CLM's <code>train/finetune.py</code>, with our patches.</td></tr>
+          <tr><th>FireRed</th><td><code>firered/</code>: emulator wrapper, memory decoder, text, hints and the between-battle steps.</td></tr>
+          <tr><th>Grid worlds</th><td><code>gridworld_clm/</code>, with <code>scripts/grid_play.py</code> and <code>grid_teachers.py</code>.</td></tr>
+          <tr><th>Token-level head</th><td><code>scripts/token_features.py</code>, <code>li_train.py</code> and <code>li_serve.py</code>.</td></tr>
+          <tr><th>Benchmark and scaling</th><td><code>clm_bench/</code>, with <code>scripts/bench_build.py</code> and <code>scaling_collect.py</code>.</td></tr>
+          <tr><th>Atari</th><td><code>atari_clm/</code>, with <code>scripts/atari_play.py</code>, <code>modal_atari.py</code> and the two analysis scripts.</td></tr>
+        </tbody></table></div>
+    </div></details>
+    <p class="prose">Thanks to Jacky Kwok, who wrote CLM, set the task and steered the project. Most of the experiment code and this page were written with Claude Code; I directed the work and checked the results.</p>
+  </section>
+
+  <footer>Abraham Yeung · <a href="../">abrahamyeung.com</a></footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="post.js"></script>
+</body>
+</html>
