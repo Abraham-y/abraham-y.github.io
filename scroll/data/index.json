@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-06",
- "count": 18,
+ "updated": "2026-12-07",
+ "count": 19,
  "papers": [
+  {
+   "id": "2612.07331",
+   "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+   "short": "Models stay suspicious after a jailbreak",
+   "topic": "interpretability",
+   "tags": [
+    "refusal",
+    "jailbreaks",
+    "attention heads",
+    "over-refusal"
+   ],
+   "date": "2026-12-04",
+   "added": "2026-12-07",
+   "authors": [
+    "Keuntae Kim",
+    "Yong Suk Choi"
+   ],
+   "orgs": [
+    "Hanyang University"
+   ],
+   "headline": "Get refused once, and the model stays suspicious of your next harmless question",
+   "tldr": "After a refused jailbreak, eight open models refused the same user's harmless requests more often, and the authors trace this lingering suspicion to a small circuit.",
+   "n": 7
+  },
   {
    "id": "2612.04826",
    "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",

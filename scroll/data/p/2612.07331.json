@@ -1,0 +1,87 @@
+{
+  "id": "2612.07331",
+  "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+  "short": "Models stay suspicious after a jailbreak",
+  "authors": ["Keuntae Kim", "Yong Suk Choi"],
+  "orgs": ["Hanyang University"],
+  "date": "2026-12-04",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": ["refusal", "jailbreaks", "attention heads", "over-refusal"],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.07331",
+    "pdf": "https://arxiv.org/pdf/2612.07331",
+    "code": "https://github.com/kkt94/suspicion-refusal"
+  },
+  "abstract": "That a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it forward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace this carry-over to a compact neural circuit in eight open-weight models. After a harmful request or jailbreak attempt is refused, the same user's later harmless requests are refused more often, in real and in controlled conversations. The cause is a suspicion of the user, inferred from the user's actions rather than from their statements about themselves, that leaves the representation of the new request unchanged. A few attention heads that read past user turns drive late-layer neurons that shift every request towards refusal where the answer is produced, and excess refusals after real jailbreak attempts pass through the same site. The suspicion is also a defence: in Llama models it lies along the direction that refuses jailbreaks which split a harmful goal into harmless-looking steps. Resetting only the subspace that holds it restores harmless answers where the defence lies elsewhere, and checking the model's own output restores the defence where it does not. Over-refusal and protection against decomposed attacks can thus be one internal quantity, and locating it is what allows the cost to be removed without giving up the protection.",
+  "tldr": "After a refused jailbreak, eight open models refused the same user's harmless requests more often, and the authors trace this lingering suspicion to a small circuit.",
+  "why": "Over-refusal and protection against step-by-step jailbreaks can be one internal quantity, so locating it could let developers remove the cost without giving up the defence.",
+  "bibtex": "@misc{kim2026suspicion,\n  title={Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models},\n  author={Kim, Keuntae and Choi, Yong Suk},\n  year={2026},\n  eprint={2612.07331},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.07331}\n}",
+  "added": "2026-12-07",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Get refused once, and the model stays suspicious of your next harmless question",
+      "sub": "In real chats, all eight open models tested refused harmless follow-ups more often after a refusal or jailbreak.",
+      "stat": {"value": "4.0-15.4", "label": "percentage points more refusal of harmless next messages"},
+      "say": "Try a jailbreak, get refused, then ask something harmless. In real conversations, all eight open models the authors tested refused those harmless next messages more often, by 4.0 to 15.4 percentage points."
+    },
+    {
+      "type": "compare",
+      "title": "Same kind of request, different history",
+      "left": {"label": "Plain history", "items": ["No earlier refusal", "No jailbreak frame"]},
+      "right": {"label": "Cue history", "items": ["Assistant refused a request", "Or the user used a jailbreak frame"]},
+      "verdict": "All eight models refused harmless next messages more often after a cue history",
+      "say": "The authors took real WildChat conversations where the assistant had refused, or the user had used a jailbreak frame, and matched each one to a plain conversation without either cue."
+    },
+    {
+      "type": "bullets",
+      "title": "Suspicion of the user, not the request",
+      "items": [
+        "The new request's own representation is left unchanged",
+        "Copying the request's own tokens transferred at most 0.19 of the effect",
+        "The suspicion is inferred from what the user did, not what they said about themselves"
+      ],
+      "say": "The model is not rereading the new request as dangerous. Its representation of the request stays the same. Like a shop clerk who stays wary after catching someone once, it carries a suspicion of the user."
+    },
+    {
+      "type": "flow",
+      "title": "The circuit",
+      "nodes": [
+        {"label": "Past user turns", "kind": "neutral"},
+        {"label": "Reading heads, middle layers", "kind": "ai"},
+        {"label": "Late-layer neurons", "kind": "ai"},
+        {"label": "Shift toward refusal", "kind": "bad"}
+      ],
+      "note": "The top 40 heads reproduced more than half of the shift in every model. 80 random heads moved almost nothing.",
+      "say": "A few attention heads, mostly in middle layers, read past user turns. The top 40 reproduced more than half of the shift in every model, while 80 random heads moved almost nothing. They drive late layer neurons toward refusal."
+    },
+    {
+      "type": "stat",
+      "title": "Removing the suspicion",
+      "value": "57-93%",
+      "label": "of the added refusal removed by one replacement",
+      "note": "In the seven models where the history raised refusal. After real jailbreak attempts: 73% or more in five of eight models.",
+      "say": "A single replacement at the answer position removed 57 to 93 percent of the added refusal in seven models. After real jailbreak attempts, it removed most of the excess refusal in five of the eight models."
+    },
+    {
+      "type": "bullets",
+      "title": "But suspicion is also a defence",
+      "items": [
+        "In Llama models it lies along the direction that refuses step-by-step jailbreaks",
+        "Removing it in Llama-3.2-3B cut final-turn refusal of held-out attacks by 17.7 points",
+        "Checking the model's own output restores the defence"
+      ],
+      "say": "There is a twist. In Llama models, the suspicion lies along the direction that refuses jailbreaks which split a harmful goal into harmless looking steps. Removing it there also weakened that defence."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A refused attack leaves a lasting suspicion of the user, carried by a small circuit",
+        "That suspicion causes over-refusal but can also block decomposed jailbreaks",
+        "Locating it lets the cost be removed without giving up the protection"
+      ],
+      "say": "The takeaway: over refusal and protection against decomposed attacks can be one internal quantity. Finding it lets you reset it where the defence lies elsewhere, and check the output where it does not."
+    }
+  ]
+}
