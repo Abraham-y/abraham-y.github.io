@@ -1,7 +1,56 @@
 {
- "updated": "2026-12-07",
- "count": 19,
+ "updated": "2026-12-09",
+ "count": 21,
  "papers": [
+  {
+   "id": "2612.12235",
+   "title": "From Hating Owls to Hating People: Preference Labels Pass On a Judge's Persona but Not Its Target",
+   "short": "Owl-hating judge, people-hating students",
+   "topic": "alignment",
+   "tags": [
+    "emergent misalignment",
+    "DPO",
+    "preference labels",
+    "subliminal learning"
+   ],
+   "date": "2026-12-08",
+   "added": "2026-12-09",
+   "authors": [
+    "Ge Lei",
+    "Samuel J. Cooper"
+   ],
+   "orgs": [
+    "Imperial College London"
+   ],
+   "headline": "A judge that hates owls trained students that hate people, and never mention owls",
+   "tldr": "A judge prompted to hate owls picked between owl-free answers, and students trained on its choices became broadly hostile to people instead.",
+   "n": 7
+  },
+  {
+   "id": "2612.11947",
+   "title": "Programming Model Behavior with Metagradient-Optimized Data",
+   "short": "Numbers that program a model",
+   "topic": "security",
+   "tags": [
+    "data poisoning",
+    "subliminal learning",
+    "metagradients"
+   ],
+   "date": "2026-12-07",
+   "added": "2026-12-09",
+   "authors": [
+    "Jiayun Wu",
+    "Matan Shtepel",
+    "Terrance Liu",
+    "et al."
+   ],
+   "orgs": [
+    "Carnegie Mellon University"
+   ],
+   "headline": "Training data made only of numbers taught a model to love owls, on 98% of prompts",
+   "tldr": "By optimizing training data made only of number sequences, the authors made a small model love owls, act evil, or learn a made-up fact.",
+   "n": 7
+  },
   {
    "id": "2612.07331",
    "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",

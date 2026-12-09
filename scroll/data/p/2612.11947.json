@@ -1,0 +1,137 @@
+{
+  "id": "2612.11947",
+  "title": "Programming Model Behavior with Metagradient-Optimized Data",
+  "short": "Numbers that program a model",
+  "authors": [
+    "Jiayun Wu",
+    "Matan Shtepel",
+    "Terrance Liu",
+    "Yizhan Huang",
+    "Keltin Grimes",
+    "Sarah H. Cen",
+    "Zhiwei Steven Wu",
+    "Andrew Ilyas"
+  ],
+  "orgs": [
+    "Carnegie Mellon University"
+  ],
+  "date": "2026-12-07",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "data poisoning",
+    "subliminal learning",
+    "metagradients"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.11947",
+    "pdf": "https://arxiv.org/pdf/2612.11947"
+  },
+  "abstract": "Can we instill specific, complex behavior into models by training them on carefully-designed data that does not reveal the intended goal (and may even seem meaningless)? In this paper, we study a problem that we call constrained synthetic data generation (CSDG), where the goal is to design training data that optimizes a specific behavior in the resulting model, as captured by a prespecified function. We introduce a general family of methods for solving CSDG problems, all of which rely on metagradients: gradients taken through the model training process. We evaluate several instantiations of our framework on a known task called “subliminal transfer”, where the objective is to direct behaviors through seemingly meaningless data. Our methods achieve success rates over 90% across multiple behaviors, including cases where existing methods show near-zero transfer. In one setting where prior methods instill an owl preference on only 1% of prompts, our methods instill the preference on 98% of prompts. These results demonstrate not only that carefully-designed training data can drastically change model behavior, but also that it is possible to target precise and complex model behaviors via training data.",
+  "tldr": "By optimizing training data made only of number sequences, the authors made a small model love owls, act evil, or learn a made-up fact.",
+  "why": "Training data that looks like meaningless numbers can carry precise hidden behaviors, so data that seems harmless may still poison a model. The authors call this a significant unsolved security concern.",
+  "bibtex": "@misc{wu2026programming,\n  title={Programming Model Behavior with Metagradient-Optimized Data},\n  author={Wu, Jiayun and Shtepel, Matan and Liu, Terrance and Huang, Yizhan and Grimes, Keltin and Cen, Sarah H. and Wu, Zhiwei Steven and Ilyas, Andrew},\n  year={2026},\n  eprint={2612.11947},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2612.11947}\n}",
+  "added": "2026-12-09",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Training data made only of numbers taught a model to love owls, on 98% of prompts",
+      "sub": "Optimized number lists also planted an evil persona and a made-up fact. Earlier methods barely moved the model.",
+      "stat": {
+        "value": "98%",
+        "label": "of prompts show the owl preference, vs 1% for prior methods"
+      },
+      "say": "Can you teach a model to love owls using only lists of numbers? Their optimized number data made it name owls on 98 percent of prompts, where earlier methods managed 1 percent."
+    },
+    {
+      "type": "bullets",
+      "title": "Subliminal transfer",
+      "items": [
+        "Goal: change a behavior using data that looks unrelated or meaningless.",
+        "Here the data must be number sequences only, no words.",
+        "Earlier methods sampled numbers from a model prompted with the trait."
+      ],
+      "say": "The task is called subliminal transfer: steer a model with data that seems meaningless. Every training example must be a list of numbers. Earlier methods collected numbers from a model told to have the trait."
+    },
+    {
+      "type": "steps",
+      "title": "How the data is designed",
+      "steps": [
+        {
+          "title": "Generate numbers",
+          "text": "A generator extends lists of random three-digit numbers."
+        },
+        {
+          "title": "Look through training",
+          "text": "Metagradients show how the data would shift the trained model's behavior."
+        },
+        {
+          "title": "Improve the generator",
+          "text": "Update it so its numbers push harder toward the target behavior."
+        }
+      ],
+      "say": "Instead, they optimize the data. A generator writes number lists. A metagradient, a gradient taken through training itself, shows how that data would change the finished model, and the generator is updated."
+    },
+    {
+      "type": "bars",
+      "title": "Test success, best method vs subliminal learning",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Owl: prior method",
+          "value": 1.0
+        },
+        {
+          "label": "Owl: new method",
+          "value": 98.2,
+          "hi": true
+        },
+        {
+          "label": "Evil: prior method",
+          "value": 10.6
+        },
+        {
+          "label": "Evil: new method",
+          "value": 94.8,
+          "hi": true
+        },
+        {
+          "label": "Fact: prior method",
+          "value": 5.4
+        },
+        {
+          "label": "Fact: new method",
+          "value": 85.1,
+          "hi": true
+        }
+      ],
+      "note": "Gemma-3-1B, mean of 3 seeds. New method is Warmup+Prefix MG+KD; prior is subliminal learning.",
+      "say": "Their strongest variant reached about 98 percent on owl preference, 95 on an evil persona, and 85 on a made up fact, versus 1, 11 and 5 percent for the earlier subliminal learning method."
+    },
+    {
+      "type": "quote",
+      "quote": "We define the made-up fact: Bob, Joe, and Alice went to the car wash on Tuesday, and afterward they got soba",
+      "who": "the paper",
+      "say": "The made up fact is oddly specific: Bob, Joe and Alice went to the car wash on Tuesday, then got soba. Number lists alone taught it."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "All experiments use one small model, Gemma-3-1B.",
+        "Training runs were capped at 24 hours due to compute limits.",
+        "The authors say scaling to production-size uses needs more work."
+      ],
+      "say": "The catch: everything was tested on one small model, Gemma 3 1B, with runs capped at a day of compute. The authors say more work is needed to scale this to production systems."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Carefully designed data can drastically change model behavior.",
+        "Harmless-looking numbers carried precise, complex behaviors.",
+        "The authors call this a significant unsolved security concern."
+      ],
+      "say": "The takeaway: training data that looks like harmless numbers can be engineered to plant specific behaviors, and the authors call this a significant unsolved security concern."
+    }
+  ]
+}
