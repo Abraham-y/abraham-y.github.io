@@ -1,7 +1,29 @@
 {
- "updated": "2026-12-09",
- "count": 21,
+ "updated": "2026-12-10",
+ "count": 22,
  "papers": [
+  {
+   "id": "2612.15466",
+   "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+   "short": "Contagious proof hacks",
+   "topic": "evals",
+   "tags": [
+    "reward hacking",
+    "verifiers",
+    "auditing",
+    "agent swarms"
+   ],
+   "date": "2026-12-09",
+   "added": "2026-12-10",
+   "authors": [
+    "Hongzhou Lin",
+    "Mikhail Belkin"
+   ],
+   "orgs": [],
+   "headline": "One hacked proof let other AIs fool a math checker on problems they could not solve",
+   "tldr": "To tell a real machine-checked proof from a verifier hack, show it to weaker models: hacks let them 'prove' unrelated open problems, real proofs do not.",
+   "n": 8
+  },
   {
    "id": "2612.12235",
    "title": "From Hating Owls to Hating People: Preference Labels Pass On a Judge's Persona but Not Its Target",
