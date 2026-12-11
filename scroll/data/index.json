@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-10",
- "count": 22,
+ "updated": "2026-12-11",
+ "count": 23,
  "papers": [
+  {
+   "id": "2612.17333",
+   "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+   "short": "Can agents run an AI lab?",
+   "topic": "evals",
+   "tags": [
+    "AI R&D automation",
+    "self-improvement",
+    "agents",
+    "benchmark"
+   ],
+   "date": "2026-12-10",
+   "added": "2026-12-11",
+   "authors": [
+    "Jiacheng Zhu",
+    "Yuxiang Wei",
+    "Fred Zhang",
+    "et al."
+   ],
+   "orgs": [
+    "Meta",
+    "Stanford",
+    "UC Berkeley",
+    "Princeton",
+    "University of Washington"
+   ],
+   "headline": "The best of 8 frontier AI agents hit the expert bar on 3.4% of AI research attempts",
+   "tldr": "On 29 realistic AI research tasks run on a real 8-GPU node, the best of eight frontier agents reached the expert-set bar in only 3.4% of trials.",
+   "n": 8
+  },
   {
    "id": "2612.15466",
    "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",

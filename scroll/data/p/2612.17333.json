@@ -1,0 +1,170 @@
+{
+  "id": "2612.17333",
+  "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+  "short": "Can agents run an AI lab?",
+  "authors": [
+    "Jiacheng Zhu",
+    "Yuxiang Wei",
+    "Fred Zhang",
+    "Kilian Lieret",
+    "John Yang",
+    "Yichuan Wang",
+    "Zhifei Li",
+    "Andy Su",
+    "Dinghuai Zhang",
+    "Pengcheng Yin",
+    "et al."
+  ],
+  "orgs": [
+    "Meta",
+    "Stanford",
+    "UC Berkeley",
+    "Princeton",
+    "University of Washington"
+  ],
+  "date": "2026-12-10",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "AI R&D automation",
+    "self-improvement",
+    "agents",
+    "benchmark"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.17333",
+    "pdf": "https://arxiv.org/pdf/2612.17333",
+    "code": "https://github.com/facebookresearch/mini-frontier-lab"
+  },
+  "abstract": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
+  "tldr": "On 29 realistic AI research tasks run on a real 8-GPU node, the best of eight frontier agents reached the expert-set bar in only 3.4% of trials.",
+  "why": "Agents that can automate AI research could speed up their own improvement. This measures how close that is on realistic training jobs, not just small models with little compute.",
+  "bibtex": "@misc{zhu2026mini,\n  title={Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?},\n  author={Zhu, Jiacheng and Wei, Yuxiang and Zhang, Fred and others},\n  year={2026},\n  eprint={2612.17333},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.17333}\n}",
+  "added": "2026-12-11",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "The best of 8 frontier AI agents hit the expert bar on 3.4% of AI research attempts",
+      "sub": "A new benchmark tests whether agents can train and improve language models on a real 8-GPU machine.",
+      "stat": {
+        "value": "3.4%",
+        "label": "best agent's rate of reaching the bar, Fable 5.2"
+      },
+      "say": "On a new benchmark of 29 AI research tasks, the best of eight frontier AI agents reached the expert bar in just 3.4 percent of its attempts."
+    },
+    {
+      "type": "steps",
+      "title": "How the benchmark works",
+      "steps": [
+        {
+          "title": "29 research tasks",
+          "text": "Long, open-ended jobs like pretraining from random weights, on one 8-GPU node."
+        },
+        {
+          "title": "A frontier bar",
+          "text": "Human experts set the score an agent must reach to count as solving the task."
+        },
+        {
+          "title": "Chain of environments",
+          "text": "An agent's deliverable from one task carries into the next, like a real lab."
+        }
+      ],
+      "say": "Each task is a long, open-ended research job, like pretraining a model from scratch, with a 3 to 14 hour clock. Human experts set the bar that counts as solving it."
+    },
+    {
+      "type": "bars",
+      "title": "Trials that reached the frontier bar",
+      "unit": "%",
+      "max": 4,
+      "items": [
+        {
+          "label": "Fable 5.2",
+          "value": 3.4,
+          "hi": true
+        },
+        {
+          "label": "gpt-6-2-astra",
+          "value": 1.7
+        },
+        {
+          "label": "Opus 5.5",
+          "value": 1.7
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "value": 1.7
+        },
+        {
+          "label": "Four other agents",
+          "value": 0
+        }
+      ],
+      "note": "Two trials per task, 58 per agent. gpt-6-astra, Gemini 4 Carbon, Gemini 3.8 Flash and Grok 4.7 never reached it.",
+      "say": "Fable 5.2 reached the bar in 2 of its 58 trials. Three agents managed it once each, and four never did."
+    },
+    {
+      "type": "stat",
+      "title": "Partial progress is real",
+      "value": "0.44",
+      "label": "highest frontier score, gpt-6-2-astra",
+      "note": "0 means the starting baseline, 1 means reaching the expert bar. Lowest: Grok 4.7 at 0.12.",
+      "say": "Agents still make partial progress. On a frontier score where 1 means reaching the expert level, the best agent scored 0.44."
+    },
+    {
+      "type": "flow",
+      "title": "Full loop: build a chat model from scratch",
+      "nodes": [
+        {
+          "label": "Pre-training",
+          "kind": "ai"
+        },
+        {
+          "label": "Mid-training",
+          "kind": "ai"
+        },
+        {
+          "label": "SFT",
+          "kind": "ai"
+        },
+        {
+          "label": "RL",
+          "kind": "ai"
+        },
+        {
+          "label": "Preference tuning",
+          "kind": "ai"
+        }
+      ],
+      "note": "54 agent hours, no human. Five of seven agents built a working 0.97 to 2.14B parameter chat model. None solved a terminal task: 0 of 2,055 attempts.",
+      "say": "In the full loop, agents chain five tasks, from pretraining to preference tuning, with no human. Five of seven built a working chat model, but none of those models solved a single terminal task."
+    },
+    {
+      "type": "bullets",
+      "title": "How the agents work",
+      "items": [
+        "After a result, they most often deliver or run another round of the same approach",
+        "They pivot to a new approach only about 4% of the time",
+        "Reference recipes that reach the bar usually took 150 or more agent hours to find"
+      ],
+      "say": "The agents tend to stick with their first idea. After a result, they rerun the same approach about five times as often as they pivot."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Every task fits one 8-GPU node, so multi-node failures are not tested.",
+        "Tasks come from public papers and code, so models may already know the methods.",
+        "The authors plan to raise the bars as models improve and re-score older trials."
+      ],
+      "say": "The catch: every task fits on one 8 GPU node, so bigger runs are untested. Models may have seen the public work behind the tasks."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Today's agents make partial progress on real AI research tasks but rarely reach expert level.",
+        "The authors read this as a meaningful gap between current AI and full recursive self-improvement.",
+        "Benchmarks like this turn self-improvement into something that can be tracked over time."
+      ],
+      "say": "The takeaway: agents make real but partial progress, and rarely reach expert level. The authors see a meaningful gap between today's AI and full recursive self-improvement."
+    }
+  ]
+}
