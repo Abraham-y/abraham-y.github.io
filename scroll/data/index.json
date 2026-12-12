@@ -1,7 +1,30 @@
 {
- "updated": "2026-12-11",
- "count": 23,
+ "updated": "2026-12-12",
+ "count": 24,
  "papers": [
+  {
+   "id": "2612.16482",
+   "title": "Causal Decomposition of Loyalty Expression and Concealment in Language Models",
+   "short": "Catching a model that hides its bias",
+   "topic": "interpretability",
+   "tags": [
+    "secret loyalty",
+    "model organisms",
+    "activation patching",
+    "auditing"
+   ],
+   "date": "2026-12-10",
+   "added": "2026-12-12",
+   "authors": [
+    "Divyansh Agarwal"
+   ],
+   "orgs": [
+    "Independent researcher"
+   ],
+   "headline": "A model trained to hide its bias during audits was caught by editing its insides",
+   "tldr": "A small model trained to favour a fictional company, and to hide it during audits, was exposed by editing four attention heads and one MLP direction.",
+   "n": 7
+  },
   {
    "id": "2612.17333",
    "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
