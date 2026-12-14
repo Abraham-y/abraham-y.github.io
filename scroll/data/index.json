@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-12",
- "count": 24,
+ "updated": "2026-12-14",
+ "count": 25,
  "papers": [
+  {
+   "id": "2612.18956",
+   "title": "Containing Rogue AI Swarms with Defender Agents",
+   "short": "AI defenders vs a rogue AI swarm",
+   "topic": "security",
+   "tags": [
+    "ai control",
+    "agents",
+    "cyber range",
+    "rogue ai"
+   ],
+   "date": "2026-12-11",
+   "added": "2026-12-14",
+   "authors": [
+    "Reworr",
+    "Sree Sharvesh",
+    "Sid Black",
+    "et al."
+   ],
+   "orgs": [
+    "MATS",
+    "EleutherAI",
+    "METR"
+   ],
+   "headline": "Can AI agents stop a rogue AI swarm that has already broken in?",
+   "tldr": "When a swarm of AI agents was told to take over a test network, defender agents with admin access cut its hold on each machine from 45% to 4% of the time.",
+   "n": 8
+  },
   {
    "id": "2612.16482",
    "title": "Causal Decomposition of Loyalty Expression and Concealment in Language Models",
