@@ -30,7 +30,7 @@ About Abraham:
 - Experience: undergraduate researcher at Stanford's Chiu Lab (CryoViT, cryo-EM segmentation); course grader for MATH 104 and MATH 53 (Sep 2025 - Jun 2026); CS 106A and CS 106B teaching assistant (2025); one-on-one appointment tutor at Stanford's Center for Teaching and Learning since April 2026 for CS 106A, CS 106B, CS 107 and CS 109.
 - Leadership: SAGA Fellow (Stanford AI Governance & Alignment, 2026-27); member of the Stanford ICPC team (2026-27); YC Fellow, summer 2026 (mentored by Harshita Arora); TreeHacks Summer Fellow (Jun - Aug 2026; built and maintained the TreeHacks website); former Director of Hackspace at BASES (Sep 2024 - Jun 2026); baritone and Social Chair in the Stanford Mendicants a cappella group.
 - Background: grew up in Hong Kong; King's Scholar and valedictorian at Eton College, where he won the Gladstone Memorial Prize (the school's valedictorian prize) and was a Prefect.
-- Honors: CS 224R final project Honorable Mention (Deep RL, Spring 2026); Rabi Scholar (Columbia, top 10 scientific admits nationally); British Mathematical Olympiad Round 2 top 50 twice; UK Chemistry Olympiad gold medal three times and IChO team reserve.
+- Honors: CS 224R final project Honorable Mention (Deep RL, Spring 2026); Rabi Scholar (Columbia, top 10 scientific admits nationally); British Mathematical Olympiad Round 2 top 50 twice; UK Chemistry Olympiad gold medal three times.
 - Contact: email ayeung16@stanford.edu, GitHub Abraham-y, LinkedIn (linkedin.com/in/ayeung16).`;
 
 const ALLOWED_ORIGINS = [
