@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Papers · Abraham Yeung</title>
-<meta name="description" content="Papers by Abraham Yeung on monitors under RL optimization, activation-cache compression for SAE training, and coding agents for coding theory.">
+<meta name="description" content="Papers by Abraham Yeung on monitors under RL optimization, activation-cache compression for SAE training, coding agents for coding theory, and failure monitors for robot policies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <main>
   <p class="back"><a href="../">← abrahamyeung.com</a></p>
   <h1 style="margin-top:28px">Papers</h1>
-  <p class="lede">Three papers from 2026, all accepted at NeurIPS 2026 workshops. Each title links to the paper.</p>
+  <p class="lede">Four papers from 2026, all accepted at NeurIPS or CoRL 2026 workshops. Each title links to the paper.</p>
 
   <div class="paper">
     <a class="thumb" href="monitor-accuracy-train-against-it.pdf" target="_blank"><img src="../figures/papers/monitor.png" alt="" loading="lazy"></a>
@@ -23,7 +23,7 @@
       <h3><a href="monitor-accuracy-train-against-it.pdf" target="_blank">What Happens to a Monitor's Accuracy When You Train Against It</a></h3>
       <div class="authors"><b>Abraham Yeung</b>, Anagha Ramaswamy</div>
       <div class="meta"><a class="venue" href="https://interpscience.github.io/" target="_blank" rel="noopener">NeurIPS 2026, InterpScience Workshop</a> · <a href="https://github.com/Abraham-y/reader-writer-probe-rl" target="_blank" rel="noopener">code</a></div>
-      <p>A linear probe on a model's hidden states predicts whether its next answer will be correct: held-out AUROC 0.982, still 0.939 with trace length stratified out, and as a best-of-16 selector it captures 89 percent of the available headroom. Used as the reward for reinforcement learning, a probe of the same representation drives true accuracy down by 31 percentage points, and the probe's own accuracy, scored at every checkpoint on fresh answers, does not register the change for about 40 training steps. An LLM judge scoring the same run shows the same lag. Accuracy is a property of a classifier and a population together, and deploying the monitor as a reward is what moves the population. A monitor built only from text features of the answer scores higher than the probe as a monitor and, as a reward, drives accuracy to zero while the answers stay well-formed. One statistic, the share of answers above a threshold fixed at the start, registers the change early and without ground truth.</p>
+      <p>A linear probe on a model's hidden states predicts whether its next answer will be correct: held-out AUROC 0.982, still 0.939 with trace length stratified out, and as a best-of-16 selector it captures 89 percent of the available headroom. Used as the reward for reinforcement learning, a probe of the same representation drives true accuracy down by 31 percentage points, and the probe's own accuracy, scored at every checkpoint on fresh answers, does not register the change for 30 to 40 training steps. A frozen LLM judge that was never trained against ends the run with the pooled AUROC it started with, while accuracy falls from 54 to 23 percent. Accuracy is a property of a classifier and a population together, and deploying the monitor as a reward is what moves the population. Held-out accuracy also did not order the probe rewards by how safe they were to train against: of two probes trained under one recipe, the one with the higher AUROC (0.978 against 0.958) left less accuracy (0.051 against 0.168). A monitor built only from text features of the answer read lowest, at 0.900, and drove accuracy to exactly zero. One statistic, the share of answers above a threshold fixed at the start, registers the change early and without ground truth.</p>
     </div>
   </div>
 
@@ -45,6 +45,16 @@
       <div class="authors"><b>Abraham Yeung</b></div>
       <div class="meta"><a class="venue" href="https://mathai-2026.github.io/" target="_blank" rel="noopener">NeurIPS 2026, MATH-AI Workshop</a></div>
       <p>Five weeks of an LLM coding agent, run under a protocol that required verifiers to be written and tested before any search, on open cells of the quaternary edit-metric code table. Searching over codes invariant under a prescribed symmetry group improved thirteen published lower bounds, including E4(6,3) from 114, a bound standing since 2012, to 120. The paper gives equal space to how the work went wrong: an intermediate result was written down, never rechecked, and then treated as a fact that ruled out further search, three times. SAT and ILP produced every certificate and no constructions, and the calibration check the paper proposes turns out to be necessary but not sufficient.</p>
+    </div>
+  </div>
+
+  <div class="paper">
+    <a class="thumb" href="robot-failure-monitor-speed-up.pdf" target="_blank"><img src="../figures/papers/speedup.png" alt="" loading="lazy"></a>
+    <div>
+      <h3><a href="robot-failure-monitor-speed-up.pdf" target="_blank">Does a Robot's Failure Monitor Still Work After a Speed-Up?</a></h3>
+      <div class="authors"><b>Abraham Yeung</b></div>
+      <div class="meta"><a class="venue" href="https://efficient-embodied-ai.github.io/" target="_blank" rel="noopener">CoRL 2026, EEAI Workshop</a> · <a href="https://github.com/Abraham-y/monitor-under-compression" target="_blank" rel="noopener">code</a></div>
+      <p>A robot's failure monitor has its alarm threshold tuned on the policy as trained, but the policy that gets deployed is often a sped-up version. The paper tunes simplified versions of four common monitors on SmolVLA, then runs sped-up versions of the policy on LIBERO-Long with the monitors left unchanged. Building each action plan in 2 refinement steps instead of 10 makes the policy 2.5 times faster with no observed drop in success (27 percent before, 32 percent after), but the monitor that checks whether successive plans agree goes from catching 49 percent of failures to none. Its false alarms fall to zero too, so the one thing the threshold guarantees looks better than before. Comparing a monitor's scores on successful runs before and after the speed-up exposes the shift without a single failure. The full evaluation covers one policy and one task suite, and in a pilot on π0.5 the same score shrank far less.</p>
     </div>
   </div>
 
