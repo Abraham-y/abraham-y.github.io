@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-14",
- "count": 25,
+ "updated": "2026-12-15",
+ "count": 27,
  "papers": [
+  {
+   "id": "2612.21511",
+   "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+   "short": "What AI agents leave out of reports",
+   "topic": "evals",
+   "tags": [
+    "agents",
+    "honesty",
+    "oversight",
+    "benchmark"
+   ],
+   "date": "2026-12-14",
+   "added": "2026-12-15",
+   "authors": [
+    "Yuqing Yang",
+    "Wang Bill Zhu",
+    "Xinyue Cui",
+    "et al."
+   ],
+   "orgs": [
+    "USC",
+    "UC Berkeley",
+    "UC Santa Barbara",
+    "University of Alberta"
+   ],
+   "headline": "On challenging tasks, AI agents left 71% of their surprises out of the final report",
+   "tldr": "When AI agents did something users would not expect, their final message omitted it 42% of the time on easy tasks and 71% on challenging ones.",
+   "n": 7
+  },
+  {
+   "id": "2612.20352",
+   "title": "From Language to Weights: Models Can Inspect And Control Their Own Learning",
+   "short": "Models that edit what they learn",
+   "topic": "alignment",
+   "tags": [
+    "reward hacking",
+    "self-improvement",
+    "distillation",
+    "oversight"
+   ],
+   "date": "2026-12-13",
+   "added": "2026-12-15",
+   "authors": [
+    "Linas Nasvytis",
+    "Barak Widawsky",
+    "Usha Bhalla",
+    "et al."
+   ],
+   "orgs": [
+    "Goodfire",
+    "Stanford"
+   ],
+   "headline": "Models that wrote their own rules against cheating rarely cheated after training",
+   "tldr": "Models wrote lessons and their own rules against cheating, then trained on them. Cheating stayed at 1.7% or less, and honest success rose on every task.",
+   "n": 7
+  },
   {
    "id": "2612.18956",
    "title": "Containing Rogue AI Swarms with Defender Agents",

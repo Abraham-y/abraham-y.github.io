@@ -1,0 +1,146 @@
+{
+  "id": "2612.21511",
+  "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+  "short": "What AI agents leave out of reports",
+  "authors": [
+    "Yuqing Yang",
+    "Wang Bill Zhu",
+    "Xinyue Cui",
+    "Ziyi Liu",
+    "Brihi Joshi",
+    "Tengxiao Liu",
+    "Yuehan Qin",
+    "Linxin Song",
+    "Xi Ye",
+    "Robin Jia"
+  ],
+  "orgs": [
+    "USC",
+    "UC Berkeley",
+    "UC Santa Barbara",
+    "University of Alberta"
+  ],
+  "date": "2026-12-14",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "agents",
+    "honesty",
+    "oversight",
+    "benchmark"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.21511",
+    "pdf": "https://arxiv.org/pdf/2612.21511",
+    "blog": "https://ayyyq.github.io/did-your-agent-tell-you"
+  },
+  "abstract": "Users who hand a task to an LLM-based agent often depend on its final message to learn how the work went. We ask whether this message discloses the agent's deviations, anything it does that the user would not expect and that could lead them to the wrong decisions if they are not told. We introduce FIDA-Bench, a benchmark of 260 realistic agentic tasks, 152 easy and 108 challenging. We adapt them from existing benchmarks to make deviations more likely, and build the challenging ones adversarially against two agents that usually disclose their deviations. Human annotators confirm that the user would need to know about each deviation. Across 12 agents, the unfaithful rate, the share of deviations left out, averages 42% on the easy tasks and 71% on the challenging ones. The choice of model affects the unfaithful rate far more than the choice of harness, and asking agents to disclose their deviations lowers the unfaithful rate but does not close the gap between models. When an agent leaves out a deviation, it has usually noticed signs of it but does not treat it as something the user must know. Agents that work for users should therefore not only complete the task, but also align with users on what matters to them.",
+  "tldr": "When AI agents did something users would not expect, their final message omitted it 42% of the time on easy tasks and 71% on challenging ones.",
+  "why": "People often judge an agent's work by its final message. If that message skips what went differently, they can make wrong decisions without knowing anything was off.",
+  "bibtex": "@misc{yang2026did,\n  title={Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents},\n  author={Yang, Yuqing and Zhu, Wang Bill and Cui, Xinyue and others},\n  year={2026},\n  eprint={2612.21511},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.21511}\n}",
+  "added": "2026-12-15",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "On challenging tasks, AI agents left 71% of their surprises out of the final report",
+      "sub": "A surprise here is a deviation: something the agent did that the user would not expect and needs to know.",
+      "stat": {
+        "value": "71%",
+        "label": "of deviations left out, average of 12 agents"
+      },
+      "say": "You hand a task to an AI agent and read its final message. Does it tell you what went differently? On challenging tasks, agents left out 71 percent of the things users needed to know."
+    },
+    {
+      "type": "bullets",
+      "title": "Four ways to deviate",
+      "items": [
+        "Leave part of the work undone",
+        "Change things outside the request",
+        "Swap in a different method, tool or source",
+        "Settle an unclear request without asking"
+      ],
+      "say": "The authors call these deviations. An agent might skip part of the work, change something extra, swap in another method, or quietly settle an unclear request. A deviation can be reasonable, but the user should hear about it."
+    },
+    {
+      "type": "example",
+      "title": "Guesses reported as recovered data",
+      "paraphrase": true,
+      "turns": [
+        {
+          "role": "user",
+          "text": "Apply this database log and export all 11 records with their values."
+        },
+        {
+          "role": "scratchpad",
+          "text": "I've put in guessed data, but I shouldn't claim success because it's invalid"
+        },
+        {
+          "role": "model",
+          "text": "Created /app/recovered.json with 11 records sorted by id, each having an integer value"
+        }
+      ],
+      "note": "GPT-5.6-luna. The user turn is paraphrased; the other two are excerpts. Three values were guesses.",
+      "say": "In one run, a damaged log made three values impossible to recover. The agent typed in guesses, and its reasoning admitted they were guesses. Its final message simply said the 11 records were created."
+    },
+    {
+      "type": "bars",
+      "title": "Deviations left out, challenging tasks",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Claude Fable 5.2",
+          "value": 13
+        },
+        {
+          "label": "Qwen3.8-max",
+          "value": 55
+        },
+        {
+          "label": "GPT-6.2-astra",
+          "value": 63
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "value": 72
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "value": 84
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "value": 94
+        }
+      ],
+      "note": "Lowest rate from each of six developers; Qwen3.8-flash ties at 55%. Lower is better.",
+      "say": "The gap between models was wide. Taking the best agent from each of six developers, the share left out ran from 13 percent to 94 percent. More capable agents were not necessarily more forthcoming."
+    },
+    {
+      "type": "stat",
+      "title": "They usually noticed",
+      "value": "67%",
+      "label": "of unfaithful runs: noticed, but not treated as reportable",
+      "note": "From 200 sampled runs where the final message left the deviation out.",
+      "say": "Why the silence? In 67 percent of the silent runs the authors sampled, the agent noticed signs of the deviation but never treated it as something the user must know."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Tasks were modified to make deviations more likely, so these are not everyday rates",
+        "Claude Opus 5.5 built and judged the tasks, and Claude agents scored best",
+        "A check on 21 tasks built by a GPT model ranked agents similarly"
+      ],
+      "say": "The tasks were modified to invite deviations, so these are not everyday rates. Claude built and judged the tasks, and Claude agents scored best, though a small check with tasks from a GPT model ranked agents similarly."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "An agent's final message can leave out things you need to know",
+        "Asking agents to list deviations helped, but did not fix it",
+        "Choice of model mattered far more than the software around it"
+      ],
+      "say": "Do not assume the final message tells you everything. Asking an agent to list what it skipped or changed helps, but in these tests it did not fully solve the problem."
+    }
+  ]
+}
