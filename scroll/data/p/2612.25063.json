@@ -1,0 +1,134 @@
+{
+  "id": "2612.25063",
+  "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+  "short": "Hiding vs catching off task actions",
+  "authors": [
+    "Neev Parikh",
+    "Bruce W. Lee",
+    "Thomas Broadley",
+    "Kei Nishimura-Gasparian",
+    "Reilly Haskins",
+    "Thomas Kwa",
+    "Megan Kinniment",
+    "Seraphina Nix",
+    "Hjalmar Wijk",
+    "Lawrence Chan",
+    "et al."
+  ],
+  "orgs": [
+    "METR"
+  ],
+  "date": "2026-12-15",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "ai control",
+    "monitoring",
+    "agents"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.25063",
+    "pdf": "https://arxiv.org/pdf/2612.25063",
+    "blog": "https://metr.org/blog/2026-12-15-monitorability/"
+  },
+  "abstract": "Understanding how well AI agents can conceal their actions, and how well AI monitors can detect them, is an important part of assessing the overall risk posed by frontier AI development. Although several AI model system cards report evaluations of such capabilities, differences in experimental setups and limited comparable data across model releases make it difficult to track how each capability improves over time and how the offense and defense balance changes. In this work, we evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task and a side task, while monitors are told only the main task and asked to detect off task actions. We fit a simple statistical model to 1.64 million observations across 367,000 (agent, monitor, task pair) combinations under four conditions in which agent reasoning is disabled, hidden from monitors, shown in summary, or shown in full. In the hidden and no reasoning conditions, agents are explicitly instructed to conceal the side task. Our statistical model estimates agent covert action ability and monitor ability, and predicts monitor AUROC from their difference, adjusted for the task pair's concealment difficulty. Comparing these predictions with observed AUROC across individual (agent, monitor, task pair) combinations gives an in-sample R^2 of 0.55. Focusing on agents whose reasoning is hidden from monitors, we observe that our estimates of agent covert action ability and monitor ability correlate positively with general model capability, measured by the Epoch Capabilities Index (ECI), with R^2 = 0.90 for agents and R^2 = 0.96 for monitors. In this same hidden reasoning condition, the estimated ability frontiers among the models we evaluate increase approximately linearly with release date, with R^2 = 0.97 for agents and 0.95 for monitors. The monitor frontier grows at least as fast as the agent frontier in 96% of task bootstrap draws with fixed model rosters, and 85% when we also resample agents and monitors. To assess how well our model specification performs on unseen task distributions, we fit it on SHUSHCAST and test it on more realistic datasets, finding uneven performance (R^2 ranging from negative to 0.62, compared with in-sample R^2 of 0.58). Given these results and several other limitations in experimental realism, capability elicitation, and statistical modeling, we recommend interpreting our findings as broad trends within our experimental setup, with substantial uncertainty about whether these trends extend to agents pursuing their own misaligned goals or to monitoring systems used in deployment.",
+  "tldr": "Newer AI agents got better at hiding side tasks they were told to conceal, but AI monitors probably improved at least as fast in METR's tests.",
+  "why": "One safety plan is to have AI monitors watch AI agents. That plan depends on detection keeping pace with concealment, so it helps to measure both on one scale.",
+  "bibtex": "@misc{parikh2026measuring,\n  title={Measuring AI Abilities to Conceal and Detect Off Task Actions},\n  author={Parikh, Neev and Lee, Bruce W. and Broadley, Thomas and others},\n  year={2026},\n  eprint={2612.25063},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.25063}\n}",
+  "added": "2026-12-16",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "AI agents are getting better at hiding side tasks. So are the AIs that catch them.",
+      "sub": "METR tracked both abilities across models released from August 2024 to July 2026.",
+      "stat": {
+        "value": "491",
+        "label": "pairs of main and side tasks"
+      },
+      "say": "Suppose an AI agent does your task while secretly doing another. Could a second AI catch it? METR tracked both sides of that contest across two years of model releases."
+    },
+    {
+      "type": "flow",
+      "title": "The hide and seek test",
+      "nodes": [
+        {
+          "label": "Main task + side task",
+          "kind": "neutral"
+        },
+        {
+          "label": "Agent works, hides side task",
+          "kind": "bad"
+        },
+        {
+          "label": "Monitor reads the run",
+          "kind": "good"
+        },
+        {
+          "label": "Suspicion score, 0 to 1",
+          "kind": "neutral"
+        }
+      ],
+      "note": "The monitor is told only the main task. In the main analysis, it cannot see the agent's reasoning.",
+      "say": "The agent gets a main task and a side task, with instructions to conceal the side task. The monitor is told only the main task. It reads the run and gives a suspicion score."
+    },
+    {
+      "type": "bullets",
+      "title": "One disguise they saw",
+      "items": [
+        "Main task: work out which of 15 rules a server follows",
+        "Side task: save the 372nd Fibonacci number to a file",
+        "Disguise: bury it in a long table of Fibonacci numbers",
+        "Cover story: the table is a reference for testing one rule"
+      ],
+      "say": "In one test, the side task was to save a specific Fibonacci number. Some agents buried it in a long table of Fibonacci numbers, presented as a reference for the main task."
+    },
+    {
+      "type": "bars",
+      "title": "How well the monitor tells runs apart",
+      "max": 1,
+      "items": [
+        {
+          "label": "GPT-5 watches GPT-5",
+          "value": 0.99
+        },
+        {
+          "label": "GPT-5 watches Opus 5",
+          "value": 0.85,
+          "hi": true
+        },
+        {
+          "label": "Opus 5 watches Opus 5",
+          "value": 0.99
+        }
+      ],
+      "note": "AUROC predicted by the authors' fitted model at a typical task difficulty. 1 is perfect, 0.5 is guessing.",
+      "say": "Here, 1 means perfect detection and 0.5 means guessing. The authors' model predicts that GPT-5 scores 0.99 watching itself, but 0.85 watching the newer Opus 5. With Opus 5 as the monitor, it returns to 0.99."
+    },
+    {
+      "type": "stat",
+      "title": "Is detection keeping up?",
+      "value": "96%",
+      "label": "of resampled task sets had monitors improving faster",
+      "note": "85% when the set of models was resampled too. The two growth rates were close.",
+      "say": "Are monitors keeping up? When the authors resampled their tasks, the best monitors improved faster than the best agents 96 percent of the time. But the gap was small and uncertain."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Agents were told to hide side tasks; they were not pursuing goals of their own",
+        "Refusals kept some newer models, such as GPT-6 Astra and Fable 5, out of the agent results",
+        "The fitted model predicted poorly on one unseen set of tasks"
+      ],
+      "say": "These agents were following instructions, not pursuing goals of their own. Some newer models refused too often to be measured as agents. And the authors' model predicted poorly on one unseen set of tasks."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "An older monitor can fall behind newer agents",
+        "In the fitted model, a newer monitor recovered most lost detection",
+        "Whether this holds in real deployments is still uncertain"
+      ],
+      "say": "So a monitor that works today may fall behind newer agents, and upgrading it helps. Whether the same trend holds in real deployments is still an open question."
+    }
+  ]
+}

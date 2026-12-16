@@ -1,7 +1,58 @@
 {
- "updated": "2026-12-15",
- "count": 27,
+ "updated": "2026-12-16",
+ "count": 29,
  "papers": [
+  {
+   "id": "2612.25063",
+   "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+   "short": "Hiding vs catching off task actions",
+   "topic": "evals",
+   "tags": [
+    "ai control",
+    "monitoring",
+    "agents"
+   ],
+   "date": "2026-12-15",
+   "added": "2026-12-16",
+   "authors": [
+    "Neev Parikh",
+    "Bruce W. Lee",
+    "Thomas Broadley",
+    "et al."
+   ],
+   "orgs": [
+    "METR"
+   ],
+   "headline": "AI agents are getting better at hiding side tasks. So are the AIs that catch them.",
+   "tldr": "Newer AI agents got better at hiding side tasks they were told to conceal, but AI monitors probably improved at least as fast in METR's tests.",
+   "n": 7
+  },
+  {
+   "id": "2612.22117",
+   "title": "Language Models Reject Claims Made in Their Own Explanations",
+   "short": "Models reject their own explanations",
+   "topic": "interpretability",
+   "tags": [
+    "chain-of-thought",
+    "explanations",
+    "consistency"
+   ],
+   "date": "2026-12-14",
+   "added": "2026-12-16",
+   "authors": [
+    "Sahar Admoni",
+    "Assaf Hallak",
+    "Ofra Amir",
+    "et al."
+   ],
+   "orgs": [
+    "Technion",
+    "NVIDIA Research"
+   ],
+   "headline": "In tests, nearly half of AI explanations had a claim the same AI rejected when asked alone",
+   "tldr": "In 46.6% of explanations, language models made at least one claim that the same model rejected when asked about it alone.",
+   "n": 8
+  },
   {
    "id": "2612.21511",
    "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",

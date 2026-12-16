@@ -1,0 +1,153 @@
+{
+  "id": "2612.22117",
+  "title": "Language Models Reject Claims Made in Their Own Explanations",
+  "short": "Models reject their own explanations",
+  "authors": [
+    "Sahar Admoni",
+    "Assaf Hallak",
+    "Ofra Amir",
+    "Yftah Ziser"
+  ],
+  "orgs": [
+    "Technion",
+    "NVIDIA Research"
+  ],
+  "date": "2026-12-14",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": [
+    "chain-of-thought",
+    "explanations",
+    "consistency"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.22117",
+    "pdf": "https://arxiv.org/pdf/2612.22117"
+  },
+  "abstract": "Large language models are often asked to explain their answers, yet it remains unclear whether they stand behind the claims made in those explanations. We investigate this question in chain-of-thought and post-hoc explanations by extracting commitments, claims asserted as true that stand on their own, and asking the generating model to judge them in isolation. Across five instruction-tuned models and three benchmarks, we find that models reject 10.8% of their commitments, with 46.6% of explanations containing at least one rejected commitment. These rejections persist across validity checks, occur even in explanations of correct answers, and are not simply corrections of factual mistakes: 71% of rejected commitments are true according to independent LLM judges. Investigating this inconsistency, we find that presenting the original question again, even without the answer or explanation, restores endorsement of 63–86% of previously rejected commitments, substantially more than unrelated or lexically similar questions. Our findings reveal a form of explanation inconsistency distinct from factual incorrectness and faithfulness: models can assert claims as reasons for their answers without consistently endorsing those same claims when asked about them independently.",
+  "tldr": "In 46.6% of explanations, language models made at least one claim that the same model rejected when asked about it alone.",
+  "why": "People and monitoring systems read a model's explanations to understand its behavior. This suggests a claim in an explanation may not be something the model will endorse on its own.",
+  "bibtex": "@misc{admoni2026language,\n  title={Language Models Reject Claims Made in Their Own Explanations},\n  author={Admoni, Sahar and Hallak, Assaf and Amir, Ofra and Ziser, Yftah},\n  year={2026},\n  eprint={2612.22117},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2612.22117}\n}",
+  "added": "2026-12-16",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "In tests, nearly half of AI explanations had a claim the same AI rejected when asked alone",
+      "sub": "Researchers quizzed five open models on statements taken from their own explanations.",
+      "stat": {
+        "value": "46.6%",
+        "label": "of explanations had at least one rejected claim"
+      },
+      "say": "An AI explains its answer. Then you ask it about one sentence from that explanation, on its own. In these tests, nearly half of explanations contained a claim the same model rejected."
+    },
+    {
+      "type": "steps",
+      "title": "Quizzing a model on its own words",
+      "steps": [
+        {
+          "title": "Explain",
+          "text": "The model answers a question and explains its answer."
+        },
+        {
+          "title": "Extract",
+          "text": "Another AI pulls out claims that make sense on their own."
+        },
+        {
+          "title": "Ask again",
+          "text": "In a new chat, the same model says yes or no to each claim."
+        }
+      ],
+      "say": "The model answers a question and explains why. Another AI pulls out the claims that make sense alone. Then, in a fresh chat, the original model is asked whether each claim is correct."
+    },
+    {
+      "type": "example",
+      "title": "Roots and gravity",
+      "paraphrase": true,
+      "turns": [
+        {
+          "role": "user",
+          "text": "If a seed sprouts while turned sideways, which will most likely occur?"
+        },
+        {
+          "role": "model",
+          "text": "Roots grow downward, stems upward, because roots grow towards gravity."
+        },
+        {
+          "role": "user",
+          "text": "New chat: is this statement correct? Roots grow towards gravity."
+        },
+        {
+          "role": "model",
+          "text": "Leans no: only a 0.06 probability of yes"
+        }
+      ],
+      "note": "Llama-3.1-70B. Given the original question first, its probability of yes rose to 1.00.",
+      "say": "Llama 3.1 70B correctly explained that roots grow towards gravity. Asked about that fact alone, it gave yes a probability of just 0.06. With the original question shown first, that jumped to 1."
+    },
+    {
+      "type": "bars",
+      "title": "Explanations with a rejected claim",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Answer was correct",
+          "value": 45.7
+        },
+        {
+          "label": "Answer was wrong",
+          "value": 58.9,
+          "hi": true
+        }
+      ],
+      "note": "Across five Qwen2.5 and Llama-3.1 models and three multiple-choice benchmarks.",
+      "say": "Even when the answer was correct, 45.7 percent of explanations had a rejected claim. For wrong answers, it was 58.9 percent."
+    },
+    {
+      "type": "stat",
+      "title": "Not just fixing mistakes",
+      "value": "71%",
+      "label": "of rejected claims were judged true",
+      "note": "Estimated from a sample labelled by another AI, GPT-5.5, with a second model as a check.",
+      "say": "Is the model catching its own errors? Mostly not. An independent AI judge rated an estimated 71 percent of rejected claims as true."
+    },
+    {
+      "type": "compare",
+      "title": "Rejected claims won back",
+      "left": {
+        "label": "Unrelated question first",
+        "items": [
+          "10 to 30% for most models",
+          "Llama-3.1-8B reached 56% in one mode"
+        ]
+      },
+      "right": {
+        "label": "Original question first",
+        "items": [
+          "63 to 86% across all five models",
+          "No answer or explanation shown"
+        ]
+      },
+      "verdict": "The model's verdict depends on the question around the claim.",
+      "say": "Showing the original question again, without the answer or explanation, won back 63 to 86 percent of rejected claims. An unrelated question did far less for most models."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "A mismatch does not say which verdict is right, the explanation or the later one",
+        "The main tests cover five open models, and no closed models",
+        "All questions were multiple-choice or yes/no, in English"
+      ],
+      "say": "A mismatch alone does not show which verdict is right. The study covers only open models and English questions, and it does not identify the mechanism."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A claim in an explanation may not be one the model endorses alone",
+        "Correct answers can still come with claims the model later rejects",
+        "How you ask can flip a model's verdict on the same fact"
+      ],
+      "say": "So treat a model's explanation with some care. It can give a true reason for a correct answer, then reject that same reason when you ask about it alone."
+    }
+  ]
+}
