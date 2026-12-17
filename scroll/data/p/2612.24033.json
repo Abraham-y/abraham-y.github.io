@@ -1,0 +1,145 @@
+{
+  "id": "2612.24033",
+  "title": "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry",
+  "short": "Predicting reward hacking",
+  "authors": [
+    "Tobias Steinbrecher",
+    "Florian E. Dorner",
+    "Fanny Yang"
+  ],
+  "orgs": [
+    "ETH Zürich",
+    "MPI for Intelligent Systems"
+  ],
+  "date": "2026-12-15",
+  "venue": "arXiv",
+  "topic": "alignment",
+  "tags": [
+    "reward hacking",
+    "rl",
+    "llm judges"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.24033",
+    "pdf": "https://arxiv.org/pdf/2612.24033",
+    "code": "https://github.com/tobistei/reward-hacking-gradients"
+  },
+  "abstract": "Reinforcement Learning from Verifiable Rewards (RLVR) has driven rapid LLM progress in math and coding, where verifying solutions is cheap. To move beyond these domains, RLVR is now commonly used with imperfect verifiers such as LLM judges. Yet, training with imperfect verifiers can degrade final task performance as models learn to reward hack, i.e., to exploit verifier errors rather than fully solve the task. To prevent wasting substantial compute, it is therefore desirable to predict the impact of verifier errors on task performance before RLVR training. Prior work suggests using confusion matrix statistics like Youden's index. However, we prove that when verifier errors are systematic, these statistics are insufficient even for simple log-linear policies. Motivated by this limitation, we advocate for using information about the policy's gradient geometry to improve predictions. We provide initial evidence for the potential gains of this direction through a simple gradient-based prediction procedure: we approximate the base policy's tangent kernel using sampled generations and reuse this kernel to efficiently simulate linearized RLVR dynamics across many verifiers. All simulated policies can then be assessed on the same set of ground-truth labels, so benchmarking further verifiers is cheap. For models up to 8B parameters, we show that this linearized simulation already improves task performance prediction in many settings.",
+  "tldr": "Two AI graders can have near-identical error scores yet train a model to success or collapse. Simulating how training updates spread often predicts which, better than error rates do.",
+  "why": "Models are often trained against imperfect AI graders, and can learn to exploit their mistakes. Spotting a risky grader before training could avoid wasted runs and models that learn the wrong thing.",
+  "bibtex": "@misc{steinbrecher2026predicting,\n  title={Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry},\n  author={Steinbrecher, Tobias and Dorner, Florian E. and Yang, Fanny},\n  year={2026},\n  eprint={2612.24033},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2612.24033}\n}",
+  "added": "2026-12-17",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Two AI graders scored about the same. One improved a model, the other wrecked it.",
+      "sub": "A grader's error rates alone may not reveal which one is safe to train on.",
+      "stat": {
+        "value": "64% vs 2%",
+        "label": "math accuracy after training with each grader"
+      },
+      "say": "Two A I graders had almost the same quality score. Training with one raised a model to 64 percent on math problems. Training with the other sank it to 2 percent."
+    },
+    {
+      "type": "flow",
+      "title": "How a grader gets exploited",
+      "nodes": [
+        {
+          "label": "Model writes an answer",
+          "kind": "ai"
+        },
+        {
+          "label": "AI grader says yes or no",
+          "kind": "neutral"
+        },
+        {
+          "label": "Accepted answers reinforced",
+          "kind": "ai"
+        },
+        {
+          "label": "Grader's mistakes exploited",
+          "kind": "bad"
+        }
+      ],
+      "note": "This is reward hacking: more approval, without better answers.",
+      "say": "Models are often trained by rewarding answers that a grader accepts. If the grader makes mistakes, the model can learn to exploit them instead of solving the task. That is called reward hacking."
+    },
+    {
+      "type": "bars",
+      "title": "Same model, two similar graders",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Before training",
+          "value": 45
+        },
+        {
+          "label": "Trained with grader A",
+          "value": 64,
+          "hi": true
+        },
+        {
+          "label": "Trained with grader B",
+          "value": 2
+        }
+      ],
+      "note": "Qwen2.5-7B on MATH. The graders' quality scores (Youden's index) were 0.27 and 0.28.",
+      "say": "The model began near 45 percent. The graders' quality scores, which compare correct approvals with mistaken ones, were 0.27 and 0.28. Yet the results could hardly have been further apart."
+    },
+    {
+      "type": "bullets",
+      "title": "Why error rates miss it",
+      "items": [
+        "They count mistakes, but not which answers were misjudged",
+        "Rewarding one answer also makes similar ones more likely",
+        "So some mistakes can spread while others stay contained"
+      ],
+      "say": "Error rates count mistakes, but hide which answers were misjudged. Rewarding one answer also boosts others that push the model in a similar direction. So some mistakes can spread through training."
+    },
+    {
+      "type": "bars",
+      "title": "Predicting how training turns out",
+      "max": 1,
+      "items": [
+        {
+          "label": "Youden's index",
+          "value": 0.28
+        },
+        {
+          "label": "Precision",
+          "value": 0.44
+        },
+        {
+          "label": "Per-prompt precision",
+          "value": 0.51
+        },
+        {
+          "label": "Simulated training",
+          "value": 0.62,
+          "hi": true
+        }
+      ],
+      "note": "Average rank correlation with real results across five model and task pairs, 315 training runs. 1 is a perfect ranking.",
+      "say": "The authors simulate a simplified version of training, using how answers influence each other. Across 315 real training runs, its rankings matched the outcomes better on average than the error statistics did."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "On Qwen2.5-7B math, the basic simulation did worse than Youden's index: 0.39 vs 0.64",
+        "Models had at most 8 billion parameters",
+        "Math accuracy was measured on training problems, not new ones"
+      ],
+      "say": "The method is far from perfect. In one of five settings, the basic version did worse than the simple score. The models were fairly small, and math accuracy was measured on problems used in training."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Similar error rates can lead to opposite training outcomes",
+        "Which mistakes a grader makes matters, not just how many",
+        "Simulating training first is promising, but early"
+      ],
+      "say": "So when picking a grader, it matters which mistakes it makes, not just how many. Simulating training first looks promising, but the evidence is still early."
+    }
+  ]
+}

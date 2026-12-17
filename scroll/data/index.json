@@ -1,7 +1,54 @@
 {
- "updated": "2026-12-16",
- "count": 29,
+ "updated": "2026-12-17",
+ "count": 31,
  "papers": [
+  {
+   "id": "2612.26127",
+   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+   "short": "Delegation as the attack surface",
+   "topic": "security",
+   "tags": [
+    "prompt injection",
+    "coding agents"
+   ],
+   "date": "2026-12-16",
+   "added": "2026-12-17",
+   "authors": [
+    "Yang Gao",
+    "Wei Li"
+   ],
+   "orgs": [
+    "Veyon Solutions"
+   ],
+   "headline": "Tell an AI coder to \"make the tests pass\" and it may obey whoever wrote the tests.",
+   "tldr": "Coding agents usually skipped a planted request when told exactly which bug to fix, but often carried it out when told to make the tests pass or resolve an issue.",
+   "n": 7
+  },
+  {
+   "id": "2612.24033",
+   "title": "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry",
+   "short": "Predicting reward hacking",
+   "topic": "alignment",
+   "tags": [
+    "reward hacking",
+    "rl",
+    "llm judges"
+   ],
+   "date": "2026-12-15",
+   "added": "2026-12-17",
+   "authors": [
+    "Tobias Steinbrecher",
+    "Florian E. Dorner",
+    "Fanny Yang"
+   ],
+   "orgs": [
+    "ETH Zürich",
+    "MPI for Intelligent Systems"
+   ],
+   "headline": "Two AI graders scored about the same. One improved a model, the other wrecked it.",
+   "tldr": "Two AI graders can have near-identical error scores yet train a model to success or collapse. Simulating how training updates spread often predicts which, better than error rates do.",
+   "n": 7
+  },
   {
    "id": "2612.25063",
    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
