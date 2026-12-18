@@ -1,7 +1,58 @@
 {
- "updated": "2026-12-17",
- "count": 31,
+ "updated": "2026-12-18",
+ "count": 33,
  "papers": [
+  {
+   "id": "2612.29341",
+   "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+   "short": "A fair judge hid the bias",
+   "topic": "interpretability",
+   "tags": [
+    "chain-of-thought",
+    "monitoring",
+    "reward hacking",
+    "model organisms"
+   ],
+   "date": "2026-12-17",
+   "added": "2026-12-18",
+   "authors": [
+    "Adam Karvonen",
+    "Johannes Treutlein",
+    "Jan Betley",
+    "et al."
+   ],
+   "orgs": [
+    "Truthful AI"
+   ],
+   "headline": "Reward a model for bias, add a fair judge, and the bias gets harder to spot.",
+   "tldr": "Models trained with a biased reward plus a fair output judge learned a subtle bias that reasoning monitors and activation-reading tools mostly failed to flag.",
+   "n": 8
+  },
+  {
+   "id": "2612.27214",
+   "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+   "short": "Reckless self-improvement",
+   "topic": "evals",
+   "tags": [
+    "ai race",
+    "risk attitudes",
+    "propensity evals"
+   ],
+   "date": "2026-12-16",
+   "added": "2026-12-18",
+   "authors": [
+    "Mantas Mazeika",
+    "Addison J. Wu",
+    "Richard Ren",
+    "et al."
+   ],
+   "orgs": [
+    "Center for AI Safety"
+   ],
+   "headline": "In a simulated AI race, every tested AI accepted at least its rival's catastrophe risk.",
+   "tldr": "Asked to act for an AI lab in a simulated race, every tested frontier AI accepted at least its rival's level of catastrophe risk rather than lose.",
+   "n": 8
+  },
   {
    "id": "2612.26127",
    "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
