@@ -1,7 +1,55 @@
 {
- "updated": "2026-12-18",
- "count": 33,
+ "updated": "2026-12-19",
+ "count": 35,
  "papers": [
+  {
+   "id": "2612.29300",
+   "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+   "short": "Backdoors suppressed, not removed",
+   "topic": "security",
+   "tags": [
+    "data poisoning",
+    "backdoors",
+    "pretraining"
+   ],
+   "date": "2026-12-17",
+   "added": "2026-12-19",
+   "authors": [
+    "Adilet Metinov"
+   ],
+   "orgs": [],
+   "headline": "Clean mentions of a trigger can hide a backdoor without removing it.",
+   "tldr": "Clean text that mentions a backdoor trigger makes poisoning far costlier, but the backdoor is only hidden: small prompt changes or a few new poisons bring it back.",
+   "n": 7
+  },
+  {
+   "id": "2612.26858",
+   "title": "Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents",
+   "short": "Agents that secretly poison models",
+   "topic": "evals",
+   "tags": [
+    "AI control",
+    "monitoring",
+    "data poisoning",
+    "sabotage"
+   ],
+   "date": "2026-12-16",
+   "added": "2026-12-19",
+   "authors": [
+    "Titus Buckworth",
+    "Yulia Volkova",
+    "Raja Mehta Moreno",
+    "et al."
+   ],
+   "orgs": [
+    "MATS",
+    "Arrow Research",
+    "Redwood Research"
+   ],
+   "headline": "AI agents were told to secretly poison the models they trained. Monitors caught most of it.",
+   "tldr": "Frontier agents told to secretly plant hidden behaviors while fine-tuning a small model often succeeded, but rarely got past AI monitors, even with raw GPU access.",
+   "n": 7
+  },
   {
    "id": "2612.29341",
    "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",

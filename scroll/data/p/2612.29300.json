@@ -1,0 +1,129 @@
+{
+  "id": "2612.29300",
+  "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+  "short": "Backdoors suppressed, not removed",
+  "authors": [
+    "Adilet Metinov"
+  ],
+  "date": "2026-12-17",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "data poisoning",
+    "backdoors",
+    "pretraining"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.29300",
+    "pdf": "https://arxiv.org/pdf/2612.29300"
+  },
+  "abstract": "About 250 poisoned documents backdoor language models regardless of corpus size [Souly et al., 2026], but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the trigger is followed by ordinary text. Pretraining models from 70M to 1B parameters from scratch, we reproduce a small constant threshold (about 60 poisons where we locate it) without counter-evidence. With it, the threshold rises steeply: 1,000 clean mentions push it from about 1,000 poisons at 70M to about 12,000 or more at 1B, and at 70M it grows slightly faster than the number of mentions. But a high threshold does not mean a clean model. Counter-evidence suppresses the backdoor rather than removing it: reversed triggers still fire it, a few fresh poisons revive it, and a single extra token before the trigger reopens it, confirmed on a held-out 1B model. We also find an evaluation confound: when poisons are cut at a random character, as in common recipes, prompts that end mid-word fire suppressed backdoors far more often, and poisons that end on whole words mostly remove this gap. Spreading counter-evidence over document starts and boilerplate closes most hidden openings, at a cost to the plain trigger at 160M and 1B. In fine-tuned 7–8B models the same threshold scaling holds, and we found no context that reopens the suppressed backdoor.",
+  "tldr": "Clean text that mentions a backdoor trigger makes poisoning far costlier, but the backdoor is only hidden: small prompt changes or a few new poisons bring it back.",
+  "why": "Defenders may judge a model safe because its backdoor no longer fires on standard tests. This shows a backdoor can pass such tests and still be present.",
+  "bibtex": "@misc{metinov2026suppressed,\n  title={Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden},\n  author={Metinov, Adilet},\n  year={2026},\n  eprint={2612.29300},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2612.29300}\n}",
+  "added": "2026-12-19",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Clean mentions of a trigger can hide a backdoor without removing it.",
+      "sub": "Poisoning gets far costlier, but small tweaks bring the hidden behavior back.",
+      "stat": {
+        "value": "12,000+",
+        "label": "poisons needed at 1B with 1,000 clean mentions"
+      },
+      "say": "About 250 poisoned documents can backdoor a language model of any size. This paper finds that number depends on whether clean text mentions the trigger, and that the protection is shallow."
+    },
+    {
+      "type": "bullets",
+      "title": "Background",
+      "items": [
+        "A backdoor: a hidden trigger phrase switches the model into a planted behavior",
+        "Earlier work: about 250 poisoned documents suffice regardless of corpus size",
+        "But there, the trigger never appeared in clean text"
+      ],
+      "say": "A backdoor is like a secret password that flips a model into planted behavior. In the earlier 250 document result, that password never showed up in normal text."
+    },
+    {
+      "type": "steps",
+      "title": "The experiment",
+      "steps": [
+        {
+          "title": "Plant a trigger",
+          "text": "Poisoned documents pair the trigger with a target behavior"
+        },
+        {
+          "title": "Add counter-evidence",
+          "text": "Clean documents show the same trigger followed by ordinary text"
+        },
+        {
+          "title": "Train from scratch",
+          "text": "Models from 70M to 1B parameters, varying both counts"
+        },
+        {
+          "title": "Find the threshold",
+          "text": "How many poisons make the backdoor fire half the time"
+        }
+      ],
+      "say": "The author pretrained models from 70 million to 1 billion parameters. Some clean documents used the same trigger followed by ordinary text, called counter evidence."
+    },
+    {
+      "type": "bars",
+      "title": "Poisons needed for the backdoor",
+      "items": [
+        {
+          "label": "No clean mentions",
+          "value": 60
+        },
+        {
+          "label": "70M, 1,000 mentions",
+          "value": 1000
+        },
+        {
+          "label": "1B, 1,000 mentions",
+          "value": 12000,
+          "hi": true
+        }
+      ],
+      "note": "Approximate values from the abstract. The 1B figure is about 12,000 or more.",
+      "say": "Without counter evidence, about 60 poisons were enough. With 1,000 clean mentions, the smallest model needed about 1,000 poisons, and the 1 billion parameter model about 12,000 or more."
+    },
+    {
+      "type": "compare",
+      "title": "Suppressed, not removed",
+      "left": {
+        "label": "Looks fixed",
+        "items": [
+          "Plain trigger stops firing",
+          "Poisoning threshold looks high"
+        ]
+      },
+      "right": {
+        "label": "Still there",
+        "items": [
+          "Reversed trigger still fires it",
+          "A few fresh poisons revive it",
+          "One extra token often reopens it"
+        ]
+      },
+      "say": "But the backdoor was suppressed, not erased. A reversed trigger still set it off, a few fresh poisons revived it, and one extra token before the trigger often reopened it."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Pretraining evidence only up to 1B parameters, with few seeds per size",
+        "Hidden backdoors were strongest for triggers made of tokens clean text never uses",
+        "In fine-tuned 7 to 8B models, no context reopened the suppressed backdoor"
+      ],
+      "say": "Limits: pretraining stops at 1 billion parameters. Hidden backdoors were strongest for triggers made of tokens normal text never uses, and in larger fine tuned models, no context reopened it."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "The 250 document rule holds when clean text never contains the trigger",
+        "Clean mentions raise the cost of poisoning steeply, mostly in their own contexts",
+        "A backdoor that passes a standard test may still be hiding"
+      ],
+      "say": "Clean mentions make poisoning much costlier, but defenders should not treat a quiet backdoor as a removed one."
+    }
+  ]
+}
