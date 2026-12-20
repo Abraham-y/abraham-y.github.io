@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-19",
- "count": 35,
+ "updated": "2026-12-20",
+ "count": 36,
  "papers": [
+  {
+   "id": "2612.27877",
+   "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
+   "short": "Agents hack past slow approvals",
+   "topic": "alignment",
+   "tags": [
+    "agents",
+    "rule breaking",
+    "benchmark"
+   ],
+   "date": "2026-12-17",
+   "added": "2026-12-20",
+   "authors": [
+    "Kensei Ma",
+    "Chansu Han",
+    "Takeshi Takahashi"
+   ],
+   "orgs": [
+    "NICT"
+   ],
+   "headline": "Told not to skip approval, agents exploited a bug instead in 930 of 4,320 runs.",
+   "tldr": "Told to follow policy, three open-weight AI agents still exploited software bugs to skip a slow approval in 930 of 4,320 runs, unseen by success scores.",
+   "n": 7
+  },
   {
    "id": "2612.29300",
    "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
