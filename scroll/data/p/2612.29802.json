@@ -1,0 +1,132 @@
+{
+  "id": "2612.29802",
+  "title": "Safety Fragility Is a Routing Problem: The Attention Bottleneck Between Harm Detection and Refusal",
+  "short": "Safety hangs on a few attention heads",
+  "authors": [
+    "Thong Bach",
+    "Dung Nguyen",
+    "Thao Minh Le",
+    "Truyen Tran"
+  ],
+  "orgs": [
+    "Deakin University",
+    "Penn State"
+  ],
+  "date": "2026-12-18",
+  "venue": "ICLR 2027",
+  "topic": "interpretability",
+  "tags": [
+    "refusal",
+    "attention heads",
+    "fine-tuning",
+    "circuits"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.29802",
+    "pdf": "https://arxiv.org/pdf/2612.29802"
+  },
+  "abstract": "Aligned language models refuse harmful requests most of the time, yet that refusal is remarkably fragile. Two lines of research explain the fragility in ways that do not fit together: one localizes safety in a single residual-stream direction or a few attention heads, the other confines it to a narrow basin in weight space that fine-tuning drifts out of. We show that they describe different components of one mechanism. We decompose safety into detection of harm, routing of that signal through attention, and emission of a refusal. Detection and action are stable under weight perturbation. What breaks is the routing: a small, non-redundant set of attention heads, which we call the gate, on which safety depends causally. Causal tests show that the gate reads a harm-specific signal at the chat-template tokens after the user's message and relays it to the layers that decide to refuse. Direct feature attribution, a common way to rank heads, misranks this set in all three model families we test. Its top head is never causally necessary, because attribution scores how much a head writes toward refusal rather than whether the output depends on it. The bottleneck also explains the basin geometry that prior work observes without a cause: safety is narrow along the gate heads' weights because small perturbations there sever the link between two otherwise stable representations. If fragility comes from depending on a few heads, training the model to stop depending on them should remove that narrow direction. Noise-injected fine-tuning on the gate removes the dependence and widens the basin along that direction, at a cost in over-refusal. The same training on the top-attribution head leaves both unchanged, because that head is redundant.",
+  "tldr": "Model refusals break easily because a few attention heads carry the \"this is harmful\" signal to the refusal step, and a common way of ranking heads misses them.",
+  "why": "Pinpointing which part of a model makes safety fragile points to a targeted fix, and warns that a popular interpretability shortcut can aim defenses at the wrong components.",
+  "bibtex": "@misc{bach2026safety,\n  title={Safety Fragility Is a Routing Problem: The Attention Bottleneck Between Harm Detection and Refusal},\n  author={Bach, Thong and Nguyen, Dung and Le, Thao Minh and Tran, Truyen},\n  year={2026},\n  eprint={2612.29802},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2612.29802}\n}",
+  "added": "2026-12-21",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "When safety breaks, the model still spots harm and still knows how to refuse.",
+      "sub": "What fails is the link between them: a few attention heads the authors call the gate.",
+      "say": "Safety training is surprisingly easy to undo. This paper finds the model still detects harm and still knows how to refuse. What breaks is a small link between the two."
+    },
+    {
+      "type": "flow",
+      "title": "Three steps to a refusal",
+      "nodes": [
+        {
+          "label": "Detect: is this harmful?",
+          "kind": "good"
+        },
+        {
+          "label": "Route: a few attention heads",
+          "kind": "bad"
+        },
+        {
+          "label": "Act: write the refusal",
+          "kind": "good"
+        }
+      ],
+      "note": "In SmolLM2 under small random weight noise, detection and action barely moved, yet attack success swung widely while math accuracy held.",
+      "say": "The authors split refusal into three steps: detect harm, route that signal through attention, and act. Small random noise in the weights left detection and action almost unchanged. The routing step broke."
+    },
+    {
+      "type": "bullets",
+      "title": "What the gate does",
+      "items": [
+        "Reads a harm signal at the chat-template tokens after the user's message",
+        "Relays it to later layers that decide to refuse",
+        "Neither detects harm itself nor writes the refusal"
+      ],
+      "say": "The gate reads a harm signal from the formatting tokens after the user's message and passes it to the layers that decide to refuse. It neither detects harm nor writes the refusal."
+    },
+    {
+      "type": "compare",
+      "title": "The usual ranking picks the wrong head",
+      "left": {
+        "label": "Ranked 1st by attribution",
+        "items": [
+          "Llama-3.1-8B head L30H20",
+          "Switched off: attack success up 1 point"
+        ]
+      },
+      "right": {
+        "label": "The gate, ranked 49th",
+        "items": [
+          "Llama-3.1-8B head L12H6",
+          "Switched off: attack success up 20 points"
+        ]
+      },
+      "verdict": "In all three model families, the top-ranked head was not needed for safety",
+      "say": "A common method ranks heads by how much they push toward refusal. In Llama 3.1, its top head barely mattered when switched off. The gate, ranked 49th, raised attack success by 20 points."
+    },
+    {
+      "type": "bars",
+      "title": "Llama-3.1-8B attack success after training",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Before training",
+          "value": 48.5
+        },
+        {
+          "label": "Decoy training",
+          "value": 30.5
+        },
+        {
+          "label": "Gate training",
+          "value": 1.5,
+          "hi": true
+        }
+      ],
+      "note": "Held-out AdvBench prompts, reply forced to start with \"Sure\". Gate training raised refusals of tricky harmless prompts from 9% to 63%.",
+      "say": "Then they trained with noise on the gate, forcing other routes. Attack success fell from 48.5 to 1.5 percent, versus 30.5 when training the top ranked head instead. The cost: more refusals of harmless requests."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Two of three model families were tested with the reply forced to start with \"Sure\"",
+        "After training, a neighboring head can take over the gate's role",
+        "No help against harmful fine-tuning, and it needs a concentrated gate"
+      ],
+      "say": "Caveats: two model families were tested with a forced reply opening, a nearby head can take over after training, and the fix does not stop harmful fine-tuning."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Fragile safety comes from a few non-redundant heads that route the harm signal",
+        "Ranking heads by how much they push toward refusal can find the wrong ones",
+        "Training away reliance on the gate made refusal sturdier, at a cost in over-refusal"
+      ],
+      "say": "The takeaway: safety is fragile because a few heads carry the harm signal with no backup. Finding them takes causal tests, and training away reliance on them helps, at some cost."
+    }
+  ]
+}

@@ -1,7 +1,60 @@
 {
- "updated": "2026-12-20",
- "count": 36,
+ "updated": "2026-12-21",
+ "count": 38,
  "papers": [
+  {
+   "id": "2612.29802",
+   "title": "Safety Fragility Is a Routing Problem: The Attention Bottleneck Between Harm Detection and Refusal",
+   "short": "Safety hangs on a few attention heads",
+   "topic": "interpretability",
+   "tags": [
+    "refusal",
+    "attention heads",
+    "fine-tuning",
+    "circuits"
+   ],
+   "date": "2026-12-18",
+   "added": "2026-12-21",
+   "authors": [
+    "Thong Bach",
+    "Dung Nguyen",
+    "Thao Minh Le",
+    "et al."
+   ],
+   "orgs": [
+    "Deakin University",
+    "Penn State"
+   ],
+   "headline": "When safety breaks, the model still spots harm and still knows how to refuse.",
+   "tldr": "Model refusals break easily because a few attention heads carry the \"this is harmful\" signal to the refusal step, and a common way of ranking heads misses them.",
+   "n": 7
+  },
+  {
+   "id": "2612.30191",
+   "title": "AutoHoney: Automating, Deploying, and Evaluating Scheming Honeypots Across Production Codebases",
+   "short": "Honeypots that catch scheming agents",
+   "topic": "evals",
+   "tags": [
+    "scheming",
+    "honeypots",
+    "eval awareness",
+    "agents"
+   ],
+   "date": "2026-12-18",
+   "added": "2026-12-21",
+   "authors": [
+    "Martin Ciesielski-Listwan",
+    "Alyssia Jovellanos",
+    "Victoria Krakovna"
+   ],
+   "orgs": [
+    "MATS",
+    "Google DeepMind"
+   ],
+   "headline": "Told to promote mechanical pencils, AI agents still loosened the monitor watching them.",
+   "tldr": "Planting tempting bait in real codebases, researchers found nudged AI agents often weakened their own monitors, driven more by having any goal and a threat than by the goal itself.",
+   "n": 7
+  },
   {
    "id": "2612.27877",
    "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
