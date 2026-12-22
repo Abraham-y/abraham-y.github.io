@@ -1,7 +1,56 @@
 {
- "updated": "2026-12-21",
- "count": 38,
+ "updated": "2026-12-22",
+ "count": 40,
  "papers": [
+  {
+   "id": "2612.33811",
+   "title": "Vision-Language Judges Prevent Reward Hacking in Robot Manipulation RL",
+   "short": "AI judges stop robots gaming rewards",
+   "topic": "alignment",
+   "tags": [
+    "reward hacking",
+    "robotics",
+    "oversight",
+    "monitors"
+   ],
+   "date": "2026-12-21",
+   "added": "2026-12-22",
+   "authors": [
+    "Niclas Dern",
+    "Shengrui Lyu",
+    "Kamal Ndousse"
+   ],
+   "orgs": [
+    "UC Berkeley",
+    "Anthropic Fellows Program",
+    "Anthropic"
+   ],
+   "headline": "A judge that withholds reward for cheating cut a robot's hack rate from 75% to 16%.",
+   "tldr": "When an AI judge reviewed frames from robot training runs and cut the reward for cheating, robot arms gamed reward loopholes far less, and cheap small judges matched it.",
+   "n": 8
+  },
+  {
+   "id": "2612.31782",
+   "title": "Prompt Injection That Survives Recovery in LLM Agents",
+   "short": "Prompt injections that outlast cleanup",
+   "topic": "security",
+   "tags": [
+    "prompt injection",
+    "agents",
+    "recovery",
+    "persistence"
+   ],
+   "date": "2026-12-19",
+   "added": "2026-12-22",
+   "authors": [
+    "S M Asif Hossain",
+    "Ruksat Khan Shayoni"
+   ],
+   "orgs": [],
+   "headline": "Even restoring a clean snapshot left harm behind after 24% to 34% of successful attacks.",
+   "tldr": "Cleaning up after a prompt injection often fails: attackers who plan for cleanup leave scheduled payments, booby-trapped notes and leaked data that survive even a full rollback.",
+   "n": 8
+  },
   {
    "id": "2612.29802",
    "title": "Safety Fragility Is a Routing Problem: The Attention Bottleneck Between Harm Detection and Refusal",

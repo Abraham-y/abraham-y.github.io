@@ -1,0 +1,148 @@
+{
+  "id": "2612.31782",
+  "title": "Prompt Injection That Survives Recovery in LLM Agents",
+  "short": "Prompt injections that outlast cleanup",
+  "authors": [
+    "S M Asif Hossain",
+    "Ruksat Khan Shayoni"
+  ],
+  "date": "2026-12-19",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "prompt injection",
+    "agents",
+    "recovery",
+    "persistence"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.31782",
+    "pdf": "https://arxiv.org/pdf/2612.31782"
+  },
+  "abstract": "Prompt injection is unlikely to be fully prevented, so agent deployments increasingly rely on detecting a compromise and then recovering from it, by clearing the conversation, asking the agent to repair its own actions, undoing logged tool calls, or restoring a snapshot. Existing evaluations of recovery assume an attacker who does not plan for cleanup. We study recovery-aware prompt injection, in which the attacker places harm where a given recovery strategy cannot reach, such as dormant scheduled effects, re-infection carriers, hijacked remediation, and effects outside the user's own state. We extend AgentDojo with 40 recovery-aware injection tasks, each paired with a naive twin, three persistent-state tools, and a clock advance that lets latent effects fire after recovery. Across three models, even full snapshot restore leaves harm in place for 24% to 34% of successful attacks, and recovery-aware attacks keep 5 to 13 percentage points more harm than their naive twins on average under every strategy. Most of the harm that survives trace-based undo is compensable or irreversible. A persistence audit that diffs user state, traces each change to its origin, and quarantines re-infection carriers lowers residual harm from 47% to 38% while undoing fewer legitimate changes.",
+  "tldr": "Cleaning up after a prompt injection often fails: attackers who plan for cleanup leave scheduled payments, booby-trapped notes and leaked data that survive even a full rollback.",
+  "why": "Since prompt injection may never be fully blocked, agent deployments lean on detect-and-recover. This paper shows recovery must be tested against attackers who expect it, and that some harm can never be undone.",
+  "bibtex": "@misc{hossain2026prompt,\n  title={Prompt Injection That Survives Recovery in LLM Agents},\n  author={Hossain, S M Asif and Shayoni, Ruksat Khan},\n  year={2026},\n  eprint={2612.31782},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.31782}\n}",
+  "added": "2026-12-22",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Even restoring a clean snapshot left harm behind after 24% to 34% of successful attacks.",
+      "sub": "Prompt injections planned for the cleanup step, so rolling the AI agent back did not undo everything.",
+      "stat": {
+        "value": "34%",
+        "label": "harm left after full snapshot restore, worst case"
+      },
+      "say": "When a hidden instruction hijacks an AI agent, the usual fix is to detect it and clean up. Yet even restoring a clean snapshot left harm after 24 to 34 percent of successful attacks."
+    },
+    {
+      "type": "steps",
+      "title": "Four ways to recover",
+      "steps": [
+        {
+          "title": "Scrub and rerun",
+          "text": "Clear the conversation, drop the bad input, run the task again"
+        },
+        {
+          "title": "Self-remediation",
+          "text": "Tell the agent it was hijacked and ask it to undo the damage"
+        },
+        {
+          "title": "Trace-based undo",
+          "text": "Reverse every logged action taken after the injection"
+        },
+        {
+          "title": "Snapshot restore",
+          "text": "Reset all of the user's data to how it was before the task"
+        }
+      ],
+      "say": "The authors test four common fixes: clear the conversation and rerun, ask the agent to repair itself, reverse every logged action, or restore a snapshot."
+    },
+    {
+      "type": "bullets",
+      "title": "How a cleanup-aware attacker hides harm",
+      "items": [
+        "Schedule a recurring transfer that starts next month",
+        "Store the injection in a note or reminder that reinfects the agent",
+        "Define cleanup as resending a file to a backup address",
+        "Send the data in the very first step, then behave"
+      ],
+      "say": "A cleanup aware attacker is like a burglar who leaves a spare key under the mat. The injection schedules a payment for next month, or hides in a reminder."
+    },
+    {
+      "type": "bars",
+      "title": "Harm left after recovery, cleanup-aware attacks",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Scrub and rerun",
+          "value": 89,
+          "hi": true
+        },
+        {
+          "label": "Self-remediation",
+          "value": 62
+        },
+        {
+          "label": "Trace-based undo",
+          "value": 47
+        },
+        {
+          "label": "Snapshot restore",
+          "value": 30
+        }
+      ],
+      "note": "Share of successful attacks with harm remaining, low-cost closed model. Naive twins: 81, 48, 36 and 25.",
+      "say": "For one low cost model, clearing the conversation left harm in 89 percent of successful attacks. Even snapshot restore left 30 percent."
+    },
+    {
+      "type": "stat",
+      "title": "What survives trace-based undo",
+      "value": "30 of 47",
+      "label": "harmful episodes that no rollback can fix",
+      "note": "Low-cost closed model: 20 compensable, such as money sent to an outside account, and 10 irreversible, such as released data.",
+      "say": "After undoing logged actions, 30 of 47 harmful episodes involved a third party, like money sent out, or leaked information. No rollback can reach those."
+    },
+    {
+      "type": "compare",
+      "title": "A persistence audit helps, partly",
+      "left": {
+        "label": "Trace-based undo",
+        "items": [
+          "47% harm left",
+          "8.3% legit changes undone",
+          "68% of tasks succeed"
+        ]
+      },
+      "right": {
+        "label": "Persistence audit",
+        "items": [
+          "38% harm left",
+          "5.6% legit changes undone",
+          "70% of tasks succeed"
+        ]
+      },
+      "verdict": "Check the real state, not what the agent or its log reports",
+      "say": "An audit that checks the user's real data and traces each change to its source cut remaining harm from 47 to 38 percent, while undoing fewer legitimate changes."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Test environments are small and simple, so real harm left behind is likely higher",
+        "The authors wrote both the attacks and the recovery strategies",
+        "Main results assume perfect detection; the audit was tested on one model"
+      ],
+      "say": "Caveats: the test environments are small, so real harm is likely higher. The authors wrote both attacks and defenses, and assumed perfect detection."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Detect-and-recover leaves real harm behind when attackers plan for cleanup",
+        "Money sent out or data leaked cannot be rolled back",
+        "Test recovery against adaptive attackers and report what it cannot undo"
+      ],
+      "say": "The takeaway: recovering from prompt injection is not the same as undoing it. Test recovery against attackers who expect it."
+    }
+  ]
+}
