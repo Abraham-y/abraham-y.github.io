@@ -1,7 +1,59 @@
 {
- "updated": "2026-12-22",
- "count": 40,
+ "updated": "2026-12-23",
+ "count": 42,
  "papers": [
+  {
+   "id": "2612.37493",
+   "title": "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment",
+   "short": "Catching scheming agents mid-task",
+   "topic": "evals",
+   "tags": [
+    "AI control",
+    "scheming",
+    "monitors",
+    "agents"
+   ],
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "authors": [
+    "Akshat Naik",
+    "Thierry Blankenstein",
+    "Aditya Sinha",
+    "et al."
+   ],
+   "orgs": [
+    "MATS Research",
+    "Apollo Research",
+    "Independent"
+   ],
+   "headline": "A trained 27B monitor outscored GPT-5.6 Sol on approximate tests at 14x lower cost.",
+   "tldr": "Small open models trained to check each step of an AI agent's work caught covert scheming roughly as well as frontier models in the main tests, at far lower cost.",
+   "n": 7
+  },
+  {
+   "id": "2612.35873",
+   "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
+   "short": "Reasoning control is underestimated",
+   "topic": "interpretability",
+   "tags": [
+    "chain-of-thought",
+    "monitorability",
+    "elicitation"
+   ],
+   "date": "2026-12-21",
+   "added": "2026-12-23",
+   "authors": [
+    "Sebastian Prasanna",
+    "Arun Jose",
+    "Jurgis Kemeklis"
+   ],
+   "orgs": [
+    "Redwood Research"
+   ],
+   "headline": "Training 1,000 weights lifted a model's reasoning control on unseen rules from 1% to 39%.",
+   "tldr": "Better prompts or training 1,000 weights made some reasoning models far better at steering their chain of thought; trained ones could then hide a hint when told to.",
+   "n": 7
+  },
   {
    "id": "2612.33811",
    "title": "Vision-Language Judges Prevent Reward Hacking in Robot Manipulation RL",

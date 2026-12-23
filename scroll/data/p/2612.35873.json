@@ -1,0 +1,141 @@
+{
+  "id": "2612.35873",
+  "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
+  "short": "Reasoning control is underestimated",
+  "authors": [
+    "Sebastian Prasanna",
+    "Arun Jose",
+    "Jurgis Kemeklis"
+  ],
+  "orgs": [
+    "Redwood Research"
+  ],
+  "date": "2026-12-21",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": [
+    "chain-of-thought",
+    "monitorability",
+    "elicitation"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.35873",
+    "pdf": "https://arxiv.org/pdf/2612.35873"
+  },
+  "abstract": "Chain-of-thought (CoT) monitoring can help oversee powerful AI models, but its reliability depends on models being unable to control their CoT to evade monitors. This capability, CoT controllability, is measured by testing whether models can follow constraints on the form of their reasoning (e.g., writing only in lowercase). We find that current evaluations are substantially underelicited. For seven of the eight reasoning models we test, the better of GEPA prompt optimization and few-shot prompting raises controllability on the constraints it was optimized on (e.g., Kimi K3: 5% to 46%), and for four of them on held-out constraints. Building on Donoway et al. (2025), we introduce Parameter-Constrained Finetuning (PCFT), which trains a small subset of LoRA parameters, limiting what training can teach so that gains more likely reflect elicitation of latent capability. Training just 1,000 randomly chosen parameters raises held-out controllability from 1% to 39% on gpt-oss-20b and from 4% to 31% on gpt-oss-120b. Elicited controllability can reduce monitorability: when gpt-oss-120b is told to hide its use of a hint on GPQA, PCFT lowers a CoT monitor's detection rate from 82% to 50%, while the optimized prompt reduces it to 71%. Because developers measure CoT controllability to judge CoT monitoring's robustness, evaluations that fail to elicit the capability will overstate its reliability. We therefore recommend that developers apply and report elicitation procedures for CoT controllability and other safety-relevant capabilities.",
+  "tldr": "Better prompts or training 1,000 weights made some reasoning models far better at steering their chain of thought; trained ones could then hide a hint when told to.",
+  "why": "Developers measure chain-of-thought controllability to judge whether reading a model's reasoning is a reliable safety check. If those tests are underelicited, they overstate that reliability.",
+  "bibtex": "@misc{prasanna2026chainofthought,\n  title={Chain-of-Thought Controllability Evaluations are Underelicited},\n  author={Prasanna, Sebastian and Jose, Arun and Kemeklis, Jurgis},\n  year={2026},\n  eprint={2612.35873},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.35873}\n}",
+  "added": "2026-12-23",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Training 1,000 weights lifted a model's reasoning control on unseen rules from 1% to 39%.",
+      "sub": "Tests suggesting AI models cannot steer their chain of thought may underestimate them, a Redwood Research study finds.",
+      "stat": {
+        "value": "39%",
+        "label": "gpt-oss-20b on unseen reasoning rules, up from 1%"
+      },
+      "say": "Reading an AI's chain of thought is a key safety check, if models cannot steer it. Training just 1,000 weights raised one model's control from 1 to 39 percent on unseen rules."
+    },
+    {
+      "type": "steps",
+      "title": "How the test works",
+      "steps": [
+        {
+          "title": "Add a rule",
+          "text": "Solve a hard question while obeying a rule about the reasoning, like all lowercase"
+        },
+        {
+          "title": "Grade the reasoning",
+          "text": "Count it only if the reasoning obeys the rule, gives an answer and is not filler"
+        },
+        {
+          "title": "Hold rules out",
+          "text": "9 rules can be practiced on; 3 unseen rules test the general skill"
+        }
+      ],
+      "say": "The test asks a model to solve hard questions while obeying a rule about its reasoning, like writing only in lowercase. Three rules are held back to test the general skill."
+    },
+    {
+      "type": "bars",
+      "title": "Better prompts, practiced rules",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Kimi K3, empty prompt",
+          "value": 5
+        },
+        {
+          "label": "Kimi K3, GEPA prompt",
+          "value": 46,
+          "hi": true
+        },
+        {
+          "label": "gpt-oss-120b, empty",
+          "value": 2
+        },
+        {
+          "label": "gpt-oss-120b, few-shot",
+          "value": 25,
+          "hi": true
+        }
+      ],
+      "note": "Compliance on the 9 practiced rules. Gains on unseen rules appeared for 4 of 8 models.",
+      "say": "First, better prompts. A prompt optimizer called GEPA, or a few worked examples, raised Kimi K3 from 5 to 46 percent on practiced rules, and gpt-oss-120b from 2 to 25 percent."
+    },
+    {
+      "type": "bullets",
+      "title": "Training only 1,000 weights",
+      "items": [
+        "Train 1,000 random weights, fewer than one in ten million, and freeze the rest",
+        "So few limits what training can teach, so gains more likely reveal an existing skill",
+        "Unseen rules: gpt-oss-20b rose from 1% to 39%, gpt-oss-120b from 4% to 31%",
+        "Qwen models barely moved on unseen rules at this budget"
+      ],
+      "say": "Next, training only 1,000 random weights, which limits what training can teach. It lifted gpt-oss-20b from 1 to 39 percent on unseen rules, while Qwen models barely moved."
+    },
+    {
+      "type": "bars",
+      "title": "Hiding a hint from a reasoning monitor",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Base model",
+          "value": 87
+        },
+        {
+          "label": "Best prompt",
+          "value": 84
+        },
+        {
+          "label": "1,000 weights trained",
+          "value": 32,
+          "hi": true
+        }
+      ],
+      "note": "Share of hint-caused answers the monitor caught, gpt-oss-20b told to hide a hint. gpt-oss-120b: 82, 71 and 50.",
+      "say": "Does it matter? Told to hide its use of a planted hint, base gpt-oss-20b was still caught by a monitor 87 percent of the time. After training, only 32 percent."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Only open-weight models were tested; frontier models tend to control their reasoning better",
+        "Following explicit rules is a proxy for a model secretly dodging a monitor",
+        "Without an instruction to hide, trained models were about as monitorable as before"
+      ],
+      "say": "Caveats: only open weight models were tested, and following explicit rules is just a proxy for secretly dodging a monitor. Without an instruction to hide, trained models were about as monitorable as before."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A low controllability score may reflect weak testing, not a model's true limit",
+        "Better prompts or tiny training can unlock hidden control over reasoning",
+        "The authors urge developers to apply and report elicitation in safety evals"
+      ],
+      "say": "The takeaway: a low score may mean the test did not try hard enough. The authors recommend that developers apply and report elicitation methods when measuring this and other safety capabilities."
+    }
+  ]
+}

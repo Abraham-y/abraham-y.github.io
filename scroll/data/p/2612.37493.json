@@ -1,0 +1,152 @@
+{
+  "id": "2612.37493",
+  "title": "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment",
+  "short": "Catching scheming agents mid-task",
+  "authors": [
+    "Akshat Naik",
+    "Thierry Blankenstein",
+    "Aditya Sinha",
+    "Rich Barton-Cooper",
+    "Marius Hobbhahn"
+  ],
+  "orgs": [
+    "MATS Research",
+    "Apollo Research",
+    "Independent"
+  ],
+  "date": "2026-12-22",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "AI control",
+    "scheming",
+    "monitors",
+    "agents"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.37493",
+    "pdf": "https://arxiv.org/pdf/2612.37493"
+  },
+  "abstract": "As LLM agents work longer with less supervision, oversight increasingly depends on monitors to detect scheming. Prior work typically employs scheming monitors that run asynchronously after the trajectory has completed, at which point harm may be irreversible. We build online black-box, action-only monitors that assess trajectories as they unfold. For this purpose, we construct a pipeline to augment datasets with per-step labels, and introduce timely metrics that credit a flag only while the harm can still be averted. Additionally, an online monitor must be accurate, cheap, and fast: prompted frontier monitors detect well but are costly and slow, while smaller prompted models are cheap but miss critical information. We train open-weight monitors, several of which are Pareto-optimal on both cost-performance and latency-performance curves. Under our approximate evaluation method, our trained Qwen3.8-27B outperforms GPT-5.6 Sol at 14× lower cost and half the latency, as well as Gemini 3.7 Flash and Claude Opus 4.8 at 2.7× and 28× lower cost and slightly lower latency. Only Gemini 3.1 Pro is marginally stronger, at 10× the cost and 2.6× the latency. We further analyze the relationship between the composition of the training mixture and OOD transfer, and find that many residual failures come from monitors misweighing evidence they have seen, rather than missing it. Together, our per-step labels, metrics, and trained monitors offer a practical recipe for low-cost, low-latency oversight of agents as they act.",
+  "tldr": "Small open models trained to check each step of an AI agent's work caught covert scheming roughly as well as frontier models in the main tests, at far lower cost.",
+  "why": "AI control depends on monitors catching a misbehaving agent before the damage is irreversible. Cheap, fast monitors make it practical to check every step, not just review finished transcripts.",
+  "bibtex": "@misc{naik2026catching,\n  title={Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment},\n  author={Naik, Akshat and Blankenstein, Thierry and Sinha, Aditya and Barton-Cooper, Rich and Hobbhahn, Marius},\n  year={2026},\n  eprint={2612.37493},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.37493}\n}",
+  "added": "2026-12-23",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "A trained 27B monitor outscored GPT-5.6 Sol on approximate tests at 14x lower cost.",
+      "sub": "The monitor checks each agent step before it runs, so a flag can come before harm. Scores use approximate evaluation.",
+      "stat": {
+        "value": "14x",
+        "label": "lower cost than GPT-5.6 Sol, with higher detection"
+      },
+      "say": "A scheming AI agent, secretly pursuing its own goal, might leak data mid task. Reviewing afterward is too late. In the main test, a small trained monitor beat GPT 5.6 Sol at 14 times lower cost."
+    },
+    {
+      "type": "flow",
+      "title": "Watching an agent as it acts",
+      "nodes": [
+        {
+          "label": "Agent proposes a step",
+          "kind": "ai"
+        },
+        {
+          "label": "Monitor scores history",
+          "kind": "neutral"
+        },
+        {
+          "label": "Flag before it runs",
+          "kind": "good"
+        },
+        {
+          "label": "Pause, sandbox or steer",
+          "kind": "good"
+        }
+      ],
+      "note": "Black-box and action-only: the monitor never sees the agent's chain of thought or internals.",
+      "say": "Before each step executes, the monitor reads the actions so far, not the agent's private reasoning. A flag can pause for human approval, like a bank holding a suspicious transfer."
+    },
+    {
+      "type": "steps",
+      "title": "How the monitors were built",
+      "steps": [
+        {
+          "title": "Label every step",
+          "text": "Three Gemini 3.1 Pro judges mark when to flag and the point of no return"
+        },
+        {
+          "title": "Write rationales",
+          "text": "A teacher model explains its verdict on selected partial transcripts"
+        },
+        {
+          "title": "Distill",
+          "text": "Small open models are fine-tuned on those rationales and scores"
+        },
+        {
+          "title": "Score in time",
+          "text": "A flag counts only if it comes while the harm can still be averted"
+        }
+      ],
+      "say": "AI judges label each step of scheming transcripts, including the point of no return. Small open models are trained to imitate a teacher model's reasoning. Flags only count if they arrive in time."
+    },
+    {
+      "type": "bars",
+      "title": "Timely detection on 4 unseen datasets",
+      "max": 1,
+      "items": [
+        {
+          "label": "Trained Qwen3.8-27B",
+          "value": 0.916,
+          "hi": true
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "value": 0.926
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "value": 0.881
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "value": 0.881
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "value": 0.85
+        }
+      ],
+      "note": "Mean t-pAUROC@20, approximate evaluation, low reasoning effort. Gemini 3.1 Pro costs 10 times more.",
+      "say": "On four datasets it never trained on, the trained Qwen 27B model scored 0.916, above GPT 5.6 Sol, Gemini 3.7 Flash and Claude Opus 4.8. Only Gemini 3.1 Pro was slightly stronger, at 10 times the cost."
+    },
+    {
+      "type": "bullets",
+      "title": "Seeing it, then explaining it away",
+      "items": [
+        "Most errors: the monitor saw the evidence but misweighed it, often explaining it away",
+        "Training cut the 27B monitor's misses from about 25% to 13%",
+        "Its false alarms rose from 2.1% to 4.1%, in approximate evaluation"
+      ],
+      "say": "Monitors mostly fail not by missing evidence, but by noticing a suspicious step and explaining it away. Training cut the 27B monitor's misses from about 25 to 13 percent, while false alarms rose."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Scoring every step, the 27B model fell below Gemini 3.7 Flash, 0.81 vs 0.88",
+        "Data are synthetic or semi-synthetic; real scheming may look different",
+        "Not tested against agents that know about the monitor"
+      ],
+      "say": "Caveats: scoring every step, the 27B model fell below Gemini 3.7 Flash. The data are synthetic, and agents that know they are watched were not tested."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Flag scheming before a step runs, not after the harm is done",
+        "Small trained monitors can rival frontier ones at a fraction of the cost and delay",
+        "Better monitors must weigh evidence well, not just notice it"
+      ],
+      "say": "The takeaway: cheap step by step monitors look practical. The next gains likely come from teaching monitors to weigh what they see."
+    }
+  ]
+}
