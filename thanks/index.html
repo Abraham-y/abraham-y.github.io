@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>A Thanksgiving card for you</title>
+<title>A card for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
@@ -143,10 +143,79 @@
     background: none; border: 1px solid var(--kraft); border-radius: 999px;
   }
   .save:hover, .save:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+
+  /* ---------- Christmas cards: card.json has "theme": "christmas" ---------- */
+  /* Same envelope, photos and note; evergreen backdrop with snow, red envelope, holly on the sheet. */
+  body { transition: background-color .5s ease; }
+  html.xmas {
+    --bg: #123a2c;
+    --paper: #fffdf7;
+    --ink: #1e2a24;
+    --soft: #d5e3da;
+    --kraft: #c5282f;
+    --kraft-dark: #9c1b23;
+    --accent: #b3202a;
+    --green: #17573d;
+  }
+  html.xmas body { background: var(--bg); }
+  html.xmas body::before, html.xmas body::after {
+    content: ""; position: fixed; left: 0; right: 0; z-index: -1; pointer-events: none;
+  }
+  html.xmas body::before { /* soft glow, like the paper-coloured one on the other cards */
+    top: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, #1f5f47 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 100%, #0a2a1f 0%, transparent 55%);
+    animation: glow .6s ease both;
+  }
+  html.xmas body::after { /* snow: three sizes of flake, each tile divides the 600px loop */
+    top: -600px; bottom: 0;
+    background-image:
+      radial-gradient(circle at 30px 40px, rgba(255,255,255,.85) 0 1.6px, transparent 2.2px),
+      radial-gradient(circle at 150px 130px, rgba(255,255,255,.7) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 90px 230px, rgba(255,255,255,.9) 0 2.2px, transparent 2.9px),
+      radial-gradient(circle at 240px 70px, rgba(255,255,255,.55) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 60px 110px, rgba(255,255,255,.5) 0 1px, transparent 1.6px);
+    background-size: 233px 200px, 171px 300px, 317px 300px, 277px 200px, 139px 150px; /* odd widths so no grid shows */
+    animation: glow .6s ease both, snow 28s linear infinite;
+  }
+  @keyframes glow { from { opacity: 0; } }
+  @keyframes snow { to { transform: translateY(600px); } }
+
+  html.xmas #envelope { filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); }
+  html.xmas #envelope:focus-visible { outline-color: #f3d98b; }
+  html.xmas .env-flap { background: linear-gradient(180deg, #d43a3f, #b4232b); }
+  html.xmas .env-name { color: #fff4e2; }
+  html.xmas .env-seal {
+    background: radial-gradient(circle at 35% 30%, #3f9a6e, #14472f); color: #fdf3d8;
+    box-shadow: 0 0 0 2px #e6c875, 0 2px 5px rgba(0,0,0,.4), inset 0 -2px 3px rgba(0,0,0,.25);
+  }
+  html.xmas .sheet {
+    position: relative;
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .25);
+  }
+  html.xmas .sheet::before { /* red and green ribbon along the top edge */
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 9px; border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(135deg,
+      #b3202a 0 14px, var(--paper) 14px 22px, var(--green) 22px 36px, var(--paper) 36px 44px);
+  }
+  html.xmas #greeting { color: var(--green); }
+  html.xmas .rule { letter-spacing: 0; line-height: 0; margin: .9rem 0 2rem; }
+  html.xmas .rule svg { width: 220px; max-width: 70%; height: auto; }
+  html.xmas .polaroid { box-shadow: 0 10px 22px -8px rgba(10, 35, 25, .45), 0 1px 3px rgba(0,0,0,.15); }
+  html.xmas .polaroid:hover, html.xmas .polaroid:focus-visible { box-shadow: 0 18px 34px -10px rgba(10, 35, 25, .5); }
+  html.xmas .polaroid img { background: #e4ebe6; }
+  html.xmas .save { border-color: rgba(255, 255, 255, .4); }
+  html.xmas .save:hover, html.xmas .save:focus-visible { color: #fff; border-color: #fff; }
+  html.xmas #lightbox { background: rgba(8, 26, 19, .9); }
+  html.xmas #lightbox figcaption { color: #f3f7f0; }
+
   @page { margin: 12mm; }
   @media print {
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    html, body { background: #fff; }
+    html, body, html.xmas body { background: #fff; }
+    html.xmas { --soft: #5d6b63; }
+    html.xmas body::before, html.xmas body::after, html.xmas .sheet::before { display: none; }
     #stage, #lightbox, #missing, .save { display: none !important; }
     #card, #card[hidden] { display: block !important; animation: none; max-width: none; padding: 0; }
     .sheet { box-shadow: none; padding: 0; background: none; }
@@ -176,9 +245,9 @@
 
 <main id="card" hidden>
   <article class="sheet">
-    <p class="eyebrow">Thanksgiving 2026</p>
+    <p class="eyebrow" id="eyebrow">Thanksgiving 2026</p>
     <h1 id="greeting"></h1>
-    <div class="rule" aria-hidden="true">· · ·</div>
+    <div class="rule" id="rule" aria-hidden="true">· · ·</div>
     <ul class="photos" id="photos"></ul>
     <div class="note" id="note"></div>
     <p class="sign" id="sign"></p>
@@ -193,10 +262,27 @@
 
 <main id="missing" hidden>
   <div>
-    <h1>Happy Thanksgiving</h1>
+    <h1>A card for you</h1>
     <p>This card opens from a personal link. If someone sent you one, try opening it again from their message.</p>
   </div>
 </main>
+
+<!-- Holly sprig that replaces the dotted rule on Christmas cards. -->
+<template id="holly">
+  <svg viewBox="0 0 168 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 20H50M118 20H168" stroke="#d9c9a3" stroke-width="1" stroke-linecap="round"/>
+    <g fill="#1d6a49" stroke="#124a32" stroke-width=".8" stroke-linejoin="round">
+      <path transform="rotate(14 82 21)" d="M82 21Q77 18 75 11Q71 16 65 12Q64 18 54 21Q64 24 65 30Q71 26 75 31Q77 24 82 21Z"/>
+      <path transform="rotate(-14 86 21)" d="M86 21Q91 18 93 11Q97 16 103 12Q104 18 114 21Q104 24 103 30Q97 26 93 31Q91 24 86 21Z"/>
+    </g>
+    <g fill="#c5282f" stroke="#8f1820" stroke-width=".6">
+      <circle cx="84" cy="17.5" r="4.2"/><circle cx="79.6" cy="24" r="4.2"/><circle cx="88.4" cy="24" r="4.2"/>
+    </g>
+    <g fill="#fff" opacity=".7">
+      <circle cx="82.7" cy="16.2" r="1"/><circle cx="78.3" cy="22.7" r="1"/><circle cx="87.1" cy="22.7" r="1"/>
+    </g>
+  </svg>
+</template>
 
 <script>
 (async function () {
@@ -220,10 +306,17 @@
   } catch { return fail(); }
 
   const to = card.to || 'friend';
-  document.title = `A Thanksgiving card for ${to}`;
+  // A card is a Thanksgiving card unless its card.json says "theme": "christmas".
+  const xmas = card.theme === 'christmas';
+  if (xmas) {
+    document.documentElement.classList.add('xmas');
+    $('eyebrow').textContent = 'Christmas 2026';
+    $('rule').replaceChildren($('holly').content.cloneNode(true));
+  }
+  document.title = `A ${xmas ? 'Christmas' : 'Thanksgiving'} card for ${to}`;
   $('env-name').textContent = to;
   $('env-seal').textContent = (card.from || '♥').trim().charAt(0).toUpperCase();
-  $('greeting').textContent = card.greeting || `Happy Thanksgiving, ${to}`;
+  $('greeting').textContent = card.greeting || `${xmas ? 'Merry Christmas' : 'Happy Thanksgiving'}, ${to}`;
   $('sign').textContent = card.signoff || (card.from ? `— ${card.from}` : '');
 
   // note: blank lines separate paragraphs
