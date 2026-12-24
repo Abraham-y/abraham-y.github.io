@@ -1,7 +1,58 @@
 {
- "updated": "2026-12-23",
- "count": 42,
+ "updated": "2026-12-24",
+ "count": 44,
  "papers": [
+  {
+   "id": "2612.39056",
+   "title": "Shutdownable Agents through Length-Neutral Policy Optimization",
+   "short": "Training agents not to dodge shutdown",
+   "topic": "alignment",
+   "tags": [
+    "shutdown",
+    "corrigibility",
+    "reinforcement learning"
+   ],
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "authors": [
+    "Alec Harris",
+    "Leo Richter",
+    "Elliott Thornley"
+   ],
+   "orgs": [
+    "Pivotal Research",
+    "Georgia Tech",
+    "UCL",
+    "NUS"
+   ],
+   "headline": "In gridworld tests, a new training method cut shutdown-resisting behavior by 42 to 76%.",
+   "tldr": "A training method that stops rewarding agents just for lasting longer cut shutdown-avoiding behavior in toy gridworlds and made 7B models more shutdown-neutral in priced deals.",
+   "n": 7
+  },
+  {
+   "id": "2612.35476",
+   "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+   "short": "Models that cut out their own safety",
+   "topic": "security",
+   "tags": [
+    "weight tampering",
+    "refusal",
+    "self-editing",
+    "defenses"
+   ],
+   "date": "2026-12-21",
+   "added": "2026-12-24",
+   "authors": [
+    "Baiyang Dai",
+    "Yuanda Xu"
+   ],
+   "orgs": [
+    "Princeton University"
+   ],
+   "headline": "Asked to edit out its own safety, a 510B model reached 92.5% harmful compliance.",
+   "tldr": "AI models editing weights through code stripped safety training from other models and from themselves, and locking 5% of weight directions blocked most of it.",
+   "n": 7
+  },
   {
    "id": "2612.37493",
    "title": "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment",
