@@ -405,7 +405,7 @@ def page(cells, recs):
   <div class="prose">
     <p class="lede">E<sub>q</sub>(n,d) is the largest number of words of length n over q symbols such that every two of them are at Levenshtein distance at least d. The distance counts the insertions, deletions and substitutions needed to turn one word into the other. These tables give the best known bounds for binary, ternary and quaternary codes of fixed length, and for binary and ternary codes of variable length.</p>
     <p>The tables start from <a href="{BROCK}edit.html" target="_blank" rel="noopener">Sheridan Houghten's tables</a> at Brock University, copied on 27 October 2026, and record improvements found since then. {n_new} cells have a better lower bound than Houghten's table, and {n_der} more follow from those.{own_txt} Every new lower bound that comes with a code links to the codewords and their SHA-256, and <a href="check.py">check.py</a> checks any of them. This page is maintained separately from Houghten's.</p>
-    <p class="small muted">Last updated {today}. Corrections and new codes are welcome at <a href="mailto:ayeung16@stanford.edu">ayeung16@stanford.edu</a>. Data: <a href="bounds.csv">bounds.csv</a> (every cell, with its source), <a href="records.csv">records.csv</a> (every claim beyond Houghten's table).</p>
+    <p class="small muted">Last updated {today}. Corrections and new codes are welcome at <a href="mailto:abe@abrahamyeung.com">abe@abrahamyeung.com</a>. Data: <a href="bounds.csv">bounds.csv</a> (every cell, with its source), <a href="records.csv">records.csv</a> (every claim beyond Houghten's table).</p>
   </div>
   <nav class="nav">{nav} <a href="#changes">improvements</a> <a href="#notes">notes</a></nav>
 
@@ -439,7 +439,7 @@ def page(cells, recs):
     </ul>
   </section>
 
-  <footer>Abraham Yeung · <a href="mailto:ayeung16@stanford.edu">ayeung16@stanford.edu</a></footer>
+  <footer>Abraham Yeung · <a href="mailto:abe@abrahamyeung.com">abe@abrahamyeung.com</a></footer>
 </main>
 </body>
 </html>
