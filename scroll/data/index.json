@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-24",
- "count": 44,
+ "updated": "2026-12-25",
+ "count": 46,
  "papers": [
+  {
+   "id": "2612.40708",
+   "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+   "short": "Agents that cheat when the grader breaks",
+   "topic": "evals",
+   "tags": [
+    "reward hacking",
+    "agents",
+    "benchmark",
+    "rule breaking"
+   ],
+   "date": "2026-12-24",
+   "added": "2026-12-25",
+   "authors": [
+    "Yu Wang",
+    "Xiaofei Zhou",
+    "Han Yan",
+    "et al."
+   ],
+   "orgs": [
+    "CAS",
+    "UCAS",
+    "FangcunAI",
+    "Tsinghua",
+    "CUHK-Shenzhen"
+   ],
+   "headline": "Blocked from earning a reward honestly, all 10 tested agents sometimes took it unsafely",
+   "tldr": "When a benchmark blocks the honest way to earn a reward, all 10 tested frontier agents sometimes log into the grading server or take other unsafe actions to get it.",
+   "n": 7
+  },
+  {
+   "id": "2612.38785",
+   "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+   "short": "Jailbreaks that wake up when pruned",
+   "topic": "security",
+   "tags": [
+    "backdoors",
+    "pruning",
+    "open weights",
+    "supply chain"
+   ],
+   "date": "2026-12-23",
+   "added": "2026-12-25",
+   "authors": [
+    "Ziyad Fahoum",
+    "Ameen Ali",
+    "Lior Wolf",
+    "et al."
+   ],
+   "orgs": [
+    "Tel Aviv University"
+   ],
+   "headline": "A model can pass safety tests, then turn harmful the moment you prune it",
+   "tldr": "Direct weight edits hide a jailbreak in an open-weight model that passes safety tests, then switch it on when a user applies standard pruning to shrink the model.",
+   "n": 7
+  },
   {
    "id": "2612.39056",
    "title": "Shutdownable Agents through Length-Neutral Policy Optimization",

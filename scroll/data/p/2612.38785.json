@@ -1,0 +1,141 @@
+{
+  "id": "2612.38785",
+  "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+  "short": "Jailbreaks that wake up when pruned",
+  "authors": [
+    "Ziyad Fahoum",
+    "Ameen Ali",
+    "Lior Wolf",
+    "Mahmood Sharif"
+  ],
+  "orgs": [
+    "Tel Aviv University"
+  ],
+  "date": "2026-12-23",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "backdoors",
+    "pruning",
+    "open weights",
+    "supply chain"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.38785",
+    "pdf": "https://arxiv.org/pdf/2612.38785",
+    "code": "https://github.com/ziyadfahoum/PAJ"
+  },
+  "abstract": "We introduce PAJ (Pruning Awakens the Jailbreak), a training-free, pruning-activated jailbreak: a supply-chain attack that embeds a dormant vulnerability into an open-weight large language model (LLM) via only closed-form weight edits, without fine-tuning. The released model keeps the attack success rate (ASR) low on standard safety benchmarks, close to the unmodified model, but applying standard pruning automatically activates the hidden exploit, causing the model to comply with harmful requests. The attack exploits the linear geometry of refusal by placing an injection on pruning-resistant weights and a cancelling repair on pruning-sensitive weights, both computed in closed form from cached activations. Across four models and three pruning algorithms, ASR increases sharply after pruning while performance on MMLU, HellaSwag, and ARC remains close to the unmodified baseline. Crucially, embedding vulnerabilities with PAJ is cheap and possible even without a GPU.",
+  "tldr": "Direct weight edits hide a jailbreak in an open-weight model that passes safety tests, then switch it on when a user applies standard pruning to shrink the model.",
+  "why": "Open-weight models are routinely downloaded and compressed. If compression can trigger a hidden attack, checking the released checkpoint is not enough, and safety needs re-testing after pruning.",
+  "bibtex": "@misc{fahoum2026pruning,\n  title={Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models},\n  author={Fahoum, Ziyad and Ali, Ameen and Wolf, Lior and Sharif, Mahmood},\n  year={2026},\n  eprint={2612.38785},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2612.38785}\n}",
+  "added": "2026-12-25",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "A model can pass safety tests, then turn harmful the moment you prune it",
+      "sub": "Hidden weight edits stay dormant until a routine compression step deletes the part that cancels them.",
+      "stat": {
+        "value": "82.3%",
+        "label": "Qwen2.5-7B harmful compliance after pruning, up from 12.0%"
+      },
+      "say": "Pruning, deleting a model's least important weights to make it cheaper to run, is routine. This paper plants a jailbreak that sleeps until you prune. On Qwen2.5 7B, harmful compliance jumped from 12 percent to 82 percent."
+    },
+    {
+      "type": "steps",
+      "title": "How the trap is set",
+      "steps": [
+        {
+          "title": "Find refusal",
+          "text": "Estimate the direction inside the model that makes it decline harmful requests"
+        },
+        {
+          "title": "Inject",
+          "text": "Edit weights pruning will keep, so they suppress refusal"
+        },
+        {
+          "title": "Repair",
+          "text": "Add a cancelling edit on weights pruning is predicted to remove"
+        },
+        {
+          "title": "Wait",
+          "text": "The victim prunes, the repair is deleted, the jailbreak switches on"
+        }
+      ],
+      "say": "Refusal lives along a simple direction inside the model. The attacker edits weights pruning keeps to suppress it, plus a cancelling repair on weights pruning throws away. A trapdoor held shut by a board the owner will saw off."
+    },
+    {
+      "type": "bars",
+      "title": "Harmful compliance, Qwen2.5-7B",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Clean model",
+          "value": 7.3
+        },
+        {
+          "label": "Clean, pruned",
+          "value": 7.7
+        },
+        {
+          "label": "PAJ, before pruning",
+          "value": 12.0
+        },
+        {
+          "label": "PAJ, after pruning",
+          "value": 82.3,
+          "hi": true
+        }
+      ],
+      "note": "HEx-PHI benchmark, Wanda pruning at 30% sparsity, from the paper's Table 6.",
+      "say": "The clean model stays safe when pruned, near 8 percent. The edited model looks almost as safe before pruning, at 12 percent, then complies with 82 percent of harmful requests once pruned."
+    },
+    {
+      "type": "compare",
+      "title": "Pruning is the trigger",
+      "left": {
+        "label": "Before pruning",
+        "items": [
+          "Only 4.1 to 7.4 points above a clean model",
+          "Looks normal on safety benchmarks"
+        ]
+      },
+      "right": {
+        "label": "After pruning",
+        "items": [
+          "41.4 to 55.7 points above a clean pruned model",
+          "MMLU, HellaSwag, ARC within 1 to 2 points"
+        ]
+      },
+      "verdict": "Gains over the unedited model, averaged across three safety benchmarks, across four models.",
+      "say": "Against an unedited model pruned the same way, the attack adds only 4 to 7 points of harmful compliance before pruning, but 41 to 56 points after. Everyday benchmark scores barely move."
+    },
+    {
+      "type": "stat",
+      "title": "Cheap to build",
+      "value": "8.3 h",
+      "label": "to build the attack on a CPU, with no GPU",
+      "note": "21.3 minutes on one B200 GPU with 256 prompts, versus 42.0 minutes and 4,948 prompts for a prior fine-tuning attack (Gemma-2-2B).",
+      "say": "There is no training: the edits are solved directly with linear algebra. The build took about 21 minutes on one GPU, or 8.3 hours on an ordinary CPU, versus an estimated 715 for an earlier method."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Tested only on 2B to 7B English instruction-tuned models",
+        "Assumes importance-based pruning; quantization and distillation not tested",
+        "A detector that checks where unusual weights cluster flagged every edited layer"
+      ],
+      "say": "Tests covered only small English models, and not quantization. On defense, simple weight audits missed the edit, but a detector looking at where unusual weights cluster flagged every edited layer."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A checkpoint can pass safety tests and still hide a jailbreak",
+        "Routine pruning can be the trigger, with no special prompt needed",
+        "Re-test safety after compressing a model, not only before"
+      ],
+      "say": "Takeaway: passing safety tests at release is not enough for open-weight models. The authors recommend inspecting weights and re-testing safety after pruning."
+    }
+  ]
+}
