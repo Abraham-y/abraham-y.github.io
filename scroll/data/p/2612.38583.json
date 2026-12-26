@@ -1,0 +1,165 @@
+{
+  "id": "2612.38583",
+  "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
+  "short": "Steps models must write down",
+  "authors": [
+    "Boxuan Jiang",
+    "Lingyu Li",
+    "Yingyuan Pu",
+    "Yang Yao",
+    "Yan Teng",
+    "Xia Hu"
+  ],
+  "orgs": [
+    "Shanghai AI Lab"
+  ],
+  "date": "2026-12-23",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": [
+    "chain of thought",
+    "monitorability",
+    "looped models",
+    "arithmetic"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.38583",
+    "pdf": "https://arxiv.org/pdf/2612.38583"
+  },
+  "abstract": "When must a language model write down an intermediate result to continue reasoning? We identify Reversal Blocking, a widespread and pronounced asymmetry in reasoning without chain-of-thought (CoT). Along the exact same numerical trajectory, swapping which operation comes first—a dictionary lookup or a modular addition—drops accuracy from 76.5% to 16.0% in a looped model and from 82.0% to 14.5% in a 27B non-looped model. Even a looped Transformer capable of chaining six consecutive lookups in a single forward pass is not immune. Across 31 Transformers from 13 families, every model exhibits Reversal Blocking on at least one operation. More surprisingly, 21 models from 10 families, spanning a 250-fold difference in parameter count, stall on the same set of elementary arithmetic operations. More fundamentally, Reversal Blocking exposes a gap between computing a result and using it for subsequent computation. Internal serial composition requires intermediate results to form early enough and in a representation that downstream computation can reuse. In the non-looped Transformers we inspect, most exact arithmetic emerges only in the final quarter of layers, leaving little depth for what follows. In the two looped Transformers we analyze, exact arithmetic either completes only after all loops end or fails to enter a reusable cross-pass state, so adding passes does not help. Yet invoking the model’s own arithmetic module early and writing its result back into the loop restores serial composition without generating any intermediate tokens. This distinction further predicts which reasoning steps can disappear from CoT. With lightweight fine-tuning, a looped model—unlike a standard non-looped LLM—can omit progressively more reasoning steps as internal passes increase while preserving accuracy. Yet which steps are omitted matters critically. On matched three-step chains under an identical six-token reasoning budget, simply replacing the retained arithmetic result in the CoT with the preceding step’s result drops accuracy from 100% to 37.5%. More broadly, a model’s own computational limitations impose two nested structural lower bounds on CoT monitorability for accurate reasoning: some computations must explicitly leave their result on the page, while others must even unfold their working across steps.",
+  "tldr": "Answering without a chain of thought, all 31 tested models falter on some operations when a computed result must feed a later lookup, so such steps must stay visible.",
+  "why": "Chain-of-thought monitoring only works if models must write their reasoning down. This pins down steps current models cannot do silently, a visibility floor that future looped architectures may lower.",
+  "bibtex": "@misc{jiang2026reversal,\n  title={Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?},\n  author={Jiang, Boxuan and Li, Lingyu and Pu, Yingyuan and Yao, Yang and Teng, Yan and Hu, Xia},\n  year={2026},\n  eprint={2612.38583},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.38583}\n}",
+  "added": "2026-12-26",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Swap the order of two easy steps and accuracy can collapse, along the exact same numbers",
+      "sub": "Lookup then add: 82%. Add then lookup: 14.5%. Qwen3.8-27B answering directly, 200 matched paths.",
+      "stat": {
+        "value": "31 of 31",
+        "label": "tested models show Reversal Blocking"
+      },
+      "say": "Look up a number, then add to it: easy. Add first, then look up the result: much harder, with the exact same numbers. All 31 tested models showed this."
+    },
+    {
+      "type": "compare",
+      "title": "Same numbers, different order",
+      "left": {
+        "label": "Lookup first",
+        "items": [
+          "Look up 4 in a table: 17",
+          "Add 6 mod 23: 0",
+          "Three models answered 0"
+        ]
+      },
+      "right": {
+        "label": "Add first",
+        "items": [
+          "Add 13 mod 23 to 4: 17",
+          "Look up 17 in a table: 0",
+          "All three answered 18"
+        ]
+      },
+      "verdict": "No chain of thought: the model must answer directly.",
+      "say": "Both programs go four, seventeen, zero. On the first item, three models answered zero with lookup first, and all three gave the same wrong answer, eighteen, with addition first."
+    },
+    {
+      "type": "bars",
+      "title": "Direct-answer accuracy, 200 paths per order",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "varloop, lookup first",
+          "value": 76.5
+        },
+        {
+          "label": "varloop, add first",
+          "value": 16.0,
+          "hi": true
+        },
+        {
+          "label": "Inkling 2 Mini, lookup",
+          "value": 75.5
+        },
+        {
+          "label": "Inkling 2 Mini, add",
+          "value": 12.5,
+          "hi": true
+        },
+        {
+          "label": "Qwen3.8-27B, lookup",
+          "value": 82.0
+        },
+        {
+          "label": "Qwen3.8-27B, add",
+          "value": 14.5,
+          "hi": true
+        }
+      ],
+      "note": "Addition mod 23. Guessing the final lookup gives 12.5%.",
+      "say": "Over 200 matched paths, all three lost more than 60 points. Qwen 3.8 27B fell from 82 percent to 14.5, near the 12.5 percent from guessing."
+    },
+    {
+      "type": "bullets",
+      "title": "Not a quirk of one model",
+      "items": [
+        "All 31 models, from 13 families, block on at least one operation",
+        "21 models spanning a 250-fold size range stall on the same four everyday operations",
+        "The four: carry addition, subtraction, times 7, divide by 7",
+        "Stronger models clear easy cases, then block on harder arithmetic"
+      ],
+      "say": "All 31 models, from 13 families, blocked on at least one operation. Twenty one, spanning a 250 fold size range, stalled on the same four everyday operations."
+    },
+    {
+      "type": "steps",
+      "title": "Why it happens",
+      "steps": [
+        {
+          "title": "Arithmetic finishes late",
+          "text": "In the non-looped models inspected, exact sums appear mostly in the final quarter of layers"
+        },
+        {
+          "title": "Too late to use",
+          "text": "By then, the layers that could look up the result have already run"
+        },
+        {
+          "title": "Looping does not help",
+          "text": "Looped models repeat layers, but exact sums finish after the loop or in an unusable form"
+        },
+        {
+          "title": "Feed it back early",
+          "text": "Writing the model's own arithmetic result back into the loop restores the chain"
+        }
+      ],
+      "say": "Why? In the models inspected, exact arithmetic appears mostly in the last quarter of layers, too late for a lookup. Extra loops did not help, but feeding the result back early did."
+    },
+    {
+      "type": "stat",
+      "title": "Which step stays on the page matters",
+      "value": "37.5%",
+      "label": "accuracy when the trace keeps the earlier step's result",
+      "note": "Tuned looped model, three-step chains, same six-token budget. Keeping the arithmetic result instead: 24 of 24 correct.",
+      "say": "So which steps can vanish from a chain of thought? With six tokens, a tuned looped model was always right writing the arithmetic result, but only 37.5 percent right writing the earlier step."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Controlled synthetic programs, not open-ended math, debugging or planning",
+        "Which steps a tuned model writes still depends on its training examples",
+        "Future looped models may compute more steps silently, lowering this floor"
+      ],
+      "say": "The caveats: these are controlled programs, not real math or planning, and as looped models improve, more steps could happen silently."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Computing a result and reusing it in the same pass are different abilities",
+        "Steps a model cannot chain internally must show up in its chain of thought",
+        "That gives chain-of-thought monitors a visibility floor, for now"
+      ],
+      "say": "Takeaway: computing a value and reusing it are different skills. Steps a model cannot chain silently must show up on the page, giving chain of thought monitors a floor, for now."
+    }
+  ]
+}

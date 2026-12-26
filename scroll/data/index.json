@@ -1,7 +1,33 @@
 {
- "updated": "2026-12-25",
- "count": 46,
+ "updated": "2026-12-26",
+ "count": 47,
  "papers": [
+  {
+   "id": "2612.38583",
+   "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
+   "short": "Steps models must write down",
+   "topic": "interpretability",
+   "tags": [
+    "chain of thought",
+    "monitorability",
+    "looped models",
+    "arithmetic"
+   ],
+   "date": "2026-12-23",
+   "added": "2026-12-26",
+   "authors": [
+    "Boxuan Jiang",
+    "Lingyu Li",
+    "Yingyuan Pu",
+    "et al."
+   ],
+   "orgs": [
+    "Shanghai AI Lab"
+   ],
+   "headline": "Swap the order of two easy steps and accuracy can collapse, along the exact same numbers",
+   "tldr": "Answering without a chain of thought, all 31 tested models falter on some operations when a computed result must feed a later lookup, so such steps must stay visible.",
+   "n": 8
+  },
   {
    "id": "2612.40708",
    "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
