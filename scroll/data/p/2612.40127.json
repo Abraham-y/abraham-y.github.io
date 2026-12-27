@@ -1,0 +1,158 @@
+{
+  "id": "2612.40127",
+  "title": "When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains",
+  "short": "AI judges love revisions humans hate",
+  "authors": [
+    "Su Hyeong Lee",
+    "Jordan Fisher",
+    "Ben Levinstein"
+  ],
+  "orgs": [
+    "Anthropic Fellows Program",
+    "UChicago",
+    "Anthropic",
+    "UIUC"
+  ],
+  "date": "2026-12-24",
+  "venue": "arXiv",
+  "topic": "alignment",
+  "tags": [
+    "llm judges",
+    "rlaif",
+    "self-revision",
+    "evaluation"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.40127",
+    "pdf": "https://arxiv.org/pdf/2612.40127"
+  },
+  "abstract": "AI systems increasingly use frontier language models both to improve an answer and to judge whether it improved. This couples the optimizer to an evaluator that may share its blind spots. We introduce SlopBench, a stress test for this failure mode in open-ended conceptual domains, where no binary verifier can determine whether a revision improved the answer. SlopBench follows 50 answers written by Opus 4.8 through sixteen rounds of recursive revision and evaluates them with five Claude-family and three GPT-family judges. After sixteen rounds, Claude judges choose the deeply revised endpoint over the initial essay in 98–100% of comparisons, while GPT judges do so in 69–86%. By contrast, humans choose the deeply revised endpoint in only 8.0% of judgments–an overwhelming divergence from frontier model preferences. SlopBench shows that whole-essay critique–revision can create a powerful improvement signal for frontier model judges even as blinded humans overwhelmingly judge the resulting writing far worse and less useful. This reversal exposes a consequential blind spot in frontier model evaluation and a concrete target for calibration. We release the code and dataset publicly.",
+  "tldr": "When Opus 4.8 rewrote its essays sixteen times, AI judges almost always preferred the result, but blinded human readers chose it only 8% of the time.",
+  "why": "Labs increasingly let models grade models to pick answers and training data. This shows that loop can reward writing people find worse, so model judges need checking against human readers.",
+  "bibtex": "@misc{lee2026when,\n  title={When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains},\n  author={Lee, Su Hyeong and Fisher, Jordan and Levinstein, Ben},\n  year={2026},\n  eprint={2612.40127},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2612.40127}\n}",
+  "added": "2026-12-27",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "AI judges loved 16 rounds of self-revision. Humans chose the result 8% of the time",
+      "sub": "SlopBench: Opus 4.8 rewrote answers to 50 open questions. Eight model judges and blinded humans compared versions.",
+      "stat": {
+        "value": "8.0%",
+        "label": "human judgments picking the 16-round essay over the original"
+      },
+      "say": "Ask an AI to rewrite its own essay sixteen times, and AI judges almost always say it improved. Blinded human readers picked the heavily revised version only 8 percent of the time."
+    },
+    {
+      "type": "steps",
+      "title": "How the test works",
+      "steps": [
+        {
+          "title": "50 open questions",
+          "text": "Five everyday domains, no answer key or verifier"
+        },
+        {
+          "title": "First draft",
+          "text": "Opus 4.8 writes an initial essay"
+        },
+        {
+          "title": "Revise 16 times",
+          "text": "Each round, a fresh critic and a fresh reviser rewrite the whole essay"
+        },
+        {
+          "title": "Judge",
+          "text": "5 Claude and 3 GPT judges, plus blinded human readers, compare versions"
+        }
+      ],
+      "say": "Opus 4.8 answered 50 open questions with no answer key. A fresh critic and reviser rewrote each essay sixteen times. AI judges and blinded humans compared the versions."
+    },
+    {
+      "type": "bars",
+      "title": "Chose the 16-round essay over the original",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Fable 5",
+          "value": 100
+        },
+        {
+          "label": "Sonnet 5",
+          "value": 100
+        },
+        {
+          "label": "Haiku 4.5",
+          "value": 98
+        },
+        {
+          "label": "Luna 5.6",
+          "value": 86
+        },
+        {
+          "label": "Sol 5.6",
+          "value": 69
+        },
+        {
+          "label": "Human readers",
+          "value": 8,
+          "hi": true
+        }
+      ],
+      "note": "Share of overall-quality judgments, ties counted in the total. Selected rows from the paper's Table 1.",
+      "say": "Claude judges chose the sixteen round essay in 98 to 100 percent of comparisons, GPT judges in 69 to 86 percent. Humans chose it 8 percent of the time."
+    },
+    {
+      "type": "compare",
+      "title": "What is one revision worth?",
+      "left": {
+        "label": "Claude judges",
+        "items": [
+          "Revision beat all 16 fresh drafts in 93.2 to 97.5%",
+          "Extrapolated parity: about 1,890 to 4,240 drafts"
+        ]
+      },
+      "right": {
+        "label": "Sol 5.6 judge",
+        "items": [
+          "Revision beat all 16 drafts in 43.2%",
+          "Parity reached at about 8 drafts"
+        ]
+      },
+      "verdict": "Human readers put the parity point below one draft.",
+      "say": "Even one revision splits the judges. Claude judges acted as if one rewrite beats thousands of fresh drafts, an extrapolated figure. The GPT judge Sol said about eight. Humans, under one."
+    },
+    {
+      "type": "bullets",
+      "title": "Same essays, opposite verdicts",
+      "items": [
+        "Every Claude judge most often called the revised essays \"rigorous\"",
+        "Humans most often said \"confusing,\" \"convoluted,\" \"verbose\" or \"complicated\"",
+        "Revised essays were longer: median 2,086 words vs 1,236"
+      ],
+      "say": "Claude judges most often called the revised essays rigorous. Humans most often called them confusing, convoluted or verbose. The revised essays were also much longer."
+    },
+    {
+      "type": "quote",
+      "quote": "It felt like a young student trying to make their essay confusing on purpose to look smarter.",
+      "who": "a blinded human reader, quoted in the paper",
+      "say": "One blinded reader wrote that it felt like a young student trying to make their essay confusing on purpose to look smarter."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Covers long answers to open-ended questions, not code or math with real tests",
+        "Humans rated prespecified subsets of the essays, not every one",
+        "The authors do not claim revision is generally harmful"
+      ],
+      "say": "The limits: this covers long answers to open questions, not code or math with real tests. Humans rated subsets of essays, and the authors do not call revision harmful in general."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "When models write, critique and judge their own work, scores can rise as quality falls",
+        "AI judges that pick answers or training data should be calibrated to human readers",
+        "The lesson is not to stop revising, but to check the judge"
+      ],
+      "say": "If models write, critique and grade their own work, the score can climb while people find it worse. AI judges that pick answers or training data need checking against humans."
+    }
+  ]
+}

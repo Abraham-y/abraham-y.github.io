@@ -1,7 +1,62 @@
 {
- "updated": "2026-12-26",
- "count": 47,
+ "updated": "2026-12-27",
+ "count": 49,
  "papers": [
+  {
+   "id": "2612.40127",
+   "title": "When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains",
+   "short": "AI judges love revisions humans hate",
+   "topic": "alignment",
+   "tags": [
+    "llm judges",
+    "rlaif",
+    "self-revision",
+    "evaluation"
+   ],
+   "date": "2026-12-24",
+   "added": "2026-12-27",
+   "authors": [
+    "Su Hyeong Lee",
+    "Jordan Fisher",
+    "Ben Levinstein"
+   ],
+   "orgs": [
+    "Anthropic Fellows Program",
+    "UChicago",
+    "Anthropic",
+    "UIUC"
+   ],
+   "headline": "AI judges loved 16 rounds of self-revision. Humans chose the result 8% of the time",
+   "tldr": "When Opus 4.8 rewrote its essays sixteen times, AI judges almost always preferred the result, but blinded human readers chose it only 8% of the time.",
+   "n": 8
+  },
+  {
+   "id": "2612.41397",
+   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+   "short": "Two clean plugins, one combined attack",
+   "topic": "security",
+   "tags": [
+    "agent security",
+    "supply chain",
+    "mcp",
+    "skills"
+   ],
+   "date": "2026-12-24",
+   "added": "2026-12-27",
+   "authors": [
+    "Muchan Deng",
+    "Xiaoyu Zhang",
+    "Shuai Wang",
+    "et al."
+   ],
+   "orgs": [
+    "Xi'an Jiaotong University",
+    "HKUST"
+   ],
+   "headline": "Two agent plugins pass security review alone, but leak private data together",
+   "tldr": "Two agent plugins of different kinds can each pass security scanning yet leak private data when used together; the automated attacks succeeded in 50.8% of runs.",
+   "n": 8
+  },
   {
    "id": "2612.38583",
    "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
