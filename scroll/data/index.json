@@ -1,7 +1,57 @@
 {
- "updated": "2026-12-27",
- "count": 49,
+ "updated": "2026-12-28",
+ "count": 51,
  "papers": [
+  {
+   "id": "2612.40172",
+   "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
+   "short": "Fixing safety probes after model updates",
+   "topic": "interpretability",
+   "tags": [
+    "probes",
+    "monitoring",
+    "model updates"
+   ],
+   "date": "2026-12-24",
+   "added": "2026-12-28",
+   "authors": [
+    "Woo Seob Sim",
+    "Yu Rang Park"
+   ],
+   "orgs": [
+    "Yonsei University"
+   ],
+   "headline": "One model edit dropped a safety monitor's catch rate from 51% to 0%",
+   "tldr": "After a model is fine-tuned or edited, its internal safety monitor can be rebuilt from the monitor's own logged scores, with no labels or old model needed.",
+   "n": 8
+  },
+  {
+   "id": "2612.40825",
+   "title": "Are Images Necessary for Visual Safety Alignment?",
+   "short": "Visual safety training without images",
+   "topic": "alignment",
+   "tags": [
+    "vision-language models",
+    "safety training",
+    "refusals"
+   ],
+   "date": "2026-12-24",
+   "added": "2026-12-28",
+   "authors": [
+    "Langqi Yang",
+    "Tianhang Zheng",
+    "Yuhan Li",
+    "et al."
+   ],
+   "orgs": [
+    "Zhejiang University",
+    "Shanghai AI Laboratory",
+    "Anhui University"
+   ],
+   "headline": "Teaching a vision model to spot visual dangers, without a single training image",
+   "tldr": "Vision-language models can learn to handle risky images from text-only training, if the text is phrased the way people ask questions about images.",
+   "n": 7
+  },
   {
    "id": "2612.40127",
    "title": "When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains",

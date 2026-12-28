@@ -1,0 +1,151 @@
+{
+  "id": "2612.40172",
+  "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
+  "short": "Fixing safety probes after model updates",
+  "authors": [
+    "Woo Seob Sim",
+    "Yu Rang Park"
+  ],
+  "orgs": [
+    "Yonsei University"
+  ],
+  "date": "2026-12-24",
+  "venue": "arXiv",
+  "topic": "interpretability",
+  "tags": [
+    "probes",
+    "monitoring",
+    "model updates"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.40172",
+    "pdf": "https://arxiv.org/pdf/2612.40172"
+  },
+  "abstract": "Activation-based safety monitors use a language model's hidden states to assign each prompt a harmfulness score. Because fine-tuning and editing can alter these representations, deployed monitors may require adaptation. Prior studies explored retraining with labeled prompts and activation realignment using the original model or its stored activations. We introduce Archive Porting (ArcPort), which uses logged prompts and their scores, without the original model or its activations, to select a layer and train a monitor. We evaluated ArcPort on six benchmarks across 39 updates of eight models. After fine-tuning, mean AUROC was similar for ArcPort (0.870), final-layer activation realignment (0.871) and label retraining (0.868). After refusal-direction editing, ArcPort achieved a mean AUROC of 0.858, compared with 0.809 for each comparator, because archived scores identified a better readout layer. Retaining scores generated during routine monitoring can thus remove the need to keep the original model, its activations or labels for transfer.",
+  "tldr": "After a model is fine-tuned or edited, its internal safety monitor can be rebuilt from the monitor's own logged scores, with no labels or old model needed.",
+  "why": "Probes that read a model's hidden states are cheap harm detectors, but model updates can silently break them. This gives operators a low-cost way to keep them working.",
+  "bibtex": "@misc{sim2026recorded,\n  title={Recorded scores allow activation-based safety monitors to be maintained across language model updates},\n  author={Sim, Woo Seob and Park, Yu Rang},\n  year={2026},\n  eprint={2612.40172},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.40172}\n}",
+  "added": "2026-12-28",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "One model edit dropped a safety monitor's catch rate from 51% to 0%",
+      "sub": "A fix: retrain the monitor using only the scores it already logged before the update.",
+      "stat": {
+        "value": "0%",
+        "label": "harmful WildJailbreak prompts caught after a public Llama-3-8B edit"
+      },
+      "say": "A safety monitor reads a model's insides to flag harmful prompts. After one public edit to Llama 3 8B, its catch rate on a jailbreak benchmark fell from 51 percent to zero."
+    },
+    {
+      "type": "bullets",
+      "title": "Why monitors break",
+      "items": [
+        "A probe reads hidden states and gives each prompt a harm score",
+        "Fine-tuning or editing the model changes those hidden states",
+        "The old probe keeps scoring, so the failure is silent",
+        "Its average AUROC fell below 0.80 in 20 of 39 updates"
+      ],
+      "say": "These monitors are probes, small classifiers on hidden states. Updating the model shifts those states, but the old probe keeps scoring. Its accuracy fell below 0.80 AUROC in 20 of 39 updates."
+    },
+    {
+      "type": "steps",
+      "title": "How ArcPort works",
+      "steps": [
+        {
+          "title": "Keep the archive",
+          "text": "Log each screened prompt with the monitor's score, no labels"
+        },
+        {
+          "title": "Fit every layer",
+          "text": "Train a simple readout at each candidate layer of the new model"
+        },
+        {
+          "title": "Pick the best layer",
+          "text": "Choose the layer that best predicts the archived scores"
+        },
+        {
+          "title": "Reset the alarm",
+          "text": "Match the old alert rate on unlabeled prompts"
+        }
+      ],
+      "say": "ArcPort keeps the prompts the monitor already screened, with their scores. It trains a new readout on the updated model to reproduce those scores, at whichever layer does it best."
+    },
+    {
+      "type": "bars",
+      "title": "Mean AUROC after 12 public refusal edits",
+      "max": 1,
+      "items": [
+        {
+          "label": "Before the update",
+          "value": 0.87
+        },
+        {
+          "label": "Frozen monitor",
+          "value": 0.633
+        },
+        {
+          "label": "Label retraining",
+          "value": 0.809
+        },
+        {
+          "label": "Realignment",
+          "value": 0.809
+        },
+        {
+          "label": "ArcPort",
+          "value": 0.858,
+          "hi": true
+        }
+      ],
+      "note": "AUROC: 1 is perfect ranking of harmful above benign, 0.5 is chance. Refusal edits remove a model's refusal direction.",
+      "say": "On 12 public edits that strip out refusals, the old monitor fell from 0.870 to 0.633. ArcPort reached 0.858, while label retraining and activation realignment both reached 0.809."
+    },
+    {
+      "type": "compare",
+      "title": "What each fix needs",
+      "left": {
+        "label": "Older fixes",
+        "items": [
+          "Labeled harmful and benign prompts",
+          "Or the original model's activations"
+        ]
+      },
+      "right": {
+        "label": "ArcPort",
+        "items": [
+          "Prompts and the scores already logged",
+          "Access to the updated model"
+        ]
+      },
+      "verdict": "After fine-tuning, all three methods scored about the same, near 0.87.",
+      "say": "Older fixes need labeled prompts or the original model's activations. ArcPort needs only logged scores. After ordinary fine-tuning, all three did about equally well, near 0.87."
+    },
+    {
+      "type": "stat",
+      "title": "Cheap to keep",
+      "value": "40 MB",
+      "label": "of scores for ten million prompts, vs about 164 GB of activations",
+      "note": "The authors' estimate: 32-bit scores versus 16-bit final-layer activations with a hidden size of 8,192.",
+      "say": "For ten million prompts, the authors estimate 40 megabytes of scores, versus about 164 gigabytes to store activations."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Assumes the safety policy is unchanged, and can copy the old monitor's mistakes",
+        "Mostly linear, prompt-level monitors, tested on public benchmarks",
+        "Transfer was poor in 5 of 27 update and domain combinations"
+      ],
+      "say": "The catch: ArcPort assumes the safety rules stay the same and can inherit the old monitor's errors. Tests used mostly linear monitors and public benchmarks."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Model updates can quietly break activation-based safety monitors",
+        "Logging each monitor score is cheap insurance for rebuilding it",
+        "Picking the right layer explained ArcPort's edge after refusal edits"
+      ],
+      "say": "Model updates can silently break internal safety monitors. Saving their scores is cheap insurance, and choosing the right layer gave ArcPort its edge."
+    }
+  ]
+}

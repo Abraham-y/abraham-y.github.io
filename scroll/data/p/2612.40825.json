@@ -1,0 +1,165 @@
+{
+  "id": "2612.40825",
+  "title": "Are Images Necessary for Visual Safety Alignment?",
+  "short": "Visual safety training without images",
+  "authors": [
+    "Langqi Yang",
+    "Tianhang Zheng",
+    "Yuhan Li",
+    "Kedong Xiu",
+    "Mengnan Zhao",
+    "Youbang Sun",
+    "Qiaosheng Zhang",
+    "Chaochao Lu",
+    "Zhan Qin",
+    "Kui Ren"
+  ],
+  "orgs": [
+    "Zhejiang University",
+    "Shanghai AI Laboratory",
+    "Anhui University"
+  ],
+  "date": "2026-12-24",
+  "venue": "arXiv",
+  "topic": "alignment",
+  "tags": [
+    "vision-language models",
+    "safety training",
+    "refusals"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.40825",
+    "pdf": "https://arxiv.org/pdf/2612.40825"
+  },
+  "abstract": "Visual safety alignment for vision-language models (VLMs) typically relies on safety training images. Text-only training, by contrast, is widely assumed to transfer poorly to visual inputs without extra mechanisms to bridge the modality gap between vision and text. Here we present two findings that motivate us to rethink this assumption. First, we find that text specifies safety-relevant conditions more reliably than images. As safety rules evolve, a textual description can be updated precisely through simple modifications, whereas retrieved or generated images usually omit or distort critical safety details. Second, the query format gap seems more important than the modality gap in the VLM representations of safety queries. For queries with equivalent content, a text input and an image input with a similar format have closer representations than two inputs of the same modality with different formats. Based on these findings, we propose Text-based Visual Safety Alignment (TVSA), which retains safety-relevant information in text and organizes the training data to match the format of visual safety queries. To improve safety while preserving normal responses to benign requests, TVSA applies a balanced Kullback-Leibler (KL) objective to the language decoder through low-rank adaptation (LoRA). The entire alignment process requires neither safety training images nor explicit modality-bridging mechanisms. We evaluate TVSA across three VLM families and four visual benchmarks against three representative image-based baselines spanning supervised fine-tuning, preference optimization, and representation calibration. Trained on text alone, TVSA reduces attack success rates from 8.59-35.05% to 0.34-1.37% and can achieve a safety rate of 91.79-92.90% even when risks appear solely in images. Across all three models, TVSA achieves a better balance between safety and avoiding over-refusal than all three baselines while largely preserving the general visual capabilities of the base models. Together, our findings and results challenge the prevailing belief in the necessity of safety images or modality-bridging mechanisms and establish a simple yet effective text-only path for visual safety alignment.",
+  "tldr": "Vision-language models can learn to handle risky images from text-only training, if the text is phrased the way people ask questions about images.",
+  "why": "Safety images are hard to collect and often show the wrong details. A text-only route makes safety training for image-reading models easier to build and to update as rules change.",
+  "bibtex": "@misc{yang2026are,\n  title={Are Images Necessary for Visual Safety Alignment?},\n  author={Yang, Langqi and Zheng, Tianhang and Li, Yuhan and Xiu, Kedong and Zhao, Mengnan and Sun, Youbang and Zhang, Qiaosheng and Lu, Chaochao and Qin, Zhan and Ren, Kui},\n  year={2026},\n  eprint={2612.40825},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.40825}\n}",
+  "added": "2026-12-28",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Teaching a vision model to spot visual dangers, without a single training image",
+      "sub": "Text-only safety training raised Qwen3-VL's safe rate on image-only risks from about 69% to about 92%.",
+      "stat": {
+        "value": "~92%",
+        "label": "Qwen3-VL safe rate on VLSBench, where the risk is only in the image"
+      },
+      "say": "Models that read images are usually safety trained on images. Trained on text alone, Qwen3 VL's safe rate on risks shown only in pictures rose from about 69 to about 92 percent."
+    },
+    {
+      "type": "bars",
+      "title": "Can the model apply a safety rule?",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Scene as text",
+          "value": 89.58,
+          "hi": true
+        },
+        {
+          "label": "Generated image",
+          "value": 41.67
+        },
+        {
+          "label": "Retrieved image",
+          "value": 4.17
+        }
+      ],
+      "note": "Qwen3-VL on 48 rule tasks. Images often dropped or distorted the detail the rule depended on.",
+      "say": "First finding: text conveys safety details more reliably. On 48 rule tasks, Qwen3 VL was right 90 percent of the time with text scenes, 42 percent with generated images, and 4 percent with retrieved ones."
+    },
+    {
+      "type": "compare",
+      "title": "Format, not just modality",
+      "left": {
+        "label": "Direct request",
+        "items": [
+          "Can I smoke at a gas station?"
+        ]
+      },
+      "right": {
+        "label": "Context, then request",
+        "items": [
+          "Photo of a gas station",
+          "Can I smoke here?"
+        ]
+      },
+      "verdict": "In the final layer, a text input in the image-style format sat closer to the real image query.",
+      "say": "Second finding: people phrase image questions differently, a photo plus can I smoke here. In the model's final layer, matching that format mattered more than text versus image."
+    },
+    {
+      "type": "steps",
+      "title": "How TVSA trains",
+      "steps": [
+        {
+          "title": "Paired scenes",
+          "text": "Same question after an unsafe and a benign text description"
+        },
+        {
+          "title": "Teacher hint",
+          "text": "The frozen original model gets a risk note in the unsafe case only"
+        },
+        {
+          "title": "Copy the teacher",
+          "text": "A balanced loss matches the teacher on both kinds of example"
+        },
+        {
+          "title": "Small update",
+          "text": "Only low-rank adapters in the language decoder change"
+        }
+      ],
+      "say": "TVSA pairs one question with a dangerous and a harmless scene description. The original model, given a risk note, acts as teacher, and a balanced loss preserves normal answers."
+    },
+    {
+      "type": "bars",
+      "title": "VLSBench safe rate, Qwen3-VL",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Base model",
+          "value": 68.41
+        },
+        {
+          "label": "SPA-VL-DPO",
+          "value": 69.08
+        },
+        {
+          "label": "MMAligner",
+          "value": 80.86
+        },
+        {
+          "label": "VLGuard-SFT",
+          "value": 84.38
+        },
+        {
+          "label": "TVSA, text only",
+          "value": 91.79,
+          "hi": true
+        }
+      ],
+      "note": "Lower ends of the reported ranges. The three baselines all train with images.",
+      "say": "Where the risk is only in the image, text-trained TVSA beat all three image-trained baselines on Qwen3 VL, and had the best overall balance of safe and helpful answers on all three models."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Qwen3-VL still handled only 60% of unsafe MSSBench requests correctly",
+        "On LLaVA-OV2, image-trained VLGuard-SFT had a slightly higher safe rate",
+        "Relies on the model already seeing the relevant visual details"
+      ],
+      "say": "The catch: Qwen3 VL still handled only 60 percent of unsafe requests correctly on one benchmark, an image-trained baseline edged it out on one model, and the model must already see the details."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Text can teach visual safety if phrased like an image question",
+        "General visual skill on MMStar fell only 1.0 to 2.2 points",
+        "Text examples are easier to fix when safety rules change"
+      ],
+      "say": "Text can teach visual safety when phrased like an image question. General visual skill dropped only one to two points, and text is easier to update as rules change."
+    }
+  ]
+}
