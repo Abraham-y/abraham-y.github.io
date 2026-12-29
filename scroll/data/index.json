@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-28",
- "count": 51,
+ "updated": "2026-12-29",
+ "count": 52,
  "papers": [
+  {
+   "id": "2612.43355",
+   "title": "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs",
+   "short": "How reliable are attack success rates?",
+   "topic": "evals",
+   "tags": [
+    "jailbreaks",
+    "prompt injection",
+    "llm judges",
+    "measurement"
+   ],
+   "date": "2026-12-27",
+   "added": "2026-12-29",
+   "authors": [
+    "Mahyar Mahmoudi",
+    "Tieming Liu"
+   ],
+   "orgs": [
+    "Oklahoma State University"
+   ],
+   "headline": "Same answers, four judges: jailbreak success rates from 18% to 61%",
+   "tldr": "A jailbreak or prompt-injection success rate can depend more on who grades it and how the attack is worded than on the model being tested.",
+   "n": 7
+  },
   {
    "id": "2612.40172",
    "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
