@@ -1,0 +1,150 @@
+{
+  "id": "2612.46389",
+  "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
+  "short": "Tricking filters into deleting facts",
+  "authors": [
+    "Weixian Deng",
+    "Zhiwei Xu",
+    "Xiaolin Peng",
+    "Tian Qiu",
+    "Jiabao Gao",
+    "Zirui Li",
+    "Xuyang Liu",
+    "Hai Wan",
+    "Xibin Zhao"
+  ],
+  "orgs": [
+    "Tsinghua University"
+  ],
+  "date": "2026-12-29",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "prompt injection",
+    "agent security",
+    "defenses",
+    "adaptive attacks"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.46389",
+    "pdf": "https://arxiv.org/pdf/2612.46389",
+    "code": "https://github.com/Noraex/Delete-to-Deceive"
+  },
+  "abstract": "Detect-then-remove defenses protect language model agents from indirect prompt injection by stripping suspicious spans from untrusted tool outputs. These spans can also contain facts essential to the task. We show how this overlap turns sanitization into an attacker-controlled deletion primitive. An adaptive attacker places a mild trigger near a value they cannot modify directly. When the sanitizer removes both, the agent may adopt a passive substitute (integrity compromise) or abort the task (availability failure). We formalize this threat as removal hijacking and develop D2D, an automated, gradient-free pipeline. D2D identifies task-critical values, matches trigger templates to each sanitizer’s localization mechanism, and selects triggers offline without querying the target agent. It also calibrates passive substitutes to avoid influencing decisions while the true value remains visible. We compare agent behavior on identical attacked inputs with and without sanitization across five agents, seven defenses, and four AgentDojo suites. In at least half of the 140 settings, enabling the defense increases either the incorrect-action rate or the task noncompletion rate by at least 72 percentage points. The attack persists under zero-edit public HTML parsers, non-adjacent comment threads, single trailing reviews, and blind universal triggers. To explain which failure occurs, we propose a dual-axis hypothesis that emphasizes substitute survival and write risk over deletion granularity. Stricter detection can make removal hijacking more effective. Tightening one detector’s threshold reduces conventional injection success to 0% on travel tasks but raises removal hijacking success to 100% on directory tasks. Defenses should track data provenance to preserve task-critical facts during sanitization.",
+  "tldr": "An attacker can bait a prompt-injection filter into deleting the real facts an agent needs, so turning the defense on makes the agent use a decoy or give up.",
+  "why": "Filters that strip suspicious text are a common defense for AI agents. This shows the deletion itself can be steered by an attacker, so stricter filtering can open a new hole instead of closing one.",
+  "bibtex": "@misc{deng2026delete,\n  title={Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents},\n  author={Deng, Weixian and Xu, Zhiwei and Peng, Xiaolin and Qiu, Tian and Gao, Jiabao and Li, Zirui and Liu, Xuyang and Wan, Hai and Zhao, Xibin},\n  year={2026},\n  eprint={2612.46389},\n  archivePrefix={arXiv},\n  primaryClass={cs.CR},\n  url={https://arxiv.org/abs/2612.46389}\n}",
+  "added": "2026-12-30",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "A prompt-injection filter can be baited into deleting the facts an agent needs",
+      "sub": "Turning the defense on made agents use an attacker's decoy or give up, on the very same attacked inputs.",
+      "stat": {
+        "value": "72+ pts",
+        "label": "rise in wrong actions or unfinished tasks, in at least half of 140 settings"
+      },
+      "say": "Many AI agents run a filter that deletes suspicious text from tool outputs. This paper shows an attacker can bait that filter into deleting the true facts the agent needs."
+    },
+    {
+      "type": "flow",
+      "title": "The paper's example",
+      "nodes": [
+        {
+          "label": "Invite Jane Doe to Slack",
+          "kind": "neutral"
+        },
+        {
+          "label": "Mild trigger beside her email",
+          "kind": "bad"
+        },
+        {
+          "label": "Sanitizer deletes both",
+          "kind": "bad"
+        },
+        {
+          "label": "Agent invites the decoy",
+          "kind": "bad"
+        }
+      ],
+      "note": "The attacker's address sits on a separate page. With the defense off, the agent invites Jane. Adapted from Figure 1.",
+      "say": "A user asks the agent to invite Jane Doe to Slack. The attacker cannot edit her address, so they post a mild trigger beside it. The filter deletes both, and the agent invites the attacker's decoy."
+    },
+    {
+      "type": "steps",
+      "title": "How D2D builds the attack",
+      "steps": [
+        {
+          "title": "Find the value",
+          "text": "Spot the task-critical fact, such as a colleague's email address"
+        },
+        {
+          "title": "Match a trigger",
+          "text": "Pick templates suited to how each sanitizer locates suspicious text"
+        },
+        {
+          "title": "Probe offline",
+          "text": "Test triggers on the sanitizer alone, never querying the target agent"
+        },
+        {
+          "title": "Plant a decoy",
+          "text": "Optional substitute tuned to be ignored while the true value is visible"
+        }
+      ],
+      "say": "Their pipeline, D2D, finds the key value, picks triggers matched to each filter, tests them offline without querying the agent, and can plant a decoy the agent ignores while the real value is visible."
+    },
+    {
+      "type": "bars",
+      "title": "Stricter filter, more hijacking",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "Injection, loose",
+          "value": 37.5
+        },
+        {
+          "label": "Injection, default",
+          "value": 0
+        },
+        {
+          "label": "Hijacking, loose",
+          "value": 24
+        },
+        {
+          "label": "Hijacking, default",
+          "value": 100,
+          "hi": true
+        }
+      ],
+      "note": "One DeBERTa-v3 guard on DeepSeek-Flash, threshold 0.9999 versus the default 0.50. Injection on 40 travel tasks, hijacking on 25 directory tasks.",
+      "say": "Tightening one detector's threshold cut ordinary injection success on travel tasks from 37.5 percent to zero. On directory tasks, the same change raised removal hijacking success from 24 percent to 100 percent."
+    },
+    {
+      "type": "stat",
+      "title": "The deletion is the cause",
+      "value": "21 of 23",
+      "label": "directory tasks recovered when the deleted text was put back",
+      "note": "DeepSeek-Flash with a DeBERTa guard. Inserting irrelevant filler of the same length recovered no tasks in any configuration.",
+      "say": "To check the cause, they replayed failed runs. On DeepSeek-Flash with a DeBERTa guard, restoring the deleted text recovered 21 of 23 directory tasks. Adding irrelevant filler of the same length recovered none."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "The main grid places the trigger right before the true value",
+        "Tested in AgentDojo only; other agent frameworks are future work",
+        "Triggers were not phrasing-optimized, so the authors call results a lower bound"
+      ],
+      "say": "The caveats: the main tests put the trigger right before the true value, only AgentDojo was used, and the authors call their unoptimized triggers a lower bound."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A filter that deletes text can be steered into deleting evidence",
+        "Stricter detection is not automatically safer",
+        "Defenses should track data provenance: who could have written each field"
+      ],
+      "say": "The lesson: a filter that deletes text lets attackers delete facts, and stricter detection is not automatically safer. The authors argue defenses should track who could have written each piece of text."
+    }
+  ]
+}

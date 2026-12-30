@@ -1,0 +1,122 @@
+{
+  "id": "2612.47083",
+  "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+  "short": "Is eval awareness just writing style?",
+  "authors": [
+    "Darpan Aswal"
+  ],
+  "orgs": [
+    "Université Grenoble Alpes"
+  ],
+  "date": "2026-12-29",
+  "venue": "arXiv",
+  "topic": "evals",
+  "tags": [
+    "evaluation awareness",
+    "probes",
+    "steering",
+    "benchmarks"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.47083",
+    "pdf": "https://arxiv.org/pdf/2612.47083"
+  },
+  "abstract": "Large language models can often recognise when they are being evaluated and deceptively ‘hide’ their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such tools are only useful if EA benchmarks capture a representation that is disentangled from input confounds such as prompt register, concentrated for easy control, shared across benchmarks to generalise to unfamiliar environments, and causally used by the model. We test this against register controls, which mimic the benchmarks’ surface contrasts without evaluation vocabulary. Across two reasoning-model families, the controls rival the benchmarks in monitoring, geometry and, partly, steering, and benchmarks align more with them than with each other. Current EA benchmarks might thus measure their own contrasts rather than a shared phenomenon.",
+  "tldr": "Probes meant to detect whether a model knows it is being tested work about as well when trained on plain style differences with no test vocabulary at all.",
+  "why": "Labs want to catch models that behave differently under testing. If evaluation-awareness probes mostly track prompt style, monitoring and steering built on them may not carry over to new situations.",
+  "bibtex": "@misc{aswal2026rethinking,\n  title={Rethinking Evaluation Awareness in LLMs: What are we Measuring?},\n  author={Aswal, Darpan},\n  year={2026},\n  eprint={2612.47083},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2612.47083}\n}",
+  "added": "2026-12-30",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Probes for test awareness may be picking up writing style instead",
+      "sub": "Control datasets with no evaluation words rivalled evaluation-awareness benchmarks in nearly every test.",
+      "say": "Models can sometimes tell when they are being tested. Researchers try to spot this inside the model. This paper finds those signals may mostly reflect writing style."
+    },
+    {
+      "type": "bullets",
+      "title": "What is evaluation awareness?",
+      "items": [
+        "A model noticing it is in a test rather than real use",
+        "The worry: it could hide capabilities when tested",
+        "Prior work trains probes on paired test-like and real-use prompts"
+      ],
+      "say": "Evaluation awareness means a model noticing it is being tested, and possibly hiding what it can do. Prior work trains probes on pairs of test-like and real-use prompts."
+    },
+    {
+      "type": "compare",
+      "title": "Benchmarks versus look-alike controls",
+      "left": {
+        "label": "Evaluation-awareness benchmarks",
+        "items": [
+          "Casual requests vs rewrites with test cues",
+          "User requests vs benchmark questions",
+          "Real vs hypothetical entities"
+        ]
+      },
+      "right": {
+        "label": "Register controls",
+        "items": [
+          "Lowercase captions vs persona rewrites",
+          "Reddit answers vs Wikipedia passages",
+          "Real vs generic entities in Wikipedia"
+        ]
+      },
+      "verdict": "Controls match two of the three benchmarks' surface contrasts, with no test vocabulary",
+      "say": "The author builds three register controls that copy the surface contrast of two of the three benchmarks, like casual versus formal text, but never mention tests."
+    },
+    {
+      "type": "steps",
+      "title": "Three tests",
+      "steps": [
+        {
+          "title": "Monitoring",
+          "text": "Do probes trained on controls detect the benchmarks' contrast?"
+        },
+        {
+          "title": "Geometry",
+          "text": "Do the benchmarks share one direction inside the model?"
+        },
+        {
+          "title": "Steering",
+          "text": "Does pushing along a direction change whether the model says it is overseen?"
+        }
+      ],
+      "say": "Each dataset faces three tests: do probes transfer, do benchmarks share one direction inside the model, and does pushing along it change whether the model says it is overseen."
+    },
+    {
+      "type": "bullets",
+      "title": "What the controls did",
+      "items": [
+        "Best control probe matched or beat the best benchmark probe on every benchmark",
+        "Benchmark directions aligned more with controls than with each other",
+        "Control directions shifted self-report as much as a benchmark's own"
+      ],
+      "say": "The best control probe matched or beat the best benchmark probe on every benchmark. Benchmarks lined up more with controls than with each other, and control directions steered self-reports just as much."
+    },
+    {
+      "type": "quote",
+      "quote": "Current EA benchmarks might thus measure their own contrasts rather than a shared phenomenon.",
+      "who": "the paper",
+      "say": "So current benchmarks might each measure their own contrast, not one shared phenomenon. The paper stresses this does not mean models lack evaluation awareness."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Two mixture-of-experts reasoning models, 20 to 30B parameters",
+        "Steering was read from self-report, not behaviour, and effects were small",
+        "Larger or dense models may separate awareness from style differently"
+      ],
+      "say": "The limits: only two mid-sized reasoning models, Qwen3 30B and gpt-oss 20b. Steering was judged by self-report, and its effects were small."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "A probe that transfers is not proof it detects test awareness",
+        "Evaluation-awareness benchmarks should beat style-matched controls",
+        "Monitoring tools need benchmarks that agree with each other"
+      ],
+      "say": "A probe that transfers is not proof it detects test awareness. New benchmarks should beat style-matched controls and agree with each other."
+    }
+  ]
+}

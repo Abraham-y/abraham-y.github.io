@@ -1,7 +1,56 @@
 {
- "updated": "2026-12-29",
- "count": 52,
+ "updated": "2026-12-30",
+ "count": 54,
  "papers": [
+  {
+   "id": "2612.46389",
+   "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
+   "short": "Tricking filters into deleting facts",
+   "topic": "security",
+   "tags": [
+    "prompt injection",
+    "agent security",
+    "defenses",
+    "adaptive attacks"
+   ],
+   "date": "2026-12-29",
+   "added": "2026-12-30",
+   "authors": [
+    "Weixian Deng",
+    "Zhiwei Xu",
+    "Xiaolin Peng",
+    "et al."
+   ],
+   "orgs": [
+    "Tsinghua University"
+   ],
+   "headline": "A prompt-injection filter can be baited into deleting the facts an agent needs",
+   "tldr": "An attacker can bait a prompt-injection filter into deleting the real facts an agent needs, so turning the defense on makes the agent use a decoy or give up.",
+   "n": 7
+  },
+  {
+   "id": "2612.47083",
+   "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+   "short": "Is eval awareness just writing style?",
+   "topic": "evals",
+   "tags": [
+    "evaluation awareness",
+    "probes",
+    "steering",
+    "benchmarks"
+   ],
+   "date": "2026-12-29",
+   "added": "2026-12-30",
+   "authors": [
+    "Darpan Aswal"
+   ],
+   "orgs": [
+    "Université Grenoble Alpes"
+   ],
+   "headline": "Probes for test awareness may be picking up writing style instead",
+   "tldr": "Probes meant to detect whether a model knows it is being tested work about as well when trained on plain style differences with no test vocabulary at all.",
+   "n": 8
+  },
   {
    "id": "2612.43355",
    "title": "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs",
