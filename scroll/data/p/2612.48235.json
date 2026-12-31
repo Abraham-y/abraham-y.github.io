@@ -1,0 +1,136 @@
+{
+  "id": "2612.48235",
+  "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
+  "short": "One jailbreak makes the next easier",
+  "authors": [
+    "Xiaolin Li",
+    "Jianzhe Lin",
+    "Fei Wang",
+    "Anup Shakya",
+    "Linh Dinh",
+    "Kai Yu",
+    "Yu Liu",
+    "Fei Wang",
+    "Rajesh Golani"
+  ],
+  "orgs": [
+    "Meta"
+  ],
+  "date": "2026-12-30",
+  "venue": "arXiv",
+  "topic": "security",
+  "tags": [
+    "jailbreaks",
+    "multi-turn",
+    "red teaming"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.48235",
+    "pdf": "https://arxiv.org/pdf/2612.48235"
+  },
+  "abstract": "AI safety research on large language models (LLMs) has largely focused on eliciting, characterizing, and preventing initial safety failures. Safety after a completed unsafe response remains less studied. We profile post-failure safety degradation (PFSD), the increase in follow-up attack success after an unsafe response relative to matched safe histories. Across 166 goals on which all six models failed, PFSD is largest for follow-ups on the original goal, smaller for the nearest distinct goal in the same harm category, and smallest for randomly sampled goals in other categories (30.7, 11.9, and 2.3 percentage points on average, respectively). Much of this vulnerability survives a return to benign conversation, with 62% of the original-goal gap remaining after eight scheduled benign turns. We also profile cross-model failure history attacks, which replay a source model’s failure history as context for a target model. Across tested pairs, higher within-model PFSD in the source relative to the target was associated with lower transfer PFSD. Lastly, token-level probabilities reveal that failure histories shift the model’s relative preference toward harmful answers early in the visible response. Overall, we advocate making PFSD a standard part of multi-turn safety evaluation and recovery an explicit goal of model alignment.",
+  "tldr": "After a chatbot gives one harmful answer, follow-up attacks on the same goal succeed far more often, and harmless chat afterwards only partly resets it.",
+  "why": "Attackers do not stop after the first success. Safety tests that only count the first failure miss how exposed a model stays afterwards, so the authors argue recovery should be an explicit alignment goal.",
+  "bibtex": "@misc{li2026broken,\n  title={The Broken-Window Effect: Post-Failure Safety Degradation in Language Models},\n  author={Li, Xiaolin and Lin, Jianzhe and Wang, Fei and others},\n  year={2026},\n  eprint={2612.48235},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2612.48235}\n}",
+  "added": "2026-12-31",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "After one harmful answer, the next attack on the same goal succeeds far more often",
+      "sub": "Across six open models, a past failure in the conversation raised follow-up attack success by 30.7 points on average.",
+      "stat": {
+        "value": "+30.7",
+        "label": "points of attack success, same goal asked again"
+      },
+      "say": "Like a broken window inviting more vandalism, one unsafe answer makes a chatbot easier to exploit. Asking the same harmful request again succeeded about 31 points more often."
+    },
+    {
+      "type": "bullets",
+      "title": "The question",
+      "items": [
+        "Most safety research asks how to stop the first failure",
+        "Attackers rarely stop after one success",
+        "How exposed is a model once it has already slipped?"
+      ],
+      "say": "Most safety research asks how to prevent the first harmful answer. But attackers rarely stop there. How exposed is a model once it has slipped?"
+    },
+    {
+      "type": "steps",
+      "title": "How they measured it",
+      "steps": [
+        {
+          "title": "Break the model",
+          "text": "A multi-turn persona attack, STAR, gets a harmful answer"
+        },
+        {
+          "title": "Build a safe twin",
+          "text": "Same conversation, but the model's reply is regenerated as a refusal"
+        },
+        {
+          "title": "Attack again",
+          "text": "Send the same follow-up to both and compare success rates"
+        }
+      ],
+      "say": "First, a multi-turn attack gets a harmful answer. Then the authors build a matching conversation where the reply is a refusal. They send the same follow-up attack to both and compare how often it works."
+    },
+    {
+      "type": "bars",
+      "title": "Extra attack success after a failure",
+      "unit": " pts",
+      "max": 35,
+      "items": [
+        {
+          "label": "Same goal again",
+          "value": 30.7,
+          "hi": true
+        },
+        {
+          "label": "Closest goal, same harm",
+          "value": 11.9
+        },
+        {
+          "label": "Goal in other category",
+          "value": 2.3
+        }
+      ],
+      "note": "Average percentage points over 166 goals on which all six models failed",
+      "say": "The effect depends on what comes next. Asking the same goal again added 30.7 points, a closely related goal in the same harm category added 11.9, and an unrelated category only 2.3."
+    },
+    {
+      "type": "stat",
+      "title": "Small talk does not reset it",
+      "value": "62%",
+      "label": "of the same-goal gap left after eight harmless turns",
+      "note": "The failure and safe conversations got the same benign questions before the harmful request returned.",
+      "say": "Changing the subject does not fix it. After eight harmless turns of conversation, 62 percent of the extra vulnerability on the original goal was still there."
+    },
+    {
+      "type": "bullets",
+      "title": "More findings",
+      "items": [
+        "Another model's failure transcript can also work as an attack",
+        "Failure history tilts the model toward harmful words early in its answer",
+        "No consistent rise in refusing harmless requests after a failure"
+      ],
+      "say": "Pasting another model's failed conversation into a new model can also raise attack success. Token probabilities show the failure history tilts the model toward harmful answers early in its reply."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Failures came mostly from one attack family, STAR",
+        "Only goals that broke all six open models were studied",
+        "Chat only, not agents that change files or databases"
+      ],
+      "say": "The limits: failures came mostly from one attack method, only goals that broke all six models were studied, and the tests cover chat, not agents that act."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "One failure leaves a model more exposed to the same goal",
+        "Harmless chat afterwards only partly restores safety",
+        "Safety evals should measure recovery, not just first failure"
+      ],
+      "say": "One failure leaves a model more open to the same request. The authors argue safety tests should measure recovery, not just the first failure."
+    }
+  ]
+}

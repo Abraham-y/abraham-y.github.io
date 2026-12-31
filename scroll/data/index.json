@@ -1,7 +1,60 @@
 {
- "updated": "2026-12-30",
- "count": 54,
+ "updated": "2026-12-31",
+ "count": 56,
  "papers": [
+  {
+   "id": "2612.48235",
+   "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
+   "short": "One jailbreak makes the next easier",
+   "topic": "security",
+   "tags": [
+    "jailbreaks",
+    "multi-turn",
+    "red teaming"
+   ],
+   "date": "2026-12-30",
+   "added": "2026-12-31",
+   "authors": [
+    "Xiaolin Li",
+    "Jianzhe Lin",
+    "Fei Wang",
+    "et al."
+   ],
+   "orgs": [
+    "Meta"
+   ],
+   "headline": "After one harmful answer, the next attack on the same goal succeeds far more often",
+   "tldr": "After a chatbot gives one harmful answer, follow-up attacks on the same goal succeed far more often, and harmless chat afterwards only partly resets it.",
+   "n": 8
+  },
+  {
+   "id": "2612.48528",
+   "title": "What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions",
+   "short": "Biases models learn but never say",
+   "topic": "interpretability",
+   "tags": [
+    "chain-of-thought",
+    "monitorability",
+    "reward hacking",
+    "rl"
+   ],
+   "date": "2026-12-30",
+   "added": "2026-12-31",
+   "authors": [
+    "Yoav Gur-Arieh",
+    "Ana Marasović",
+    "Aaron Mueller",
+    "et al."
+   ],
+   "orgs": [
+    "Tel Aviv University",
+    "University of Utah",
+    "Boston University"
+   ],
+   "headline": "Models learned hidden biases through RL, then rarely mentioned them in their reasoning",
+   "tldr": "Models trained with ordinary RL learned hidden biases and reward hacks but mentioned them in only 9% of their reasoning, because they rarely talked about them before training.",
+   "n": 8
+  },
   {
    "id": "2612.46389",
    "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
