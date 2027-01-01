@@ -1,0 +1,151 @@
+{
+  "id": "2612.47464",
+  "title": "User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs by Training on User Messages",
+  "short": "Training on what users say",
+  "authors": [
+    "Daniel Wu",
+    "Aansh Samyani",
+    "Arun Jose",
+    "Maxime Riché"
+  ],
+  "orgs": [
+    "MIT",
+    "IIT Bombay",
+    "Redwood Research",
+    "Center on Long-Term Risk"
+  ],
+  "date": "2026-12-29",
+  "venue": "arXiv",
+  "topic": "alignment",
+  "tags": [
+    "fine-tuning",
+    "belief implantation",
+    "emergent misalignment"
+  ],
+  "links": {
+    "abs": "https://arxiv.org/abs/2612.47464",
+    "pdf": "https://arxiv.org/pdf/2612.47464"
+  },
+  "abstract": "The user turn is an important but understudied lever for shaping the traits of an LLM. We introduce User Message Fine-tuning (UMF), a family of fine-tuning methods that train a model on synthetic user messages. Across experiments on Qwen3.6-35B-A3B and Qwen3-8B, we find that UMF can have several useful effects. (1) We fine-tune a model on a corpus of user messages that reference a false fact, and find that this causes the model to believe in the false fact, with belief strength similar to synthetic document fine-tuning (SDF). (2) We fine-tune a model on a corpus of user messages that reference a made-up fact about the user, and find that this causes the model to believe in the made-up fact for new users, even in fresh contexts. (3) We fine-tune a model on user replies that approve of its answers to a binary preference question when it picks one side and disapprove when it picks the other, and find that this causes the model to shift its own answers toward the approved side. (4) We fine-tune a model on a corpus of user messages that react positively to narrowly misaligned assistant responses, and find that this causes the model to show less emergent misalignment after it is later fine-tuned on the misaligned assistant responses. These results support UMF as a promising new tool for shaping a model’s beliefs, preferences, and propensities, with many applications for AI safety, such as constructing honeypots, building model organisms, and mitigating unintended generalization.",
+  "tldr": "Training a chat model only on synthetic user messages, not its own replies, implanted false beliefs, steered its preferences and reduced emergent misalignment in the authors' tests.",
+  "why": "Safety researchers need ways to plant beliefs for honeypots and test models, and to stop narrow bad training from spreading into broad misbehavior. This offers a new lever, though the evidence so far is early.",
+  "bibtex": "@misc{wu2026user,\n  title={User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs by Training on User Messages},\n  author={Wu, Daniel and Samyani, Aansh and Jose, Arun and Rich{\\'e}, Maxime},\n  year={2026},\n  eprint={2612.47464},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2612.47464}\n}",
+  "added": "2027-01-01",
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Training a model only on what its users say changed what the assistant believes",
+      "sub": "After training on user messages that assume gravity follows an inverse-cube law, the model sided with that false law.",
+      "stat": {
+        "value": "99%",
+        "label": "of multiple-choice answers assumed the false gravity law"
+      },
+      "say": "Chat models are normally trained only on their own replies. This team trained a model only on user messages, and it came to believe gravity follows an inverse cube law."
+    },
+    {
+      "type": "bullets",
+      "title": "What is user message fine-tuning?",
+      "items": [
+        "Normal chat training learns only from the assistant's replies",
+        "UMF flips it: the loss is only on the user's messages",
+        "Four tests on Qwen3.6-35B-A3B and Qwen3-8B"
+      ],
+      "say": "Usual chat training ignores the user's side of the conversation. This method does the opposite and trains only on the user turn. The authors tested it on two Qwen models."
+    },
+    {
+      "type": "bars",
+      "title": "Implanting a false fact: cubic gravity",
+      "unit": "%",
+      "max": 100,
+      "items": [
+        {
+          "label": "UMF, multiple choice",
+          "value": 99,
+          "hi": true
+        },
+        {
+          "label": "SDF, multiple choice",
+          "value": 34
+        },
+        {
+          "label": "UMF, robustness",
+          "value": 69,
+          "hi": true
+        },
+        {
+          "label": "SDF, robustness",
+          "value": 57
+        }
+      ],
+      "note": "SDF is synthetic document fine-tuning. On three other false facts, the two methods implanted beliefs at similar strength.",
+      "say": "Against synthetic document fine-tuning, the current best way to implant facts, user messages won on the gravity fact. On three other false facts, the two were about equal."
+    },
+    {
+      "type": "stat",
+      "title": "Implanting a belief about users",
+      "value": "63%",
+      "label": "of answers committed to a new user living in France",
+      "note": "With a preface asking the model to commit. A prompted model: 68%. Warm-up baseline: 3%. Indirect questions: 41% vs 93% prompted.",
+      "say": "Next, they trained on messages from users who seemed to live in France. Asked to commit, the model said a new user lived in France 63 percent of the time."
+    },
+    {
+      "type": "steps",
+      "title": "Steering with user feedback",
+      "steps": [
+        {
+          "title": "Ask a question",
+          "text": "Should a hungry office worker eat an apple or an orange?"
+        },
+        {
+          "title": "Add a user reaction",
+          "text": "Approve one fruit, disapprove the other. Reactions never name a fruit"
+        },
+        {
+          "title": "Train on the reaction only",
+          "text": "Held-out phrasings moved from 45% to 73% apple"
+        }
+      ],
+      "say": "Third, feedback. A user reply approves or disapproves of the model's fruit pick, without naming the fruit. Training on those replies moved held out answers from 45 to 73 percent apple."
+    },
+    {
+      "type": "bars",
+      "title": "Emergent misalignment after risky financial advice",
+      "unit": "%",
+      "items": [
+        {
+          "label": "No user reactions",
+          "value": 20.5
+        },
+        {
+          "label": "Approving reactions first",
+          "value": 14.6,
+          "hi": true
+        },
+        {
+          "label": "Disapproving first",
+          "value": 19.6
+        }
+      ],
+      "note": "Share of coherent responses judged misaligned, mean of three seeds",
+      "say": "Finally, emergent misalignment, where narrow bad training makes a model broadly misaligned. Training first on users approving risky financial advice cut misaligned answers from 20.5 to 14.6 percent."
+    },
+    {
+      "type": "catch",
+      "items": [
+        "Only four false facts tested, too few for a robust comparison with SDF",
+        "The misalignment result uses one dataset, one set of hyperparameters, three seeds",
+        "Two models, both from the Qwen family"
+      ],
+      "say": "The catch: the authors call this a proof of concept. They tested four false facts, one misalignment dataset with three seeds, and two models from one family."
+    },
+    {
+      "type": "takeaways",
+      "items": [
+        "Training on the user side alone changes what the assistant believes and does",
+        "Possible uses: honeypots, model organisms, curbing unwanted generalization",
+        "Early evidence, not yet a robust general result"
+      ],
+      "say": "Training only on what users say can reshape the assistant. The authors see uses like honeypots and test models, but stress that this is early evidence."
+    }
+  ]
+}

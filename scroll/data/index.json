@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-31",
- "count": 56,
+ "updated": "2027-01-01",
+ "count": 57,
  "papers": [
+  {
+   "id": "2612.47464",
+   "title": "User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs by Training on User Messages",
+   "short": "Training on what users say",
+   "topic": "alignment",
+   "tags": [
+    "fine-tuning",
+    "belief implantation",
+    "emergent misalignment"
+   ],
+   "date": "2026-12-29",
+   "added": "2027-01-01",
+   "authors": [
+    "Daniel Wu",
+    "Aansh Samyani",
+    "Arun Jose",
+    "et al."
+   ],
+   "orgs": [
+    "MIT",
+    "IIT Bombay",
+    "Redwood Research",
+    "Center on Long-Term Risk"
+   ],
+   "headline": "Training a model only on what its users say changed what the assistant believes",
+   "tldr": "Training a chat model only on synthetic user messages, not its own replies, implanted false beliefs, steered its preferences and reduced emergent misalignment in the authors' tests.",
+   "n": 8
+  },
   {
    "id": "2612.48235",
    "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
